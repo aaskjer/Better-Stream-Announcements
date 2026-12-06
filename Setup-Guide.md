@@ -45,9 +45,14 @@ Go to `Actions`, select `[BsA] - .Settings`, right-click the `Test` trigger and 
 Settings window.
 
 The pages sit in a sidebar, in four groups — **Broadcaster**, **Streamer Friends**, **Discord Bot** and **Help** — with
-**Home** on top. `Ctrl+F` searches every page by its labels and setting keys. `Ctrl+S` saves and keeps the window open,
-`Save & Exit` closes it; the footer counts what you have changed, and closing with unsaved changes asks first. The ☰ menu
-switches between the light and dark theme and resets everything to defaults.
+**Home** on top. `Ctrl+F` searches every setting, card and page by its name, and every setting by its key: the list
+under the search box says where each one is, and `Enter` or a click goes there. `Ctrl+S` saves and keeps the window
+open, `Save & Exit` closes it. The footer counts what you have changed: hover it to see which settings, click it to go
+to each in turn; an orange dot in the sidebar marks the pages they are on. Closing with unsaved changes asks first. The
+☰ menu switches between the light and dark theme and resets everything to defaults.
+
+Bot tokens, API keys, client secrets and webhook URLs show as dots. 👁 beside one shows it until you click elsewhere;
+to replace one, paste the new value straight into the dots with `Ctrl+V`.
 
 Hover over any field to read what it does. 🔗 next to a field opens the page where you get that key, ❓ explains where to
 find a Discord ID. Every setting is stored in `Announcements\Discord\settings.json` next to Streamer.bot.

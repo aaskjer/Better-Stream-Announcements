@@ -25,14 +25,24 @@ All notable changes to Better Stream Announcements are documented here.
 - **Buttons through webhooks.** A webhook made in a channel's settings used to drop the **Watch** button and the **VOD/Channel** button, so only the bot showed them. BsA now asks Discord to keep them, so both work with a webhook too, on cards and on classic embeds. Custom Crosspost deliveries get theirs the same way.
 - **`/crosspost` replies are cards** as well. The layout preview needs it, and Discord can't switch a message back once it is one, so the whole setup is drawn that way.
 - **`/crosspost setup` says where the streamer list comes from.** Picking one Streamer Friend now explains that the broadcaster sets the list: it holds the streamers they promote.
+- **Your YouTube API key stays out of the log.** Broadcaster Online sends it to YouTube in a request header instead of the address, so a failed request can no longer write it into Streamer.bot's log.
+- **The Settings window catches up with TwitchSentry's:**
+  - **Search lists what it finds.** Typing in the search box (`Ctrl+F`) opens a list under it: settings, cards and pages by name, settings also by key, each with where it is ("Streamer Friends → Promotion → Discord ISLIVE Role Assign → Twitch"). `↑`/`↓` and `Enter`, or a click, go straight there, and the setting lights up for a moment. The sidebar no longer hides pages while you type.
+  - **Unsaved changes say which they are.** Hovering the count in the footer lists them; each click on it goes to the next one. An orange dot marks every page with unsaved changes, and a collapsed group carries the dot of the pages it hides.
+  - **Notices above the pages instead of message boxes.** A new version no longer stops the window from opening: a notice says which version is out, with **Release Notes**, and ✕ hides it until the next release. A field with lines BsA can't read is named by page, card and label, with **Go There**, and a failed save says why instead of only writing to the log.
+  - **Tokens, keys, client secrets and webhook URLs show as dots** until you click the 👁 beside them, and cover themselves again when you click away. `Ctrl+V` or right-click → **Paste** into the dots replaces the value without showing it. Useful while you share your screen.
+  - **One Settings window at a time.** Running `[BsA] - .Settings` while the window is open brings the open one to the front instead of opening a second.
 
 ### Fixed
 - **Viewer count on your own Twitch announcement.** Broadcaster Online never read Twitch's live-stream data, so the viewer count of your own Twitch stream always said 0, and the title, category and tags came from the channel info instead of the running stream. It now reads the stream itself. Twitch can take a moment to report a new stream, so the first post may still show 0 viewers; **Update Announcements** fills the count in on its next edits.
 - **Two platforms going live at the same moment.** When one platform's announcement was still being posted, a second platform's go-live was skipped. It now waits its turn (up to 90 seconds).
+- **A red field kept its error as tooltip** after its lines were fixed. It gets its own help text back with the next save.
+- **The update check only reports a newer release.** A build newer than the latest release, such as a pre-release, no longer calls the older release an update.
+- **Switching the theme or resetting to defaults dropped the update note** from the window title.
 
 ### Documentation
-- **Setup Guide:** new screenshots of Broadcaster Online and Offline and Streamer Friends Online and Offline; webhooks no longer read as button-less; the crosspost layout step.
-- **FAQ:** what the Components V2 layout is and how to keep the classic embed, the Custom Crosspost layouts, and one card for a multistream.
+- **Setup Guide:** new screenshots of Broadcaster Online and Offline, Streamer Friends Online and Offline, both Platforms pages and Bot Presence; webhooks no longer read as button-less; the crosspost layout step; the search list, the unsaved-changes count and the covered keys.
+- **FAQ:** what the Components V2 layout is and how to keep the classic embed, the Custom Crosspost layouts, one card for a multistream, and the update notice.
 
 ## v2.1.1 — GameVox and Stoat Without Discord
 
