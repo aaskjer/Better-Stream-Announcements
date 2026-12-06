@@ -2,6 +2,31 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v2.2.0 — Components V2 Cards
+
+### Upgrade notes
+- **Nothing to redo.** Import the new version over the old one: eleven of the fourteen scripts carry new code (Broadcaster Online and Offline, the Settings window, all seven Streamer Friends actions and Custom Crosspost), and your settings stay as they are.
+- **Your announcements switch to the new look by themselves.** **Components V2 Layout** comes switched on, for your own announcements and for Streamer Friends alike. To keep the classic embed, untick it on **Broadcaster → Online** and **Streamer Friends → Online**.
+- **An announcement that is live while you import becomes a card on its next update.** Discord can't turn a card back into an embed, so a message that is a card stays one, even after you switch back to the classic embed. The next stream starts with whatever the setting says.
+- **Check that `Broadcaster Online` and `Broadcaster Offline` are enabled afterwards** if BsA announces your own stream. Both come switched off in the import, and an import over an existing install can switch them off again.
+
+### Added
+- **Announcements as Components V2 cards.** Discord's newer message layout draws every Discord announcement as one card: the streamer's picture beside "… is now live", the stream title as a heading that links to the stream, the description, a divider, the stats (🎮 game, 👥 viewers, ❤️ followers, tags) with the box art beside them, the preview image, the buttons inside the card, and the footer with the time the stream went live, shown in each reader's own time zone. Your mentions and the line above the post stay above the card and ping as before.
+  - **Your own announcements:** Broadcaster → Online → **Components V2 Layout**. Broadcaster Offline's ended message follows the same switch.
+  - **Streamer Friends:** Streamer Friends → Online → **Components V2 Layout**. Their card also gets a **Watch Stream** button.
+  - Through the bot and through a webhook alike. **Update Announcements**, the connection-trouble notice, the revive window, **Remove Old Message** and the frozen Twitch preview all work on cards.
+  - **GameVox and Stoat keep the classic embed.** Neither knows Components V2, so they get exactly what they got before.
+- **Stream length on the ended message.** The ended message says how long the stream ran — "⏱️ Live for **3h 12m**" on a card, a **Live for** field on a classic embed. When it ended stays where it was, in the footer. **Show Stream Length** on Broadcaster → Offline and Streamer Friends → Offline, on by default.
+- **Custom Crosspost layouts.** `/crosspost setup` has a new step before the webhook: **Normal**, the full announcement, or **Compact**, one small card per stream with the game, the viewers, when it started and a **Watch** button on the side. The step shows a preview of the layout you pick. `/crosspost list` marks compact subscriptions; the ones from before stay **Normal**. Normal arrives the way your own server gets it (card or classic embed), Compact is always a card.
+
+### Changed
+- **Buttons through webhooks.** A webhook made in a channel's settings used to drop the **Watch** button and the **VOD/Channel** button, so only the bot showed them. BsA now asks Discord to keep them, so both work with a webhook too, on cards and on classic embeds. Custom Crosspost deliveries get theirs the same way.
+- **`/crosspost` replies are cards** as well. The layout preview needs it, and Discord can't switch a message back once it is one, so the whole setup is drawn that way.
+
+### Documentation
+- **Setup Guide:** new screenshots of Broadcaster Online and Offline and Streamer Friends Online and Offline; webhooks no longer read as button-less; the crosspost layout step.
+- **FAQ:** what the Components V2 layout is and how to keep the classic embed, and the Custom Crosspost layouts.
+
 ## v2.1.1 — GameVox and Stoat Without Discord
 
 ### Upgrade notes
