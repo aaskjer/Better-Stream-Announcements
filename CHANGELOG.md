@@ -26,7 +26,7 @@ All notable changes to Better Stream Announcements are documented here.
 - **`/crosspost` replies are cards** as well. The layout preview needs it, and Discord can't switch a message back once it is one, so the whole setup is drawn that way.
 - **`/crosspost setup` says where the streamer list comes from.** Picking one Streamer Friend now explains that the broadcaster sets the list: it holds the streamers they promote.
 - **Your YouTube API key stays out of the log.** Broadcaster Online sends it to YouTube in a request header instead of the address, so a failed request can no longer write it into Streamer.bot's log.
-- **The Settings window catches up with TwitchSentry's:**
+- **A handier Settings window:**
   - **Search lists what it finds.** Typing in the search box (`Ctrl+F`) opens a list under it: settings, cards and pages by name, settings also by key, each with where it is ("Streamer Friends → Promotion → Discord ISLIVE Role Assign → Twitch"). `↑`/`↓` and `Enter`, or a click, go straight there, and the setting lights up for a moment. The sidebar no longer hides pages while you type.
   - **Unsaved changes say which they are.** Hovering the count in the footer lists them; each click on it goes to the next one. An orange dot marks every page with unsaved changes, and a collapsed group carries the dot of the pages it hides.
   - **Notices above the pages instead of message boxes.** A new version no longer stops the window from opening: a notice says which version is out, with **Release Notes**, and ✕ hides it until the next release. A field with lines BsA can't read is named by page, card and label, with **Go There**, and a failed save says why instead of only writing to the log.
