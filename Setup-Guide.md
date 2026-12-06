@@ -99,8 +99,8 @@ The post that goes out when you go live:
 - **Mentions:** @everyone, @here or roles.
 - **Embed Content:** game, box art, viewer and follower counts, tags.
 - **Embed Behavior:** keep the post up to date while you stream (**Update Announcements**), publish it to the servers that
-  follow your announcement channel (**Auto Crosspost**), the card or the classic embed (**Components V2 Layout**), the
-  **Watch** button, and where the color comes from — your profile color, a random one, or a fixed color per platform.
+  follow your announcement channel (**Auto Crosspost**), the card or the classic embed (**Components V2 Layout**), one
+  card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the color comes from — your profile color, a random one, or a fixed color per platform.
   The swatch beside each color opens a picker.
 - **Messages:** a line above the embed (**Hypeline Message**) and the embed's own text.
 

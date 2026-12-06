@@ -38,7 +38,7 @@ runs perfectly 24/7 on a remote server.
 
 - 📣 **Go-live and stream-ended posts.** Embeds for your own channel, posted to Discord automatically.
 - 📡 **Seven platforms.** Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok, with consistent
-  announcements across all of them.
+  announcements across all of them. Multistreaming? Your platforms can share one announcement.
 - 🎨 **Announcements the way you want them.** Discord's Components V2 cards or classic embeds, with game info,
   viewer and follower counts, tags, box art, preview images, the stream length and a Watch button.
 - 🤝 **Streamer Friends.** It tracks the creators you select and announces their streams too, mapped to
