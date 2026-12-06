@@ -22,6 +22,7 @@ All notable changes to Better Stream Announcements are documented here.
 ### Changed
 - **Buttons through webhooks.** A webhook made in a channel's settings used to drop the **Watch** button and the **VOD/Channel** button, so only the bot showed them. BsA now asks Discord to keep them, so both work with a webhook too, on cards and on classic embeds. Custom Crosspost deliveries get theirs the same way.
 - **`/crosspost` replies are cards** as well. The layout preview needs it, and Discord can't switch a message back once it is one, so the whole setup is drawn that way.
+- **`/crosspost setup` says where the streamer list comes from.** Picking one Streamer Friend now explains that the broadcaster sets the list: it holds the streamers they promote.
 
 ### Documentation
 - **Setup Guide:** new screenshots of Broadcaster Online and Offline and Streamer Friends Online and Offline; webhooks no longer read as button-less; the crosspost layout step.
