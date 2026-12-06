@@ -363,7 +363,7 @@ No. Each platform is tracked separately per streamer or friend, with its own ses
 
 **Q: How do I know when a new version is available?**
 
-Opening the Settings window checks GitHub for the latest release. While that isn't the version you have installed, a popup offers to open the releases page each time the window opens, and the window's title says **🔔 Update available** with the new version. Home and About show the version you run.
+Opening the Settings window checks GitHub for the latest release. When it is newer than the version you have installed, a notice at the top of the window names it, with **Release Notes** to open the releases page, and the window's title says **🔔 Update available**. ✕ on the notice hides it until the next release comes out; the title keeps the note. Home and About show the version you run.
 
 **Q: Can I check for updates without opening the full Settings window?**
 
