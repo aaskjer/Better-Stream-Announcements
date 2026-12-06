@@ -17,6 +17,7 @@ All notable changes to Better Stream Announcements are documented here.
   - Through the bot and through a webhook alike. **Update Announcements**, the connection-trouble notice, the revive window, **Remove Old Message** and the frozen Twitch preview all work on cards.
   - **GameVox and Stoat keep the classic embed.** Neither knows Components V2, so they get exactly what they got before.
   - **Titles with emoji stay clickable.** Discord shows a bot's link as raw text when the link text holds an emoji, so the words of the title link to the stream and the emoji sit between them. Characters like `|` show as they are, without a backslash.
+- **One card for multistreams.** Going live on Twitch, YouTube and Kick at once can now make one announcement instead of one per platform: Broadcaster → Online → **One Card for Multistreams**, off by default. A platform that goes live within **Multistream Join Window** (15 minutes by default) of the first one joins its card, with a line, a viewer count and a **Watch** button of its own. The mentions go out once. A platform that ends stays on the card as ended, and the card turns into the ended message once the last one has ended. GameVox and Stoat get the platforms as links in a **Platforms** field; Custom Crosspost gets the first platform's announcement only.
 - **Stream length on the ended message.** The ended message says how long the stream ran — "⏱️ Live for **3h 12m**" on a card, a **Live for** field on a classic embed. When it ended stays where it was, in the footer. **Show Stream Length** on Broadcaster → Offline and Streamer Friends → Offline, on by default.
 - **Custom Crosspost layouts.** `/crosspost setup` has a new step before the webhook: **Normal**, the full announcement, or **Compact**, one small card per stream with the game, the viewers, when it started and a **Watch** button on the side. The step shows a preview of the layout you pick. `/crosspost list` marks compact subscriptions; the ones from before stay **Normal**. Normal arrives the way your own server gets it (card or classic embed), Compact is always a card.
 
@@ -25,9 +26,13 @@ All notable changes to Better Stream Announcements are documented here.
 - **`/crosspost` replies are cards** as well. The layout preview needs it, and Discord can't switch a message back once it is one, so the whole setup is drawn that way.
 - **`/crosspost setup` says where the streamer list comes from.** Picking one Streamer Friend now explains that the broadcaster sets the list: it holds the streamers they promote.
 
+### Fixed
+- **Viewer count on your own Twitch announcement.** Broadcaster Online never read Twitch's live-stream data, so the viewer count of your own Twitch stream always said 0, and the title, category and tags came from the channel info instead of the running stream. It now reads the stream itself. Twitch can take a moment to report a new stream, so the first post may still show 0 viewers; **Update Announcements** fills the count in on its next edits.
+- **Two platforms going live at the same moment.** When one platform's announcement was still being posted, a second platform's go-live was skipped. It now waits its turn (up to 90 seconds).
+
 ### Documentation
 - **Setup Guide:** new screenshots of Broadcaster Online and Offline and Streamer Friends Online and Offline; webhooks no longer read as button-less; the crosspost layout step.
-- **FAQ:** what the Components V2 layout is and how to keep the classic embed, and the Custom Crosspost layouts.
+- **FAQ:** what the Components V2 layout is and how to keep the classic embed, the Custom Crosspost layouts, and one card for a multistream.
 
 ## v2.1.1 — GameVox and Stoat Without Discord
 

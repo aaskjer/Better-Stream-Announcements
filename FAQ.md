@@ -73,6 +73,12 @@ Untick **Components V2 Layout** on **Broadcaster → Online** (your own announce
 
 GameVox and Stoat always get the classic embed — neither knows Components V2.
 
+**Q: I stream to Twitch, YouTube and Kick at the same time. Can that be one announcement?**
+
+Yes, since v2.2.0: tick **One Card for Multistreams** on **Broadcaster → Online**. The first platform to go live posts the announcement as usual. Every platform that follows within **Multistream Join Window (Minutes)** (15 by default, 0 means any time while the card is live) is added to that card instead of getting a post of its own: one line, viewer count and **Watch** button per platform. The mentions go out once. When a platform ends it stays on the card as ended, and the card becomes the ended message once every platform has ended. A platform that starts after the window gets its own announcement, as before.
+
+GameVox and Stoat list the platforms as links in a **Platforms** field of the classic embed. Custom Crosspost delivers the first platform's announcement only, since it can't edit what it already posted.
+
 **Q: Can BsA announce on GameVox or Stoat instead of, or as well as, Discord?**
 
 Yes. Broadcaster → Platforms and Streamer Friends → Platforms each take a GameVox webhook and a Stoat webhook. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once **Remove Old Message** takes it down. A target that isn't set up, or that refuses a post, never holds the other two back, so a GameVox or Stoat webhook on its own is enough to announce with.
@@ -349,7 +355,7 @@ YouTube needs a Google API key and Kick its own Client ID/Secret, in both featur
 
 **Q: Does going live on multiple platforms at once cause duplicate announcements or role conflicts?**
 
-No. Each platform is tracked separately per streamer or friend, with its own session state, its own cooldowns and its own role list. The per-platform "ISLIVE Role ID(s)" fields exist precisely so multi-platform streamers get the right role for the right platform.
+No. Each platform is tracked separately per streamer or friend, with its own session state, its own cooldowns and its own role list. For your own stream, **One Card for Multistreams** can also put all platforms into one announcement (see **Broadcaster Announcements** above). The per-platform "ISLIVE Role ID(s)" fields exist precisely so multi-platform streamers get the right role for the right platform.
 
 ---
 
