@@ -60,17 +60,25 @@ A real bug in older releases. A few embed-building calls used `new JArray { item
 
 **Q: What's the difference between the Channel-ID and Webhook options?**
 
-- **Channel-ID** (with `BOT_Token` set): the bot posts as itself. This is also the only way to get the **Watch Stream** button.
-- **Webhook URL**: no bot needed. Editing and deleting work here too, so Broadcaster Offline can turn the live announcement into the "ended" one, just like with the bot. A webhook is tied to one channel, though, so a separate stream-ended channel is a bot-only option.
+- **Channel-ID** (with `BOT_Token` set): the bot posts as itself.
+- **Webhook URL**: no bot needed. Since v2.2.0 it gets the **Watch** and **VOD/Channel** buttons as well. Editing and deleting work here too, so Broadcaster Offline can turn the live announcement into the "ended" one, just like with the bot. A webhook is tied to one channel, though, so a separate stream-ended channel is a bot-only option.
 
 You only need one of the two. With both set, the channel and the bot win.
+
+**Q: What is the Components V2 layout, and can I keep the old embeds?**
+
+Components V2 is Discord's newer message layout. With **Components V2 Layout** on (the default since v2.2.0), an announcement is one card: the streamer's picture beside the title, the stats with the box art beside them, the preview image, the buttons inside the card, and a footer with the time in each reader's own time zone. The mentions stay a line above the card and ping as before.
+
+Untick **Components V2 Layout** on **Broadcaster → Online** (your own announcements and their ended message) or **Streamer Friends → Online** to go back to the classic embed. One thing Discord doesn't allow: a message that went out as a card can't become an embed again, so a card that is already posted stays a card until its stream is over. The next stream starts with the embed. It works the other way round too: an announcement that is live while you switch the layout on becomes a card on its next update.
+
+GameVox and Stoat always get the classic embed — neither knows Components V2.
 
 **Q: Can BsA announce on GameVox or Stoat instead of, or as well as, Discord?**
 
 Yes. Broadcaster → Platforms and Streamer Friends → Platforms each take a GameVox webhook and a Stoat webhook. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once **Remove Old Message** takes it down. A target that isn't set up, or that refuses a post, never holds the other two back, so a GameVox or Stoat webhook on its own is enough to announce with.
 
 What each one leaves out:
-- **GameVox** speaks Discord's webhook API, so it gets the Discord post minus the buttons and the role mentions (those roles only exist on Discord). The time moves from the embed timestamp into the footer, and it posts under the webhook's own name and picture.
+- **GameVox** speaks Discord's webhook API, so it gets the Discord post as a classic embed, minus the buttons and the role mentions (those roles only exist on Discord). The time moves from the embed timestamp into the footer, and it posts under the webhook's own name and picture.
 - **Stoat** has no author line, fields or footer in its embeds, so they become lines of text, and there's no preview picture: Stoat only takes pictures uploaded through a bot account. Message and embed share Stoat's 2000 characters, so a long description is shortened.
 
 A message is only posted for a stream that is starting, so a webhook added while someone is live starts with their next stream.
@@ -287,6 +295,14 @@ Admin commands need **both** a non-empty `SF_SelfAssignAdminRoleIds` list **and*
 **Q: What does a subscriber actually get?**
 
 Whatever they picked in `/crosspost setup`: every Streamer Friends announcement on one platform, one specific Streamer Friend, or the Broadcaster's own announcements. It's delivered to their own Discord webhook, in their own server. Stream-ended messages and edits aren't crossposted.
+
+**Q: Can subscribers choose how the announcements look?**
+
+Yes, since v2.2.0. `/crosspost setup` asks for a layout before the webhook, with a preview of each:
+- **Normal:** the full announcement, the way your own server gets it (a Components V2 card or the classic embed, whatever **Components V2 Layout** says).
+- **Compact:** one small card per stream: who is live, the title, the game, the viewers and when it started, with a **Watch** button on the side.
+
+Subscriptions from before v2.2.0 are **Normal**. To change a layout, remove the subscription and set it up again.
 
 **Q: Do members need to allow DMs from the bot?**
 

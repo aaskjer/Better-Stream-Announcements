@@ -30,7 +30,7 @@
 
 ## 📖 Overview
 
-Better Stream Announcements posts go-live and stream-ended embeds to Discord, Stoat or GameVox.
+Better Stream Announcements posts go-live and stream-ended announcements to Discord, Stoat or GameVox.
 It announces your own channel, the creators you pick as streamer friends and community promotions. It also
 runs perfectly 24/7 on a remote server.
 
@@ -39,8 +39,8 @@ runs perfectly 24/7 on a remote server.
 - 📣 **Go-live and stream-ended posts.** Embeds for your own channel, posted to Discord automatically.
 - 📡 **Seven platforms.** Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok, with consistent
   announcements across all of them.
-- 🎨 **Embeds the way you want them.** Game info, viewer and follower counts, tags, box art, preview images
-  and a Watch button.
+- 🎨 **Announcements the way you want them.** Discord's Components V2 cards or classic embeds, with game info,
+  viewer and follower counts, tags, box art, preview images, the stream length and a Watch button.
 - 🤝 **Streamer Friends.** It tracks the creators you select and announces their streams too, mapped to
   Discord roles and platform accounts.
 - 🔔 **Control over pings.** @everyone, @here or role mentions, automatic crossposting and cooldowns.

@@ -66,9 +66,10 @@ walks through the setup in five steps, each with a button to its page; **Hide** 
 
 BsA posts to three places, and each one works on its own:
 
-- **Discord**, either through your own bot (a Channel-ID) or through a webhook. Only the bot gets the **Watch** button and
-  a separate channel for stream-ended messages; everything else works with both.
-- **GameVox**, through a webhook. It gets the same post minus the buttons and the role mentions.
+- **Discord**, either through your own bot (a Channel-ID) or through a webhook. Only the bot gets a separate channel for
+  stream-ended messages; everything else, the buttons included, works with both. Announcements go out as Components V2
+  cards unless you switch **Components V2 Layout** off (Broadcaster → Online, Streamer Friends → Online).
+- **GameVox**, through a webhook. It gets the same post as a classic embed, minus the buttons and the role mentions.
 - **Stoat**, through a webhook. It gets the text and the embed without a preview picture, since Stoat only takes pictures
   uploaded by a bot account.
 
@@ -98,8 +99,9 @@ The post that goes out when you go live:
 - **Mentions:** @everyone, @here or roles.
 - **Embed Content:** game, box art, viewer and follower counts, tags.
 - **Embed Behavior:** keep the post up to date while you stream (**Update Announcements**), publish it to the servers that
-  follow your announcement channel (**Auto Crosspost**), the **Watch** button, and where the color comes from — your
-  profile color, a random one, or a fixed color per platform. The swatch beside each color opens a picker.
+  follow your announcement channel (**Auto Crosspost**), the card or the classic embed (**Components V2 Layout**), the
+  **Watch** button, and where the color comes from — your profile color, a random one, or a fixed color per platform.
+  The swatch beside each color opens a picker.
 - **Messages:** a line above the embed (**Hypeline Message**) and the embed's own text.
 
 ### Offline
@@ -107,7 +109,9 @@ The post that goes out when you go live:
 
 What happens to that post when you stop. With **Edit Live Announcement Instead** on (the default), the live post turns into
 the stream-ended one; with it off, a separate message is posted, and a **Channel-ID** here sends that message to another
-channel (bot only). Mentions, content, a VOD or channel button, the color and the texts work as on Online.
+channel (bot only). Mentions, content, a VOD or channel button, the color and the texts work as on Online, and
+**Show Stream Length** adds how long the stream ran ("Live for 3h 12m"). The card or embed follows Online's
+**Components V2 Layout**.
 
 ## Streamer Friends
 
@@ -149,7 +153,8 @@ that platform.
 <p align="center"><img src="Assets/setup-guide/friends-online.png" alt="Streamer Friends Online page" width="680"></p>
 
 How a friend's live announcement looks: the same filters, mentions and content as your own, **Update Announcements**,
-**Use Streamer's Profile Color**, a color per platform, and a **Generic Description** for everyone.
+**Components V2 Layout** (a card with a **Watch Stream** button, or the classic embed), **Use Streamer's Profile Color**,
+a color per platform, and a **Generic Description** for everyone.
 
 A friend can have a text of their own. In that platform's Streamer Friends action, add a `Set Argument` sub-action to the
 group `Custom Messages` and name the variable after the friend as they stand in your list: `%aaskjerMessage%` for the
@@ -159,8 +164,9 @@ friend `aaskjer` (case-sensitive). A YouTube `@handle` goes in without the `@`, 
 ### Offline
 <p align="center"><img src="Assets/setup-guide/friends-offline.png" alt="Streamer Friends Offline page" width="680"></p>
 
-What a friend's announcement turns into once they end: an ended message, and whether the announcement is removed
-**Hour(s) till removal** later — on Discord, GameVox and Stoat alike — so the promotion channel stays clean.
+What a friend's announcement turns into once they end: an ended message, with how long they were live if **Show Stream
+Length** is on, and whether the announcement is removed **Hour(s) till removal** later — on Discord, GameVox and Stoat
+alike — so the promotion channel stays clean.
 
 ## Discord Bot
 
@@ -187,8 +193,10 @@ after inviting the bot again.
 <p align="center"><img src="Assets/setup-guide/custom-crosspost.png" alt="Custom Crosspost page" width="680"></p>
 
 Members send chosen announcements to a channel on their own server through their own webhook, set up with
-`/crosspost setup`. Their webhook URLs are stored encrypted with a key tied to this Windows account: use
-**Recovery Code → Show** and keep the code somewhere safe, it is the only way to take the subscriptions to another PC.
+`/crosspost setup`. Each subscription picks a layout there, with a preview: **Normal**, the full announcement, or
+**Compact**, one small card per stream with a **Watch** button on the side. Their webhook URLs are stored encrypted
+with a key tied to this Windows account: use **Recovery Code → Show** and keep the code somewhere safe, it is the
+only way to take the subscriptions to another PC.
 
 ## Help
 
