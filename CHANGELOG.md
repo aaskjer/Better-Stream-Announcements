@@ -16,6 +16,7 @@ All notable changes to Better Stream Announcements are documented here.
   - **Streamer Friends:** Streamer Friends → Online → **Components V2 Layout**. Their card also gets a **Watch Stream** button.
   - Through the bot and through a webhook alike. **Update Announcements**, the connection-trouble notice, the revive window, **Remove Old Message** and the frozen Twitch preview all work on cards.
   - **GameVox and Stoat keep the classic embed.** Neither knows Components V2, so they get exactly what they got before.
+  - **Titles with emoji stay clickable.** Discord shows a bot's link as raw text when the link text holds an emoji, so the words of the title link to the stream and the emoji sit between them. Characters like `|` show as they are, without a backslash.
 - **Stream length on the ended message.** The ended message says how long the stream ran — "⏱️ Live for **3h 12m**" on a card, a **Live for** field on a classic embed. When it ended stays where it was, in the footer. **Show Stream Length** on Broadcaster → Offline and Streamer Friends → Offline, on by default.
 - **Custom Crosspost layouts.** `/crosspost setup` has a new step before the webhook: **Normal**, the full announcement, or **Compact**, one small card per stream with the game, the viewers, when it started and a **Watch** button on the side. The step shows a preview of the layout you pick. `/crosspost list` marks compact subscriptions; the ones from before stay **Normal**. Normal arrives the way your own server gets it (card or classic embed), Compact is always a card.
 
