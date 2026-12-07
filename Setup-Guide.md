@@ -48,13 +48,16 @@ The pages sit in a sidebar, in four groups — **Broadcaster**, **Streamer Frien
 **Home** on top. `Ctrl+F` searches every setting, card and page by its name, and every setting by its key: the list
 under the search box says where each one is, and `Enter` or a click goes there. `Ctrl+S` saves and keeps the window
 open, `Save & Exit` closes it. The footer counts what you have changed: hover it to see which settings, click it to go
-to each in turn; an orange dot in the sidebar marks the pages they are on. Closing with unsaved changes asks first. The
-☰ menu switches between the light and dark theme and resets everything to defaults.
+to each in turn; an orange dot in the sidebar marks the pages they are on. Closing with unsaved changes asks whether to
+save them first. The ☰ menu switches between the light and dark theme, resets the page in view, or resets everything
+after keeping a copy of your settings.
 
 Bot tokens, API keys, client secrets and webhook URLs show as dots. 👁 beside one shows it until you click elsewhere;
 to replace one, paste the new value straight into the dots with `Ctrl+V`.
 
-Hover over any field to read what it does. 🔗 next to a field opens the page where you get that key, ❓ explains where to
+Hover over any field to read what it does; longer explanations sit in a **How does this work?** fold in their card. A
+setting that does nothing at the moment, because the switch in its card's heading or the tick it depends on is off, is
+greyed out. 🔗 next to a field opens the page where you get that key, ❓ explains where to
 find a Discord ID. Every setting is stored in `Announcements\Discord\settings.json` next to Streamer.bot.
 
 Most Discord picks can also be made from Discord itself: `/bsa setup` chooses channels, ping roles, ISLIVE roles and bot

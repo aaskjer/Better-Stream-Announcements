@@ -32,6 +32,12 @@ All notable changes to Better Stream Announcements are documented here.
   - **Notices above the pages instead of message boxes.** A new version no longer stops the window from opening: a notice says which version is out, with **Release Notes**, and ✕ hides it until the next release. A field with lines BsA can't read is named by page, card and label, with **Go There**, and a failed save says why instead of only writing to the log.
   - **Tokens, keys, client secrets and webhook URLs show as dots** until you click the 👁 beside them, and cover themselves again when you click away. `Ctrl+V` or right-click → **Paste** into the dots replaces the value without showing it. Useful while you share your screen.
   - **One Settings window at a time.** Running `[BsA] - .Settings` while the window is open brings the open one to the front instead of opening a second.
+  - **Placeholders to click.** Under **Hypeline Message** and **Generic Description** on Streamer Friends → Online sit `{user}`, `{title}`, `{game}`, `{url}` and `{viewers}`; a click puts one where the cursor is, or in place of the selected text.
+  - **Switches in card headings, and settings that do nothing are greyed out.** Bot Presence, Self-Assign and Discord Presence are switched on and off in their card's heading. Greyed out until they count: the role IDs while **Mention @Role(s)** is off, the join window while **One Card for Multistreams** is off, the fixed embed colors while **Random Embed Color** is on, the hours till removal while **Remove Old Message** is off, the ended embed's rows while **Send 'Ended' Message** is off, and the rows of a card whose switch is off.
+  - **"How does this work?"** The longest tooltips became folds in their card, rewritten to be read there: one card for multistreams, where the ended message goes, the ISLIVE roles of Streamer Friends, making a bot, presence roles and the crosspost Webhook Key.
+  - **Reset one page, or everything with a copy kept.** The ☰ menu has **Reset This Page…**, which changes only the page in view and writes nothing until you save, and **Reset Everything…**, which keeps a copy of `settings.json` first and offers **Undo Reset** afterwards. Neither changes the theme.
+  - **Switching the theme or closing the window asks to save** unsaved changes first: Yes saves, No drops them, Cancel goes back. Before, the theme switch could only drop them.
+  - **Smaller things:** collapsed sidebar groups stay collapsed after Streamer.bot restarts, long tooltips wrap, Home reads the saved settings again each time you come back to it, and each pill on Home goes to its setting.
 
 ### Fixed
 - **Viewer count on your own Twitch announcement.** Broadcaster Online never read Twitch's live-stream data, so the viewer count of your own Twitch stream always said 0, and the title, category and tags came from the channel info instead of the running stream. It now reads the stream itself. Twitch can take a moment to report a new stream, so the first post may still show 0 viewers; **Update Announcements** fills the count in on its next edits.
@@ -41,8 +47,8 @@ All notable changes to Better Stream Announcements are documented here.
 - **Switching the theme or resetting to defaults dropped the update note** from the window title.
 
 ### Documentation
-- **Setup Guide:** new screenshots of Broadcaster Online and Offline, Streamer Friends Online and Offline, both Platforms pages and Bot Presence; webhooks no longer read as button-less; the crosspost layout step; the search list, the unsaved-changes count and the covered keys.
-- **FAQ:** what the Components V2 layout is and how to keep the classic embed, the Custom Crosspost layouts, one card for a multistream, and the update notice.
+- **Setup Guide:** new screenshots of every settings page that changed; webhooks no longer read as button-less; the crosspost layout step; the search list, the unsaved-changes count, the covered keys, the switches and folds, and the reset menu.
+- **FAQ:** what the Components V2 layout is and how to keep the classic embed, the Custom Crosspost layouts, one card for a multistream, the update notice, and resetting one page or everything.
 
 ## v2.1.1 — GameVox and Stoat Without Discord
 

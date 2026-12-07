@@ -38,9 +38,9 @@ If the Settings window happens to be open while you do this, that's fine: saving
 
 ---
 
-**Q: How do I reset all settings to defaults?**
+**Q: How do I reset settings to defaults?**
 
-Open the **☰** menu at the top left of the Settings window and pick **Reset to Defaults…**. It rewrites `settings.json` with factory values and reopens the window. **Show Debug / Testing Sections** is a separate toggle under **About → Advanced**; it only reveals the debug checkboxes mentioned elsewhere in this FAQ and doesn't reset anything.
+Open the **☰** menu at the top left of the Settings window. **Reset This Page…** puts every setting on the page in view back to its default; nothing is written until you save, so **Cancel** undoes it. **Reset Everything…** rewrites `settings.json` with factory values and reopens the window. It first keeps a copy of your settings as `settings.before-reset-<date>-<time>.json` in the same folder, and **Undo Reset** in the notice that follows brings them back. Your bot token, webhooks and keys go with a full reset too; the theme stays either way. **Show Debug / Testing Sections** is a separate toggle under **About → Advanced**; it only reveals the debug checkboxes mentioned elsewhere in this FAQ and doesn't reset anything.
 
 ---
 
@@ -235,7 +235,7 @@ They're replaced by the slash commands above. Discord increasingly expects bots 
 **Q: The slash commands don't show up in my server.**
 
 - The bot registers them by itself when it connects. With a **Server ID** set they appear right away; without one they're registered globally, which can take Discord up to an hour.
-- The bot needs the **applications.commands** scope. If it was invited with only "bot", invite it again with both scopes (see the Bot Token tooltip).
+- The bot needs the **applications.commands** scope. If it was invited with only "bot", invite it again with both scopes (see **How do I make a bot?** under Discord Bot → Bot Presence).
 - **Slash Commands → Register Again** (Discord Bot → Bot Presence) pushes them once more, for example after a re-invite.
 
 **Q: Setting the bot's Avatar/Banner/Description in the GUI didn't do anything.**
