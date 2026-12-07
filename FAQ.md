@@ -73,6 +73,12 @@ Untick **Components V2 Layout** on **Broadcaster → Online** (your own announce
 
 GameVox and Stoat always get the classic embed — neither knows Components V2.
 
+**Q: Can I see what my announcement will look like before I go live?**
+
+Yes, since v2.2.0: click **👁 Preview in Browser** at the top of **Broadcaster → Online**. Your browser opens with the announcement drawn the way Discord shows it, with the settings as they are in the Settings window, unsaved changes included, so you can try a setting and look again without saving. Tabs on the page switch to the ended message, to a Streamer Friend's announcement, and between Twitch, YouTube and Kick; the light theme and the phone width are one click away. The same button sits on Broadcaster → Offline and on both Streamer Friends pages.
+
+Nothing is posted. The stream in the preview is the last one BsA announced, or a made-up one if there is none yet, and the page draws its own copy of Discord, so spacing can differ a little from the real message.
+
 **Q: I stream to Twitch, YouTube and Kick at the same time. Can that be one announcement?**
 
 Yes, since v2.2.0: tick **One Card for Multistreams** on **Broadcaster → Online**. The first platform to go live posts the announcement as usual. Every platform that follows within **Multistream Join Window (Minutes)** (15 by default, 0 means any time while the card is live) is added to that card instead of getting a post of its own: one line, viewer count and **Watch** button per platform. The mentions go out once. When a platform ends it stays on the card as ended, and the card becomes the ended message once every platform has ended. A platform that starts after the window gets its own announcement, as before.
