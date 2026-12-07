@@ -52,6 +52,10 @@ to each in turn; an orange dot in the sidebar marks the pages they are on. Closi
 save them first. The ☰ menu switches between the light and dark theme, resets the page in view, or resets everything
 after keeping a copy of your settings.
 
+The four pages that shape a message, **Broadcaster** and **Streamer Friends** → **Online** and **Offline**, have
+**👁 Preview in Browser** at the top right. It opens your browser with the message as Discord would show it, with the
+settings as they are in the window, unsaved ones included. Nothing is posted.
+
 Bot tokens, API keys, client secrets and webhook URLs show as dots. 👁 beside one shows it until you click elsewhere;
 to replace one, paste the new value straight into the dots with `Ctrl+V`.
 
@@ -111,6 +115,12 @@ The post that goes out when you go live:
   card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the color comes from — your profile color, a random one, or a fixed color per platform.
   The swatch beside each color opens a picker.
 - **Messages:** a line above the embed (**Hypeline Message**) and the embed's own text.
+
+**👁 Preview in Browser** shows the result before you go live. Tabs on the page switch between your stream and a
+Streamer Friend, live and ended, and between Twitch, YouTube and Kick. The stream in it is the last one BsA announced,
+or a made-up one before there is any; click the button again after a change.
+
+<p align="center"><img src="Assets/setup-guide/preview-in-browser.png" alt="Preview in Browser" width="680"></p>
 
 ### Offline
 <p align="center"><img src="Assets/setup-guide/broadcaster-offline.png" alt="Broadcaster Offline page" width="680"></p>

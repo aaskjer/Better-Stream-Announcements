@@ -20,6 +20,10 @@ All notable changes to Better Stream Announcements are documented here.
 - **One card for multistreams.** Going live on Twitch, YouTube and Kick at once can now make one announcement instead of one per platform: Broadcaster → Online → **One Card for Multistreams**, off by default. A platform that goes live within **Multistream Join Window** (15 minutes by default) of the first one joins its card, with a line, a viewer count and a **Watch** button of its own. The mentions go out once. A platform that ends stays on the card as ended, and the card turns into the ended message once the last one has ended. GameVox and Stoat get the platforms as links in a **Platforms** field; Custom Crosspost gets the first platform's announcement only.
 - **Stream length on the ended message.** The ended message says how long the stream ran — "⏱️ Live for **3h 12m**" on a card, a **Live for** field on a classic embed. When it ended stays where it was, in the footer. **Show Stream Length** on Broadcaster → Offline and Streamer Friends → Offline, on by default.
 - **Custom Crosspost layouts.** `/crosspost setup` has a new step before the webhook: **Normal**, the full announcement, or **Compact**, one small card per stream with the game, the viewers, when it started and a **Watch** button on the side. The step shows a preview of the layout you pick. `/crosspost list` marks compact subscriptions; the ones from before stay **Normal**. Normal arrives the way your own server gets it (card or classic embed), Compact is always a card.
+- **See an announcement before it goes out.** **👁 Preview in Browser**, at the top of Broadcaster → Online and Offline and Streamer Friends → Online and Offline, opens your browser with the four messages (your stream live and ended, a friend's live and ended) drawn the way Discord shows them. It uses the settings as they are in the window, unsaved changes included, and posts nothing.
+  - Twitch, YouTube and Kick have a tab each, and the page switches between the light and dark theme and between desktop and phone width.
+  - The stream in it is the last one BsA announced or saw, or a made-up one before there is any. Notes above the message say what comes from the stream itself, such as the profile color or the box art.
+  - Discord draws the real thing: small differences in spacing are the page's. GameVox and Stoat get the classic embed as before.
 
 ### Changed
 - **Buttons through webhooks.** A webhook made in a channel's settings used to drop the **Watch** button and the **VOD/Channel** button, so only the bot showed them. BsA now asks Discord to keep them, so both work with a webhook too, on cards and on classic embeds. Custom Crosspost deliveries get theirs the same way.
@@ -47,8 +51,8 @@ All notable changes to Better Stream Announcements are documented here.
 - **Switching the theme or resetting to defaults dropped the update note** from the window title.
 
 ### Documentation
-- **Setup Guide:** new screenshots of every settings page that changed; webhooks no longer read as button-less; the crosspost layout step; the search list, the unsaved-changes count, the covered keys, the switches and folds, and the reset menu.
-- **FAQ:** what the Components V2 layout is and how to keep the classic embed, the Custom Crosspost layouts, one card for a multistream, the update notice, and resetting one page or everything.
+- **Setup Guide:** new screenshots of every settings page that changed; webhooks no longer read as button-less; the crosspost layout step; the search list, the unsaved-changes count, the covered keys, the switches and folds, the reset menu, and **Preview in Browser**.
+- **FAQ:** what the Components V2 layout is and how to keep the classic embed, the Custom Crosspost layouts, one card for a multistream, the update notice, resetting one page or everything, and seeing an announcement before you go live.
 
 ## v2.1.1 — GameVox and Stoat Without Discord
 
