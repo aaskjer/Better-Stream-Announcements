@@ -187,7 +187,8 @@ friend `aaskjer` (case-sensitive). A YouTube `@handle` goes in without the `@`, 
 
 What a friend's announcement turns into once they end: an ended message, with how long they were live if **Show Stream
 Length** is on, and whether the announcement is removed **Hour(s) till removal** later — on Discord, GameVox and Stoat
-alike — so the promotion channel stays clean.
+alike — so the promotion channel stays clean. Under **Messages**, **Custom Stream Title** replaces their last title and
+**Generic Description** is the text under it, with the same placeholders as on Online.
 
 ## Discord Bot
 
