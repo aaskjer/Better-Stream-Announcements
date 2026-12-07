@@ -114,7 +114,8 @@ The post that goes out when you go live:
   follow your announcement channel (**Auto Crosspost**), the card or the classic embed (**Components V2 Layout**), one
   card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the color comes from — your profile color, a random one, or a fixed color per platform.
   The swatch beside each color opens a picker.
-- **Messages:** a line above the embed (**Hypeline Message**) and the embed's own text.
+- **Messages:** a line above the embed (**Hypeline Message**), a title of your own in place of your stream title
+  (**Custom Stream Title**) and the embed's own text.
 
 **👁 Preview in Browser** shows the result before you go live. Tabs on the page switch between your stream and a
 Streamer Friend, live and ended, and between Twitch, YouTube and Kick. The button asks those platforms for your
@@ -132,7 +133,8 @@ the stream-ended one; with it off, a separate message is posted, and a **Channel
 channel (bot only). Mentions, content, a VOD or channel button, the color and the texts work as on Online, and
 **Show Stream Length** adds how long the stream ran ("Live for 3h 12m"), from when the platform says the stream started
 rather than from the announcement; on a multistream card, the length of the platform that ended last. The card or embed
-follows Online's **Components V2 Layout**.
+follows Online's **Components V2 Layout**. **Use My Profile Color** takes the color Online read when you went live. An
+edited post keeps the **Hypeline Message** but not the mentions, since an edit pings no one.
 
 ## Streamer Friends
 
@@ -175,7 +177,8 @@ that platform.
 
 How a friend's live announcement looks: the same filters, mentions and content as your own, **Update Announcements**,
 **Components V2 Layout** (a card with a **Watch Stream** button, or the classic embed), **Use Streamer's Profile Color**,
-a color per platform, and a **Generic Description** for everyone.
+a color per platform, and a **Hypeline Message**, **Custom Stream Title** and **Generic Description** for everyone, with
+placeholders such as `{user}` and `{game}` filled in for each friend.
 
 A friend can have a text of their own. In that platform's Streamer Friends action, add a `Set Argument` sub-action to the
 group `Custom Messages` and name the variable after the friend as they stand in your list: `%aaskjerMessage%` for the
@@ -187,8 +190,9 @@ friend `aaskjer` (case-sensitive). A YouTube `@handle` goes in without the `@`, 
 
 What a friend's announcement turns into once they end: an ended message, with how long they were live if **Show Stream
 Length** is on, and whether the announcement is removed **Hour(s) till removal** later — on Discord, GameVox and Stoat
-alike — so the promotion channel stays clean. Under **Messages**, **Custom Stream Title** replaces their last title and
-**Generic Description** is the text under it, with the same placeholders as on Online.
+alike — so the promotion channel stays clean. Under **Messages**, **Hypeline Message** is the line above it, **Custom
+Stream Title** replaces their last title and **Generic Description** is the text under it, with the same placeholders as on
+Online. **Use Streamer's Profile Color** colors it like the live one, except on Rumble and TikTok.
 
 ## Discord Bot
 
