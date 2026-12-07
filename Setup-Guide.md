@@ -117,8 +117,10 @@ The post that goes out when you go live:
 - **Messages:** a line above the embed (**Hypeline Message**) and the embed's own text.
 
 **👁 Preview in Browser** shows the result before you go live. Tabs on the page switch between your stream and a
-Streamer Friend, live and ended, and between Twitch, YouTube and Kick. The stream in it is the last one BsA announced,
-or a made-up one before there is any; click the button again after a change.
+Streamer Friend, live and ended, and between Twitch, YouTube and Kick. The button asks those platforms for your
+channels and the first friend on each list, with the logins and keys you already set up, so the names, pictures, titles
+and categories are the real ones; a stream that is live right now brings its viewers and its picture too. Notes above
+the message say what is an example. Click the button again after a change.
 
 <p align="center"><img src="Assets/setup-guide/preview-in-browser.png" alt="Preview in Browser" width="680"></p>
 
