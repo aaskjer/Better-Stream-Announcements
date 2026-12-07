@@ -115,7 +115,8 @@ The post that goes out when you go live:
   card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the color comes from — your profile color, a random one, or a fixed color per platform.
   The swatch beside each color opens a picker.
 - **Messages:** a line above the embed (**Hypeline Message**), a title of your own in place of your stream title
-  (**Custom Stream Title**) and the embed's own text.
+  (**Custom Stream Title**) and the embed's own text. All three take placeholders such as `{title}` and `{game}`; the chips
+  under each box put one in. On a multistream card they hold the details of Twitch, else Kick, else YouTube.
 
 **👁 Preview in Browser** shows the result before you go live. Tabs on the page switch between your stream and a
 Streamer Friend, live and ended, and between Twitch, YouTube and Kick. The button asks those platforms for your
@@ -134,7 +135,8 @@ channel (bot only). Mentions, content, a VOD or channel button, the color and th
 **Show Stream Length** adds how long the stream ran ("Live for 3h 12m"), from when the platform says the stream started
 rather than from the announcement; on a multistream card, the length of the platform that ended last. The card or embed
 follows Online's **Components V2 Layout**. **Use My Profile Color** takes the color Online read when you went live. An
-edited post keeps the **Hypeline Message** but not the mentions, since an edit pings no one.
+edited post keeps the **Hypeline Message** but not the mentions, since an edit pings no one. The texts here take
+`{user}`, `{title}`, `{game}` and `{url}` too, filled with the stream that ended.
 
 ## Streamer Friends
 
