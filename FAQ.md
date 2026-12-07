@@ -121,7 +121,8 @@ Per streamer, in this order:
 2. **Everyone else:** the dominant color of their profile picture. Pixels count by how saturated they are, so a small vivid logo beats a large muted background, and a fully greyscale avatar gives a matching grey instead of a random hue.
 3. If neither works: **Random Embed Color** (if it's on), then your fixed per-platform hex.
 
-Results are cached in memory, so each friend's color is looked up once, not on every poll.
+Results are cached in memory, so each friend's color is looked up once, not on every poll. The ended message has a
+switch of its own on Streamer Friends → Offline, which picks the color the same way.
 
 **Q: "Use Streamer's Profile Color" isn't working for my Kick friends.**
 
