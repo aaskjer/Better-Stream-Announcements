@@ -130,8 +130,9 @@ the message say what is an example. Click the button again after a change.
 What happens to that post when you stop. With **Edit Live Announcement Instead** on (the default), the live post turns into
 the stream-ended one; with it off, a separate message is posted, and a **Channel-ID** here sends that message to another
 channel (bot only). Mentions, content, a VOD or channel button, the color and the texts work as on Online, and
-**Show Stream Length** adds how long the stream ran ("Live for 3h 12m"). The card or embed follows Online's
-**Components V2 Layout**.
+**Show Stream Length** adds how long the stream ran ("Live for 3h 12m"), from when the platform says the stream started
+rather than from the announcement; on a multistream card, the length of the platform that ended last. The card or embed
+follows Online's **Components V2 Layout**.
 
 ## Streamer Friends
 

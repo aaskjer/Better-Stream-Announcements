@@ -139,6 +139,12 @@ Two different features with a similar name:
 - **Auto Crosspost** (`BA_AutoCrosspost` / `SF_AutoCrosspost`) presses Discord's own **Publish** button on your announcement, so servers that *follow* your announcement channel get it too. Your channel has to be an Announcement channel.
 - **Custom Crosspost** (its own section below) is an opt-in system where members register their *own* webhook and receive copies of the announcements in their own server. Nobody has to follow anything.
 
+**Q: How does BsA know how long the stream ran?**
+
+It asks the platform. **Show Stream Length** on Broadcaster → Offline counts from when Twitch, YouTube or Kick says your stream started, which Broadcaster Online notes when it announces the stream, so a late announcement doesn't make the stream look shorter. On YouTube it also asks when the broadcast ended, because Streamer.bot only notices that at its next check; Twitch and Kick tell Streamer.bot right away, so the offline event marks the end. When a platform doesn't answer (no Google API key, no Kick app), BsA counts from its own announcement as before. A multistream card shows the length of the platform that ended last.
+
+For a Streamer Friend, the start is the platform's too (Picarto doesn't say, so there it's when BsA first saw the stream). The end is the last check that saw the stream live, or, on YouTube and Owncast, the end the platform reports.
+
 ---
 
 ## 👥 Streamer Friends
