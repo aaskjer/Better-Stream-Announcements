@@ -85,6 +85,12 @@ Yes, since v2.2.0: tick **One Card for Multistreams** on **Broadcaster → Onlin
 
 GameVox and Stoat list the platforms as links in a **Platforms** field of the classic embed. Custom Crosspost delivers the first platform's announcement only, since it can't edit what it already posted.
 
+**Q: Where do the platform logos on the multistream card come from?**
+
+From your bot. When the bot posts the card, BsA gives the bot's Discord application three emojis of its own, `bsa_twitch`, `bsa_youtube` and `bsa_kick`, the first time it draws a card, and each platform's line starts with its logo. An application's emojis work in every server its bot posts in, so there is nothing to add to your server and no emoji slot is used there. You'll find them in the [Discord Developer Portal](https://discord.com/developers/applications) under your application → **Emojis**. Delete them and BsA puts them back within a day.
+
+A card posted through a webhook shows a colored dot per platform instead, since a webhook can't count on the bot's emojis; so do GameVox and Stoat. If Discord won't take the emojis, the bot's card uses the dots too, and the Streamer.bot log says why.
+
 **Q: Can BsA announce on GameVox or Stoat instead of, or as well as, Discord?**
 
 Yes. Broadcaster → Platforms and Streamer Friends → Platforms each take a GameVox webhook and a Stoat webhook. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once **Remove Old Message** takes it down. A target that isn't set up, or that refuses a post, never holds the other two back, so a GameVox or Stoat webhook on its own is enough to announce with.
