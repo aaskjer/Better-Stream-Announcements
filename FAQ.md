@@ -40,7 +40,7 @@ If the Settings window happens to be open while you do this, that's fine: saving
 
 **Q: What are the welcome questions?**
 
-Five pages that open before the Settings window the first time, while BsA has nowhere to post yet: where announcements go, where you stream, who is pinged, how the announcement looks, and whether to announce other streamers on Twitch. Each answer is saved straight into its setting, and the last page can switch on `Broadcaster Online`, `Broadcaster Offline` and the Twitch timer for you. Every page starts on what is saved, so an answer you leave as it is changes nothing. **☰ → Welcome Questions…** in the Settings window asks them again; an existing install never sees them unasked.
+Five pages that open before the Settings window the first time, while BsA has nowhere to post yet: where announcements go, where you stream, who is pinged, how the announcement looks, whether to announce other streamers on Twitch, and what else your own bot should do (Bot Presence, Role Assign, Custom Crosspost). The ping question takes as many answers as you like. Each answer is saved straight into its setting, and **Done** switches on in Streamer.bot what they set up for the first time: `Broadcaster Online` and `Broadcaster Offline` once your announcements have somewhere to go, the Twitch timer once there are Twitch friends. Every page starts on what is saved, so an answer you leave as it is changes nothing. **☰ → Welcome Questions…** in the Settings window asks them again; an existing install never sees them unasked.
 
 ---
 
@@ -286,6 +286,7 @@ They're replaced by the slash commands above. Discord increasingly expects bots 
 
 Historically, two causes:
 - `Profile Update On Start` only pushes changes when Streamer.bot starts. You don't need it for live edits.
+- The switch in the **Bot Profile** heading is off. While it is, BsA leaves the profile alone; switching it on pushes the fields.
 - `Profile Banner Url` and `Profile Description` used to be settings that weren't connected to Discord at all. They work now: the banner goes through Discord's user-profile endpoint together with the avatar, and the description is Discord's application-level "About Me", updated separately. Edits to `settings.json`, including the GUI's Save button, apply on their own within about a second; no restart or admin command needed.
 
 **Q: Why does `/bsa reload-profile` sometimes say it's rate-limited?**
