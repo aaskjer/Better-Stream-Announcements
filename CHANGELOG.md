@@ -62,8 +62,9 @@ All notable changes to Better Stream Announcements are documented here.
 - **Switching the theme or resetting to defaults dropped the update note** from the window title.
 
 ### Documentation
-- **Setup Guide:** new screenshots of every settings page that changed; webhooks no longer read as button-less; the crosspost layout step; the search list, the unsaved-changes count, the covered keys, the switches and folds, the reset menu, and **Preview in Browser**.
-- **FAQ:** what the Components V2 layout is and how to keep the classic embed, the Custom Crosspost layouts, one card for a multistream, the update notice, resetting one page or everything, and seeing an announcement before you go live.
+- **Setup Guide:** new screenshots of every settings page that changed; webhooks no longer read as button-less; the crosspost layout step; the messages and their placeholders on Online and Offline, the profile color and the stream length of the ended message; the search list, the unsaved-changes count, the covered keys, the switches and folds, the reset menu, and **Preview in Browser**.
+- **FAQ:** what the Components V2 layout is and how to keep the classic embed, the Custom Crosspost layouts, one card for a multistream and where its platform logos come from, how BsA knows how long the stream ran, which placeholders the messages take, the update notice, resetting one page or everything, and seeing an announcement before you go live.
+- **README:** the highlights name Stoat and GameVox, the stream length, your own texts with placeholders and the preview in your browser.
 
 ## v2.1.1 — GameVox and Stoat Without Discord
 
