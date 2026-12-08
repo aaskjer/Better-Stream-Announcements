@@ -37,7 +37,8 @@ Two things come switched off, so nothing is posted before you have set it up:
   `Actions` once [Broadcaster → Platforms](#platforms) has somewhere to post. Check them again after an update, since
   the import can bring them back switched off.
 
-The last of the [welcome questions](#welcome-questions) can switch on both actions and the Twitch timer for you.
+The [welcome questions](#welcome-questions) switch on both actions for you once they give your announcements somewhere
+to go, and the Twitch timer once they add Twitch friends.
 
 ---
 
@@ -79,11 +80,16 @@ page each:
 1. **Where should your announcements go?** A Discord webhook or your own bot, and GameVox and Stoat if you use them.
 2. **Where do you stream?** Twitch, YouTube and Kick, with the keys YouTube and Kick need, and whether a multistream
    gets one card.
-3. **Who should be pinged?** Everyone, whoever is online, one or more roles, or nobody.
+3. **Who should be pinged?** Everyone, whoever is online, one or more roles — as many as you like — or nobody.
 4. **How should the announcement look?** A card or the classic embed, kept up to date while you stream or not, with
    or without the viewer count, and the line above it.
-5. **Do you want to announce other streamers too?** Streamer Friends on Twitch, with the app they need. This page also
-   switches on `Broadcaster Online`, `Broadcaster Offline` and the Twitch timer for you.
+5. **Do you want to announce other streamers too?** Streamer Friends on Twitch, with the app they need. Below that,
+   **what else should your bot do?** [Bot Presence](#bot-presence), [Role Assign](#role-assign) with its ISLIVE role,
+   and [Custom Crosspost](#custom-crosspost); these need your own bot.
+
+**Done** also switches on in Streamer.bot what the answers set up for the first time: `Broadcaster Online` and
+`Broadcaster Offline` once your announcements have somewhere to go, the Twitch timer once there are Twitch friends.
+Anything set up before stays as it is, so an action you switched off on purpose stays off.
 
 Each page starts on what is saved, and an answer left as shown changes nothing. **Done** saves the answers and opens the
 window, **Skip** opens it without them. ☰ → **Welcome Questions…** asks them again at any time; everything they set is
@@ -225,8 +231,9 @@ Online. **Use Streamer's Profile Color** colors it like the live one, except on 
 
 Your own Discord bot: its token, your **Server ID** and the bot admins (users or roles; while empty, everyone with
 **Manage Server** counts as one). Below that, the status and activity it shows, and its name, avatar, banner and
-description. A webhook alone needs none of this, but the bot is what runs the slash commands, the roles and the Watch
-button.
+description. **Bot Presence** and **Bot Profile** each have a switch in their heading: with Bot Profile off, BsA leaves
+the bot's name, avatar, banner and description as they are on Discord. A webhook alone needs none of this, but the bot is
+what runs the slash commands, the roles and the Watch button.
 
 **Slash Commands → Register Again** pushes `/bsa`, `/streamerfriends` and `/crosspost` to Discord once more, for example
 after inviting the bot again.
@@ -243,7 +250,7 @@ after inviting the bot again.
 <p align="center"><img src="Assets/setup-guide/custom-crosspost.png" alt="Custom Crosspost page" width="680"></p>
 
 Members send chosen announcements to a channel on their own server through their own webhook, set up with
-`/crosspost setup`. Each subscription picks a layout there, with a preview: **Normal**, the full announcement, or
+`/crosspost setup`, while the switch in the card's heading is on; subscriptions that exist keep running while it is off. Each subscription picks a layout there, with a preview: **Normal**, the full announcement, or
 **Compact**, one small card per stream with a **Watch** button on the side. Their webhook URLs are stored encrypted
 with a key tied to this Windows account: use **Recovery Code → Show** and keep the code somewhere safe, it is the
 only way to take the subscriptions to another PC.
