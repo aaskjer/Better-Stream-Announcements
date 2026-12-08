@@ -37,20 +37,23 @@ Two things come switched off, so nothing is posted before you have set it up:
   `Actions` once [Broadcaster → Platforms](#platforms) has somewhere to post. Check them again after an update, since
   the import can bring them back switched off.
 
+The last of the [welcome questions](#welcome-questions) can switch on both actions and the Twitch timer for you.
+
 ---
 
 # Setup
 
 Go to `Actions`, select `[BsA] - .Settings`, right-click the `Test` trigger and choose `Test Trigger`. That opens the
-Settings window.
+Settings window; on a new install, the [welcome questions](#welcome-questions) come first.
 
 The pages sit in a sidebar, in four groups — **Broadcaster**, **Streamer Friends**, **Discord Bot** and **Help** — with
 **Home** on top. `Ctrl+F` searches every setting, card and page by its name, and every setting by its key: the list
 under the search box says where each one is, and `Enter` or a click goes there. `Ctrl+S` saves and keeps the window
 open, `Save & Exit` closes it. The footer counts what you have changed: hover it to see which settings, click it to go
 to each in turn; an orange dot in the sidebar marks the pages they are on. Closing with unsaved changes asks whether to
-save them first. The ☰ menu switches between the light and dark theme, resets the page in view, or resets everything
-after keeping a copy of your settings.
+save them first. The ☰ menu switches between the light and dark theme, asks the welcome questions again, opens
+[Backup & Restore](#backup--restore), resets the page in view, or resets everything after keeping a copy of your
+settings.
 
 The four pages that shape a message, **Broadcaster** and **Streamer Friends** → **Online** and **Offline**, have
 **👁 Preview in Browser** at the top right. It opens your browser with the message as Discord would show it, with the
@@ -67,12 +70,31 @@ find a Discord ID. Every setting is stored in `Announcements\Discord\settings.js
 Most Discord picks can also be made from Discord itself: `/bsa setup` chooses channels, ping roles, ISLIVE roles and bot
 admins from Discord's own menus, so you never copy an ID by hand. It needs [your own bot](#create-a-discord-bot).
 
+## Welcome Questions
+<p align="center"><img src="Assets/setup-guide/welcome.png" alt="The first welcome question" width="480"></p>
+
+The first time the Settings window opens on an install with nowhere to post yet, five questions come before it, one
+page each:
+
+1. **Where should your announcements go?** A Discord webhook or your own bot, and GameVox and Stoat if you use them.
+2. **Where do you stream?** Twitch, YouTube and Kick, with the keys YouTube and Kick need, and whether a multistream
+   gets one card.
+3. **Who should be pinged?** Everyone, whoever is online, one or more roles, or nobody.
+4. **How should the announcement look?** A card or the classic embed, kept up to date while you stream or not, with
+   or without the viewer count, and the line above it.
+5. **Do you want to announce other streamers too?** Streamer Friends on Twitch, with the app they need. This page also
+   switches on `Broadcaster Online`, `Broadcaster Offline` and the Twitch timer for you.
+
+Each page starts on what is saved, and an answer left as shown changes nothing. **Done** saves the answers and opens the
+window, **Skip** opens it without them. ☰ → **Welcome Questions…** asks them again at any time; everything they set is
+also on its own page.
+
 ## Home
 <p align="center"><img src="Assets/setup-guide/home.png" alt="Home page" width="680"></p>
 
-**Right Now** shows who is live, where announcements go and how many Streamer Friends each platform has. **Start Here**
-walks through the setup in five steps, each with a button to its page; **Hide** puts it away, and About brings it back.
-**Today** counts the announcements, warnings and errors in today's log and names the last problem.
+**Right Now** shows who is live, where announcements go and how many Streamer Friends each platform has; while nothing
+is set up to post, it points to Broadcaster → Platforms and the welcome questions. **Today** counts the announcements,
+warnings and errors in today's log and names the last problem.
 
 ## Where Announcements Go
 
@@ -234,6 +256,21 @@ only way to take the subscriptions to another PC.
 Everything BsA wrote to Streamer.bot's log, one day at a time, plus what Streamer.bot itself reported about a BsA action
 — an error naming it, or a script that would not compile. Filter by day, action, level and text; select a line to read it
 in full. Start here when something is not posted.
+
+### Backup & Restore
+<p align="center"><img src="Assets/setup-guide/backup-restore.png" alt="Backup & Restore page" width="680"></p>
+
+**Back Up Now** saves the window and copies `settings.json` into a dated folder, `BsA-Backup-<date>_<time>`. With
+**Custom Crosspost Subscriptions** ticked, `BsA_Crosspost.json` and its key go along. Backups land in
+`Announcements\Discord\Backups` unless **Backup Folder** names another place; a second drive, a USB stick or a folder
+your cloud storage syncs outlasts a broken disk. 📁 opens the folder. A backup holds your bot token, webhooks and keys,
+so keep it the way you keep a password.
+
+**Restore From A Backup…** asks for `settings.json` in a backup folder, says what the backup holds and asks before it
+replaces anything. It backs up what is in use first (`…-before-restore`), so a restore can be undone the same way, and
+then opens the window again with the restored settings. The crosspost key only works under the Windows account that
+made it: on a new PC, bring the subscriptions back with the recovery code under
+[Discord Bot → Custom Crosspost](#custom-crosspost).
 
 ---
 
