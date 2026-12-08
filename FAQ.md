@@ -79,6 +79,16 @@ Yes, since v2.2.0: click **👁 Preview in Browser** at the top of **Broadcaster
 
 Nothing is posted. The button asks Twitch, YouTube and Kick for your channels and for the first Streamer Friend on each list, with the logins and keys BsA already has, so names, pictures, titles and categories are real, and a stream that is live right now brings its viewers and picture along. Whatever a platform can't tell (a viewer count while you're offline) or won't answer (no Kick app set up, no Google API key) is filled in with an example, and the notes above the message say so. The page draws its own copy of Discord, so spacing can differ a little from the real message.
 
+**Q: Which placeholders can I use in the messages?**
+
+`{user}` (the channel name), `{title}` (the stream title), `{game}` (the category), `{url}` (the link to the stream) and `{viewers}` (the viewer count). They work in **Hypeline Message**, **Custom Stream Title** and the description on **Broadcaster** and **Streamer Friends** → **Online** and **Offline**; on Broadcaster since v2.2.0. The chips under each text box are the ones it knows, and a click puts one in where the cursor is.
+
+- **Broadcaster → Offline** fills them with the stream that just ended, and `{url}` is your channel; `{viewers}` is not among its chips.
+- **One Card for Multistreams** fills them with the details of Twitch, else Kick, else YouTube, and `{viewers}` counts all platforms together.
+- **Streamer Friends** fill them with each friend's own details.
+
+**👁 Preview in Browser** shows them filled in.
+
 **Q: I stream to Twitch, YouTube and Kick at the same time. Can that be one announcement?**
 
 Yes, since v2.2.0: tick **One Card for Multistreams** on **Broadcaster → Online**. The first platform to go live posts the announcement as usual. Every platform that follows within **Multistream Join Window (Minutes)** (15 by default, 0 means any time while the card is live) is added to that card instead of getting a post of its own: one line, viewer count and **Watch** button per platform. The mentions go out once. When a platform ends it stays on the card as ended, and the card becomes the ended message once every platform has ended. A platform that starts after the window gets its own announcement, as before.
@@ -122,7 +132,8 @@ Per streamer, in this order:
 3. If neither works: **Random Embed Color** (if it's on), then your fixed per-platform hex.
 
 Results are cached in memory, so each friend's color is looked up once, not on every poll. The ended message has a
-switch of its own on Streamer Friends → Offline, which picks the color the same way.
+switch of its own on Streamer Friends → Offline, which picks the color the same way. For your own stream, **Use My
+Profile Color** on Broadcaster → Offline reuses the color Broadcaster Online found when you went live.
 
 **Q: "Use Streamer's Profile Color" isn't working for my Kick friends.**
 
