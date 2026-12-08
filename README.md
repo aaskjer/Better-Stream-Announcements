@@ -36,11 +36,13 @@ runs perfectly 24/7 on a remote server.
 
 ## ✨ Highlights
 
-- 📣 **Go-live and stream-ended posts.** Embeds for your own channel, posted to Discord automatically.
+- 📣 **Go-live and stream-ended posts.** For your own channel, posted by themselves to Discord, Stoat or GameVox,
+  or all three. The ended message says how long you were live.
 - 📡 **Seven platforms.** Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok, with consistent
   announcements across all of them. Multistreaming? Your platforms can share one announcement.
 - 🎨 **Announcements the way you want them.** Discord's Components V2 cards or classic embeds, with game info,
-  viewer and follower counts, tags, box art, preview images, the stream length and a Watch button.
+  viewer and follower counts, tags, box art, preview images, the stream length and a Watch button. Your own line
+  above it, title and description take placeholders such as `{title}` and `{game}`.
 - 🤝 **Streamer Friends.** It tracks the creators you select and announces their streams too, mapped to
   Discord roles and platform accounts.
 - 🔔 **Control over pings.** @everyone, @here or role mentions, automatic crossposting and cooldowns.
@@ -48,7 +50,8 @@ runs perfectly 24/7 on a remote server.
   announcements and roles.
 - ⌨️ **Slash commands.** `/bsa`, `/streamerfriends` and `/crosspost`. `/bsa setup` picks channels, ping roles
   and ISLIVE roles with Discord's own pickers, so nobody has to copy IDs by hand.
-- ⚙️ **A settings window.** Configuration, theming and troubleshooting without editing code.
+- ⚙️ **A settings window.** Configuration, theming and troubleshooting without editing code, and a preview in your
+  browser that shows an announcement before it goes out.
 
 ---
 
