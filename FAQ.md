@@ -38,9 +38,23 @@ If the Settings window happens to be open while you do this, that's fine: saving
 
 ---
 
+**Q: What are the welcome questions?**
+
+Five pages that open before the Settings window the first time, while BsA has nowhere to post yet: where announcements go, where you stream, who is pinged, how the announcement looks, and whether to announce other streamers on Twitch. Each answer is saved straight into its setting, and the last page can switch on `Broadcaster Online`, `Broadcaster Offline` and the Twitch timer for you. Every page starts on what is saved, so an answer you leave as it is changes nothing. **☰ → Welcome Questions…** in the Settings window asks them again; an existing install never sees them unasked.
+
+---
+
+**Q: How do I back up my settings, or take them to a new PC?**
+
+In the Settings window under **Help → Backup & Restore**, which the **☰** menu opens as well. **Back Up Now** saves the window and writes a dated folder with a copy of `settings.json`; with **Custom Crosspost Subscriptions** ticked, `BsA_Crosspost.json` and its key go along. Backups go to `Announcements\Discord\Backups` next to Streamer.bot unless **Backup Folder** names another place, such as a second drive, a USB stick or a folder your cloud storage syncs. A backup holds your bot token, webhooks and keys, so keep it the way you keep a password.
+
+**Restore From A Backup…** takes `settings.json` from a backup folder, shows what the backup holds and asks first. Before it puts the backup's files in place, it backs up what is in use, so a restore can be undone the same way. On a new PC: import BsA, restore your backup, then switch on the actions and timers you use. The Custom Crosspost subscriptions also need their **recovery code** there, since the key only works under the Windows account that made it (see the moving-PC question under Custom Crosspost).
+
+---
+
 **Q: How do I reset settings to defaults?**
 
-Open the **☰** menu at the top left of the Settings window. **Reset This Page…** puts every setting on the page in view back to its default; nothing is written until you save, so **Cancel** undoes it. **Reset Everything…** rewrites `settings.json` with factory values and reopens the window. It first keeps a copy of your settings as `settings.before-reset-<date>-<time>.json` in the same folder, and **Undo Reset** in the notice that follows brings them back. Your bot token, webhooks and keys go with a full reset too; the theme stays either way. **Show Debug / Testing Sections** is a separate toggle under **About → Advanced**; it only reveals the debug checkboxes mentioned elsewhere in this FAQ and doesn't reset anything.
+Open the **☰** menu at the top left of the Settings window. **Reset This Page…** puts every setting on the page in view back to its default; nothing is written until you save, so **Cancel** undoes it. **Reset Everything…** rewrites `settings.json` with factory values and reopens the window. It first keeps a copy of your settings as `settings.before-reset-<date>-<time>.json` in the same folder, and **Undo Reset** in the notice that follows brings them back. To keep more than that one copy, use **Help → Backup & Restore**. Your bot token, webhooks and keys go with a full reset too; the theme stays either way. **Show Debug / Testing Sections** is a separate toggle under **About → Advanced**; it only reveals the debug checkboxes mentioned elsewhere in this FAQ and doesn't reset anything.
 
 ---
 
@@ -356,7 +370,7 @@ The key for that encryption (`BsA_Crosspost.key`) is itself protected by Windows
 
 **Q: I'm moving to a new PC / reinstalling Windows. What happens to the crosspost subscriptions?**
 
-Because the key only works for your current Windows account, you need the **recovery code**. Get it beforehand under **Discord Bot → Custom Crosspost → Webhook Key → Recovery Code → Show** and keep it somewhere safe, a password manager for example. On the new PC, copy over `BsA_Crosspost.json` as usual and use **Restore From Code**. Before replacing anything, BsA checks whether the code actually opens the stored subscriptions.
+Because the key only works for your current Windows account, you need the **recovery code**. Get it beforehand under **Discord Bot → Custom Crosspost → Webhook Key → Recovery Code → Show** and keep it somewhere safe, a password manager for example. On the new PC, copy over `BsA_Crosspost.json` as usual (a backup from **Help → Backup & Restore** with **Custom Crosspost Subscriptions** ticked carries it) and use **Restore From Code**. Before replacing anything, BsA checks whether the code actually opens the stored subscriptions.
 
 Treat the code like a password: together with `BsA_Crosspost.json` it reveals every member's webhook URL.
 
