@@ -142,12 +142,11 @@ The post that goes out when you go live:
 - **Filters:** post only for certain categories, or for titles that contain a keyword. Empty means always.
 - **Mentions:** @everyone, @here or roles.
 - **Embed Content:** game, box art, viewer and follower counts, tags.
-- **Embed Behavior:** keep the post up to date while you stream (**Update Announcements**), publish it to the servers that
+- **Embed Style:** keep the post up to date while you stream (**Update Announcements**), publish it to the servers that
   follow your announcement channel (**Auto Crosspost**), the card or the classic embed (**Components V2 Layout**), one
-  card for all platforms when you multistream (**One Card for Multistreams**) and the **Watch** button.
-- **Embed Colors:** where the side bar's color comes from — your profile color, a random one, or a fixed color per
-  platform, with **Fallback Embed Color** for a platform whose own color is empty. The swatch beside each color opens a
-  picker.
+  card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the side
+  bar's color comes from — your profile color, a random one, or a fixed color per platform, with **Fallback Embed Color**
+  for a platform whose own color is empty. The swatch beside each color opens a picker.
 - **Messages:** a line above the embed (**Hypeline Message**), a title of your own in place of your stream title
   (**Custom Stream Title**) and the embed's own text. All three take placeholders such as `{title}` and `{game}`; the chips
   under each box put one in. On a multistream card they hold the details of Twitch, else Kick, else YouTube.
@@ -168,7 +167,7 @@ the stream-ended one; with it off, a separate message is posted, and a **Channel
 channel (bot only). Mentions, content, a VOD or channel button and the texts work as on Online, and
 **Show Stream Length** adds how long the stream ran ("Live for 3h 12m"), from when the platform says the stream started
 rather than from the announcement; on a multistream card, the length of the platform that ended last. The card or embed
-follows Online's **Components V2 Layout**. **Embed Colors** has a color per platform and **Random Embed Color**, as on
+follows Online's **Components V2 Layout**. **Embed Style** has a color per platform and **Random Embed Color**, as on
 Online; **Fallback Embed Color**, the one color this page used to have, wins over the platform colors while it holds one,
 so empty it to give each platform its own. **Use My Profile Color** takes the color Online read when you went live. An
 edited post keeps the **Hypeline Message** but not the mentions, since an edit pings no one. The texts here take
@@ -219,7 +218,7 @@ that platform.
 <p align="center"><img src="Assets/setup-guide/friends-online.png" alt="Streamer Friends Online page" width="680"></p>
 
 How a friend's live announcement looks: the same filters, mentions and content as your own, **Update Announcements**,
-**Components V2 Layout** (a card with a **Watch Stream** button, or the classic embed), **Embed Colors** (each friend's
+**Components V2 Layout** (a card with a **Watch Stream** button, or the classic embed), the side bar's color (each friend's
 profile color, a random one or a color per platform), and a **Hypeline Message**, **Custom Stream Title** and **Generic Description** for everyone, with
 placeholders such as `{user}` and `{game}` filled in for each friend.
 
@@ -235,7 +234,7 @@ What a friend's announcement turns into once they end: an ended message, with ho
 Length** is on, and whether the announcement is removed **Hour(s) till removal** later — on Discord, GameVox and Stoat
 alike — so the promotion channel stays clean. Under **Messages**, **Hypeline Message** is the line above it, **Custom
 Stream Title** replaces their last title and **Generic Description** is the text under it, with the same placeholders as on
-Online. **Embed Colors** works as on Broadcaster → Offline: a color per platform, and a **Fallback Embed Color** that wins
+Online. **Embed Style** works as on Broadcaster → Offline: a color per platform, and a **Fallback Embed Color** that wins
 over them while it holds one. **Use Streamer's Profile Color** colors it like the live one, except on Rumble and TikTok.
 
 ## Discord Bot

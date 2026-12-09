@@ -140,7 +140,7 @@ Not while it's on. **Random Embed Color** replaces the fixed per-platform colors
 
 **Q: Every ended message has the same orange. How do I get a color per platform?**
 
-Broadcaster → Offline and Streamer Friends → Offline have a color per platform under **Embed Colors**, like Online. The one color those pages had before is now **Fallback Embed Color**, and while it holds a color it wins over the platform colors, so an install that had `#f15f09` there keeps it. Empty **Fallback Embed Color** and each platform gets its own. **Use My Profile Color** / **Use Streamer's Profile Color** and **Random Embed Color** still go over both.
+Broadcaster → Offline and Streamer Friends → Offline have a color per platform under **Embed Style**, like Online. The one color those pages had before is now **Fallback Embed Color**, and while it holds a color it wins over the platform colors, so an install that had `#f15f09` there keeps it. Empty **Fallback Embed Color** and each platform gets its own. **Use My Profile Color** / **Use Streamer's Profile Color** and **Random Embed Color** still go over both.
 
 **Q: How does "Use Streamer's Profile Color" pick a color?**
 
