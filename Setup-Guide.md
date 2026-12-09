@@ -114,6 +114,8 @@ BsA posts to three places, and each one works on its own:
   uploaded by a bot account.
 
 Set up any one of them, or all three. A target that is not set up, or that refuses a post, never holds the others back.
+Each one has a switch in its card's heading on the Platforms pages: switched off, BsA leaves that target out as if it
+were not set up, and keeps what you entered for when you switch it back on.
 Your own announcements and the Streamer Friends ones have settings of their own, so they can go to different channels.
 
 ## Broadcaster
@@ -126,6 +128,8 @@ Where your own announcement is posted, and the keys your platforms need:
 - **Discord:** a Channel-ID (needs the bot token under [Bot Presence](#bot-presence)) **or** a webhook URL. With both set,
   the channel and the bot win.
 - **GameVox** and **Stoat:** a webhook URL each, both optional.
+- **Discord**, **GameVox** and **Stoat** each have an **On** switch in their heading, for a place you don't use. Discord's
+  covers the ended message's own channel on Offline too.
 - **YouTube** needs a Google API key, **Kick** a Client ID and Client Secret of its own. Twitch needs nothing here: it
   comes through Streamer.bot's own Twitch connection.
 - **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own, and YouTube reports no game.
@@ -140,8 +144,10 @@ The post that goes out when you go live:
 - **Embed Content:** game, box art, viewer and follower counts, tags.
 - **Embed Behavior:** keep the post up to date while you stream (**Update Announcements**), publish it to the servers that
   follow your announcement channel (**Auto Crosspost**), the card or the classic embed (**Components V2 Layout**), one
-  card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the color comes from — your profile color, a random one, or a fixed color per platform.
-  The swatch beside each color opens a picker.
+  card for all platforms when you multistream (**One Card for Multistreams**) and the **Watch** button.
+- **Embed Colors:** where the side bar's color comes from — your profile color, a random one, or a fixed color per
+  platform, with **Fallback Embed Color** for a platform whose own color is empty. The swatch beside each color opens a
+  picker.
 - **Messages:** a line above the embed (**Hypeline Message**), a title of your own in place of your stream title
   (**Custom Stream Title**) and the embed's own text. All three take placeholders such as `{title}` and `{game}`; the chips
   under each box put one in. On a multistream card they hold the details of Twitch, else Kick, else YouTube.
@@ -159,10 +165,12 @@ the message say what is an example. Click the button again after a change.
 
 What happens to that post when you stop. With **Edit Live Announcement Instead** on (the default), the live post turns into
 the stream-ended one; with it off, a separate message is posted, and a **Channel-ID** here sends that message to another
-channel (bot only). Mentions, content, a VOD or channel button, the color and the texts work as on Online, and
+channel (bot only). Mentions, content, a VOD or channel button and the texts work as on Online, and
 **Show Stream Length** adds how long the stream ran ("Live for 3h 12m"), from when the platform says the stream started
 rather than from the announcement; on a multistream card, the length of the platform that ended last. The card or embed
-follows Online's **Components V2 Layout**. **Use My Profile Color** takes the color Online read when you went live. An
+follows Online's **Components V2 Layout**. **Embed Colors** has a color per platform and **Random Embed Color**, as on
+Online; **Fallback Embed Color**, the one color this page used to have, wins over the platform colors while it holds one,
+so empty it to give each platform its own. **Use My Profile Color** takes the color Online read when you went live. An
 edited post keeps the **Hypeline Message** but not the mentions, since an edit pings no one. The texts here take
 `{user}`, `{title}`, `{game}` and `{url}` too, filled with the stream that ended.
 
@@ -179,6 +187,8 @@ the keys their platforms need:
 - **YouTube:** a Google API key. **Kick:** a Client ID and Client Secret.
 - **Picarto:** a Client ID and Client Secret (the token renews itself), or a bearer token.
 - **Owncast, Rumble and TikTok** need nothing.
+
+Discord, GameVox and Stoat each have an **On** switch in their heading here too, separate from your own announcement's.
 
 The Discord Server ID lives under [Bot Presence](#bot-presence); the roles, `/bsa setup` and the slash commands share it.
 
@@ -197,6 +207,9 @@ Who gets announced. Each platform has a list of its own, comma-separated:
 
 With self-linking switched on ([Role Assign](#role-assign)), members add themselves with `/streamerfriends link` instead.
 
+A platform whose `Streamer Friends (…)` action is disabled in Streamer.bot is greyed out here, its list and its live roles
+alike, with a line saying so: nobody on it is checked until you enable the action again.
+
 **Discord ISLIVE Role Assign** gives a friend a Discord role while they are live. Link their platform name to their
 Discord user ID under **Assign Role To** (`aaskjer:123456789012345678`; Owncast and Rumble use `|` instead of `:`, since a
 URL already holds one). **All Platforms** is the role for everyone; a platform's own **ISLIVE Role ID(s)** replace it for
@@ -206,8 +219,8 @@ that platform.
 <p align="center"><img src="Assets/setup-guide/friends-online.png" alt="Streamer Friends Online page" width="680"></p>
 
 How a friend's live announcement looks: the same filters, mentions and content as your own, **Update Announcements**,
-**Components V2 Layout** (a card with a **Watch Stream** button, or the classic embed), **Use Streamer's Profile Color**,
-a color per platform, and a **Hypeline Message**, **Custom Stream Title** and **Generic Description** for everyone, with
+**Components V2 Layout** (a card with a **Watch Stream** button, or the classic embed), **Embed Colors** (each friend's
+profile color, a random one or a color per platform), and a **Hypeline Message**, **Custom Stream Title** and **Generic Description** for everyone, with
 placeholders such as `{user}` and `{game}` filled in for each friend.
 
 A friend can have a text of their own. In that platform's Streamer Friends action, add a `Set Argument` sub-action to the
@@ -222,7 +235,8 @@ What a friend's announcement turns into once they end: an ended message, with ho
 Length** is on, and whether the announcement is removed **Hour(s) till removal** later — on Discord, GameVox and Stoat
 alike — so the promotion channel stays clean. Under **Messages**, **Hypeline Message** is the line above it, **Custom
 Stream Title** replaces their last title and **Generic Description** is the text under it, with the same placeholders as on
-Online. **Use Streamer's Profile Color** colors it like the live one, except on Rumble and TikTok.
+Online. **Embed Colors** works as on Broadcaster → Offline: a color per platform, and a **Fallback Embed Color** that wins
+over them while it holds one. **Use Streamer's Profile Color** colors it like the live one, except on Rumble and TikTok.
 
 ## Discord Bot
 
