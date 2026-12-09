@@ -117,7 +117,7 @@ A card posted through a webhook shows a colored dot per platform instead, since 
 
 **Q: Can BsA announce on GameVox or Stoat instead of, or as well as, Discord?**
 
-Yes. Broadcaster → Platforms and Streamer Friends → Platforms each take a GameVox webhook and a Stoat webhook. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once **Remove Old Message** takes it down. A target that isn't set up, or that refuses a post, never holds the other two back, so a GameVox or Stoat webhook on its own is enough to announce with.
+Yes. Broadcaster → Platforms and Streamer Friends → Platforms each take a GameVox webhook and a Stoat webhook. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once **Remove Old Message** takes it down. A target that isn't set up, or that refuses a post, never holds the other two back, so a GameVox or Stoat webhook on its own is enough to announce with. Each one also has an **On** switch in its heading on both Platforms pages: switched off, it's left out as if it weren't set up, and what you entered stays saved.
 
 What each one leaves out:
 - **GameVox** speaks Discord's webhook API, so it gets the Discord post as a classic embed, minus the buttons and the role mentions (those roles only exist on Discord). The time moves from the embed timestamp into the footer, and it posts under the webhook's own name and picture.
@@ -132,11 +132,15 @@ Check, in this order:
 2. **The actions `Broadcaster Online` and `Broadcaster Offline` are enabled** in Streamer.bot. They come switched off in the import, so nothing goes out before you've set things up.
 3. **Filter by Category / Filter by Title** (Broadcaster → Online → Filters). If either is set, nothing gets posted unless the category matches one of your entries exactly or the title contains your keyword. Empty means no filtering.
 4. A **20-minute cooldown** after your last announcement keeps a shaky reconnect from posting twice. That's intentional; only the hidden `BA_SkipCooldown` debug flag bypasses it (Broadcaster → Online → Debug & Testing, visible once **Show Debug / Testing Sections** is on in About → Advanced).
-5. Nowhere to post: `BOT_Token` + `BA_ChannelId` missing or wrong, no `BA_WebhookUrl` as fallback, and no GameVox or Stoat webhook either. **Home → Right Now** says so in its first line.
+5. Nowhere to post: `BOT_Token` + `BA_ChannelId` missing or wrong, no `BA_WebhookUrl` as fallback, and no GameVox or Stoat webhook either, or the ones you set up are switched off on Broadcaster → Platforms. **Home → Right Now** says so in its first line.
 
 **Q: Random Embed Color is on — do the per-platform hex colors still matter?**
 
 Not while it's on. **Random Embed Color** replaces the fixed per-platform colors completely; they're only used with it off. The one thing that beats it is **Use My Profile Color** / **Use Streamer's Profile Color**, whenever that finds a color.
+
+**Q: Every ended message has the same orange. How do I get a color per platform?**
+
+Broadcaster → Offline and Streamer Friends → Offline have a color per platform under **Embed Colors**, like Online. The one color those pages had before is now **Fallback Embed Color**, and while it holds a color it wins over the platform colors, so an install that had `#f15f09` there keeps it. Empty **Fallback Embed Color** and each platform gets its own. **Use My Profile Color** / **Use Streamer's Profile Color** and **Random Embed Color** still go over both.
 
 **Q: How does "Use Streamer's Profile Color" pick a color?**
 
