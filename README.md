@@ -51,8 +51,8 @@ runs perfectly 24/7 on a remote server.
 - ⌨️ **Slash commands.** `/bsa`, `/streamerfriends` and `/crosspost`. `/bsa setup` picks channels, ping roles
   and ISLIVE roles with Discord's own pickers, so nobody has to copy IDs by hand.
 - ⚙️ **A settings window.** Configuration, theming and troubleshooting without editing code, and a preview in your
-  browser that shows an announcement before it goes out. Five welcome questions set up the basics on a new install,
-  and Backup & Restore keeps dated copies of your settings.
+  browser that shows an announcement before it goes out. A short tour shows you around on a new install, switches
+  turn BsA's actions on and off right there, and Backup & Restore keeps dated copies of your settings.
 
 ---
 
