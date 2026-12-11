@@ -41,7 +41,7 @@ If the Settings window happens to be open while you do this, that's fine: saving
 
 **Q: What is the tour?**
 
-Eleven short stops that show you around the Settings window the first time it opens: Home, the pages, where to start on Broadcaster, the switches that act in Streamer.bot, Streamer Friends, your own bot, search, Save and the Status Log. **Next** goes on, `Esc` ends it, and the **?** at the top right of the window starts it again. Since v3.0.0 it takes the place of the welcome questions.
+Ten short stops that show you around the Settings window the first time it opens: Home, the pages, where to start on Broadcaster, Streamer Friends, your own bot, search, Save and the Status Log. **Next** goes on, `Esc` ends it, and the **?** at the top right of the window starts it again. Since v3.0.0 it takes the place of the welcome questions.
 
 ---
 

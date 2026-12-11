@@ -84,8 +84,7 @@ admins from Discord's own menus, so you never copy an ID by hand. It needs [your
 ## Tour
 <p align="center"><img src="Assets/setup-guide/tour.png" alt="The first stop of the tour" width="680"></p>
 
-Eleven short stops: Home, the pages, where to start on Broadcaster, the switches that act in Streamer.bot, Streamer
-Friends, the bot, search, Save and the Status Log. **Next** goes on, `Esc` ends it, and the **?** at the top right
+Ten short stops: Home, the pages, where to start on Broadcaster, Streamer Friends, the bot, search, Save and the Status Log. **Next** goes on, `Esc` ends it, and the **?** at the top right
 starts it again.
 
 ## Home
