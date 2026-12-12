@@ -110,7 +110,7 @@ Yes, since v3.0.0. Streamer.bot has stream events for Twitch, YouTube and Kick o
 
 **Q: My announcement on YouTube (or Picarto, Owncast, Rumble, TikTok) shows no game. Can it?**
 
-Those platforms don't report one, but since v3.0.0 BsA can read it from your stream title: switch on **Game From Title** on **Broadcaster → Online → Embed Content** and put the game in brackets, e.g. `Hardcore day 3 [Minecraft]`. `( )`, `{ }`, `|pipes without spaces|` and `-- --` work too; the first part that looks like a game counts, and tags like `[DE]`, `[18+]`, `(Day 3)` or `(!discord)` are skipped. With a SteamGridDB key under **Broadcaster → Platforms**, the game brings its box art as well. Twitch and Kick keep the game they report. For your friends, the same switch is on **Streamer Friends → Online → Embed Content** and uses the same key.
+Those platforms don't report one, but since v3.0.0 BsA can read it from your stream title: switch on **Game From Title** on **Broadcaster → Online → Embed Content** and put the game in brackets, e.g. `Hardcore day 3 [Minecraft]`. `( )`, `{ }`, `|pipes without spaces|` and `-- --` work too; the first part that looks like a game counts, and tags like `[DE]`, `[18+]`, `(Day 3)` or `(!discord)` are skipped. With a SteamGridDB key under **Broadcaster → Platforms**, the game brings its box art as well. Twitch and Kick keep the game they report. For your friends, the same switch is on **Streamer Friends → Online → Embed Content**, with a SteamGridDB key of its own under **Streamer Friends → Platforms** (the same key can go into both).
 
 **Q: I stream to Twitch, YouTube and Kick at the same time. Can that be one announcement?**
 

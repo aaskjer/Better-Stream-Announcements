@@ -143,7 +143,7 @@ Where your own announcement is posted, and the keys your platforms need:
   multistream card, with a color per platform on Online and Offline. It doesn't need Streamer Friends.
 - **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own. YouTube, Picarto, Owncast, Rumble
   and TikTok report no game, so they only get box art with **Game From Title** on [Online](#online). Streamer Friends
-  uses the same key.
+  has a key field of its own, so each works without the other; the same key can go into both.
 
 ### Online
 <p align="center"><img src="Assets/setup-guide/broadcaster-online.png" alt="Broadcaster Online tab" width="680"></p>
@@ -202,6 +202,8 @@ timer follows (see [Switch On What You Use](#switch-on-what-you-use)). The keys 
 - **YouTube:** a Google API key. **Kick:** a Client ID and Client Secret.
 - **Picarto:** a Client ID and Client Secret (the token renews itself), or a bearer token.
 - **Owncast, Rumble and TikTok** need nothing.
+- **SteamGridDB** (optional): box art for a friend's game on YouTube, Picarto, Owncast, Rumble and TikTok, with
+  **Game From Title** on [Online](#online-1). Separate from Broadcaster's key; the same key works in both.
 
 The Discord Server ID lives under [Bot Presence](#bot-presence); the roles, `/bsa setup` and the slash commands share it.
 
@@ -237,7 +239,7 @@ profile color, a random one or a color per platform), and a **Hypeline Message**
 Description** for everyone, with `{user}`, `{title}`, `{game}`, `{url}` and `{viewers}` filled in for each friend.
 **Game From Title** works as on Broadcaster → Online: for a friend on YouTube, Picarto, Owncast, Rumble or TikTok, the
 game comes from a bracketed part of their stream title, with its box art when there's a SteamGridDB key under
-Broadcaster → Platforms.
+Streamer Friends → Platforms.
 
 **One Card for Multistreams** does for a friend what it does for your own stream: when the same friend is live on
 several platforms, they get one card with a line, a viewer count and a **Watch** button per platform, and the mentions
