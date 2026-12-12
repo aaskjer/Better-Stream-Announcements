@@ -142,7 +142,8 @@ Where your own announcement is posted, and the keys your platforms need:
   `Broadcaster Offline`, so these streams are announced like the other three: the same places, texts, mentions and
   multistream card, with a color per platform on Online and Offline. It doesn't need Streamer Friends.
 - **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own. YouTube, Picarto, Owncast, Rumble
-  and TikTok report no game, so they only get box art with **Game From Title** on [Online](#online).
+  and TikTok report no game, so they only get box art with **Game From Title** on [Online](#online). Streamer Friends
+  uses the same key.
 
 ### Online
 <p align="center"><img src="Assets/setup-guide/broadcaster-online.png" alt="Broadcaster Online tab" width="680"></p>
@@ -234,6 +235,9 @@ How a friend's live announcement looks: the same filters, mentions and content a
 **Components V2 Layout** (a card with a **Watch Stream** button, or the classic embed), the side bar's color (each friend's
 profile color, a random one or a color per platform), and a **Hypeline Message**, **Custom Stream Title** and **Generic
 Description** for everyone, with `{user}`, `{title}`, `{game}`, `{url}` and `{viewers}` filled in for each friend.
+**Game From Title** works as on Broadcaster → Online: for a friend on YouTube, Picarto, Owncast, Rumble or TikTok, the
+game comes from a bracketed part of their stream title, with its box art when there's a SteamGridDB key under
+Broadcaster → Platforms.
 
 **One Card for Multistreams** does for a friend what it does for your own stream: when the same friend is live on
 several platforms, they get one card with a line, a viewer count and a **Watch** button per platform, and the mentions
