@@ -110,6 +110,10 @@ Yes, since v3.0.0: switch on **One Card for Multistreams** on **Broadcaster → 
 
 GameVox and Stoat list the platforms as links in a **Platforms** field of the classic embed. Custom Crosspost delivers the first platform's announcement only, since it can't edit what it already posted.
 
+**Q: A friend streams on several platforms at once. Can they get one announcement?**
+
+Yes, since v3.0.0: switch on **One Card for Multistreams** on **Streamer Friends → Online** and say under **Multistream Friends** which names belong to one friend. One friend per entry, entries separated by `;`, their platforms as `platform:name` joined by `=`: `twitch:foo = kick:foo_tv = youtube:@foo; picarto:bar = tiktok:bar`. Each name as it stands in that platform's list (Owncast by its server address, Rumble by its API URL, watch URL or name); case, `https://`, `www.` and a leading `@` don't matter. The card then works as your own: one line, viewer count and **Watch** button per platform, the mentions once, ended platforms marked, the ended message once the last one has ended, **Multistream Join Window (Minutes)** for late starters. A friend who isn't listed keeps one post per platform.
+
 **Q: Where do the platform logos on the multistream card come from?**
 
 From your bot. When the bot posts the card, BsA gives the bot's Discord application three emojis of its own, `bsa_twitch`, `bsa_youtube` and `bsa_kick`, the first time it draws a card, and each platform's line starts with its logo. An application's emojis work in every server its bot posts in, so there is nothing to add to your server and no emoji slot is used there. You'll find them in the [Discord Developer Portal](https://discord.com/developers/applications) under your application → **Emojis**. Delete them and BsA puts them back within a day.
@@ -411,7 +415,7 @@ YouTube needs a Google API key and Kick its own Client ID/Secret, in both featur
 
 **Q: Does going live on multiple platforms at once cause duplicate announcements or role conflicts?**
 
-No. Each platform is tracked separately per streamer or friend, with its own session state, its own cooldowns and its own role list. For your own stream, **One Card for Multistreams** can also put all platforms into one announcement (see **Broadcaster Announcements** above). The per-platform "ISLIVE Role ID(s)" fields exist precisely so multi-platform streamers get the right role for the right platform.
+No. Each platform is tracked separately per streamer or friend, with its own session state, its own cooldowns and its own role list. **One Card for Multistreams** can also put all platforms into one announcement, for your own stream and for friends listed under **Multistream Friends** (see above). The per-platform "ISLIVE Role ID(s)" fields exist precisely so multi-platform streamers get the right role for the right platform.
 
 ---
 
