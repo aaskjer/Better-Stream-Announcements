@@ -18,7 +18,7 @@ You shouldn't have to edit it by hand; the Settings GUI covers all of it. Every 
 
 **Q: Where do I see what BsA actually did?**
 
-In the Settings window under **Help → Status Log**: every line a BsA action wrote to Streamer.bot's log, one day at a time, plus what Streamer.bot itself reported about a BsA action, such as an error naming it or a script that would not compile. Filter it by day, action, level and text. **Home → Today** sums up today's log: announcements posted, warnings, errors, and the last problem.
+In the Settings window under **Status Log**: every line a BsA action wrote to Streamer.bot's log, one day at a time, plus what Streamer.bot itself reported about a BsA action, such as an error naming it or a script that would not compile. Filter it by day, level, source and text. **Home → Today** sums up today's log: announcements posted, warnings, errors, and the last problem.
 
 ---
 
@@ -32,15 +32,30 @@ If the Settings window happens to be open while you do this, that's fine: saving
 
 **Q: The Settings GUI won't open / crashes Streamer.bot entirely. What do I do?**
 
+- Since v3.0.0 the window is built by [UIFramework](https://github.com/aaskjer/UIFramework). The first time, `[BsA] - .Settings` asks to download `UIFramework.dll` into Streamer.bot's folder; answer **Yes**. If GitHub can't be reached, **No** shows the folder to put the file in by hand. Keep `[BsA] - .Settings Host` enabled: it builds the pages.
 - Look at the Streamer.bot log for the error and please report it on [GitHub Issues](https://github.com/aaskjer/Better-Stream-Announcements/issues).
 - A malformed `settings.json` breaks the GUI and every other BsA action. Delete the broken file and reopen the GUI; it gets recreated with defaults.
 - If closing and reopening the Settings window and then toggling **Show Debug / Testing Sections** ever took the whole process down: that was a real bug (stale cross-thread UI elements) and it's fixed in the latest version. Update if you're still on an older release.
 
 ---
 
-**Q: How do I reset all settings to defaults?**
+**Q: What is the tour?**
 
-Open the **☰** menu at the top left of the Settings window and pick **Reset to Defaults…**. It rewrites `settings.json` with factory values and reopens the window. **Show Debug / Testing Sections** is a separate toggle under **About → Advanced**; it only reveals the debug checkboxes mentioned elsewhere in this FAQ and doesn't reset anything.
+Ten short stops that show you around the Settings window the first time it opens: Home, the pages, where to start on Broadcaster, Streamer Friends, your own bot, search, Save and the Status Log. **Next** goes on, `Esc` ends it, and the **?** at the top right of the window starts it again. Since v3.0.0 it takes the place of the welcome questions.
+
+---
+
+**Q: How do I back up my settings, or take them to a new PC?**
+
+In the Settings window under **Backup & Restore**. **Back Up Now** saves the window and writes a dated folder with a copy of `settings.json`; with **Include Custom Crosspost Subscriptions** on, `BsA_Crosspost.json` and its key go along. Backups go to `Announcements\Discord\Backups` next to Streamer.bot unless **Backup Folder** names another place, such as a second drive, a USB stick or a folder your cloud storage syncs. A backup holds your bot token, webhooks and keys, so keep it the way you keep a password.
+
+To restore, pick a backup under **Restore** and click **Restore This Backup**. It first backs up what is in use, so a restore can be undone the same way. The backup's settings then appear in the window as unsaved changes: look them over and **Save**. Crosspost subscriptions in the backup go back right away. On a new PC: import BsA, restore your backup, then switch on the actions and timers you use. The Custom Crosspost subscriptions also need their **recovery code** there, since the key only works under the Windows account that made it (see the moving-PC question under Custom Crosspost).
+
+---
+
+**Q: How do I reset settings to defaults?**
+
+With the two buttons at the bottom left of the Settings window: the curved arrow puts every setting back to its default, the arrow beside it only the page in view. Nothing is written until you save, so **Cancel** undoes either one. To keep a copy of your settings first, use **Backup & Restore**. **Show Debug / Testing Sections** is a separate switch under **Backup & Restore → Window**; it only reveals the debug settings mentioned elsewhere in this FAQ and doesn't reset anything.
 
 ---
 
@@ -61,21 +76,57 @@ A real bug in older releases. A few embed-building calls used `new JArray { item
 **Q: What's the difference between the Channel-ID and Webhook options?**
 
 - **Channel-ID** (with `BOT_Token` set): the bot posts as itself.
-- **Webhook URL**: no bot needed. Since v2.2.0 it gets the **Watch** and **VOD/Channel** buttons as well. Editing and deleting work here too, so Broadcaster Offline can turn the live announcement into the "ended" one, just like with the bot. A webhook is tied to one channel, though, so a separate stream-ended channel is a bot-only option.
+- **Webhook URL**: no bot needed. Since v3.0.0 it gets the **Watch** and **VOD/Channel** buttons as well. Editing and deleting work here too, so Broadcaster Offline can turn the live announcement into the "ended" one, just like with the bot. A webhook is tied to one channel, though, so a separate stream-ended channel is a bot-only option.
 
 You only need one of the two. With both set, the channel and the bot win.
 
 **Q: What is the Components V2 layout, and can I keep the old embeds?**
 
-Components V2 is Discord's newer message layout. With **Components V2 Layout** on (the default since v2.2.0), an announcement is one card: the streamer's picture beside the title, the stats with the box art beside them, the preview image, the buttons inside the card, and a footer with the time in each reader's own time zone. The mentions stay a line above the card and ping as before.
+Components V2 is Discord's newer message layout. With **Components V2 Layout** on (the default since v3.0.0), an announcement is one card: the streamer's picture beside the title, the stats with the box art beside them, the preview image, the buttons inside the card, and a footer with the time in each reader's own time zone. The mentions stay a line above the card and ping as before.
 
-Untick **Components V2 Layout** on **Broadcaster → Online** (your own announcements and their ended message) or **Streamer Friends → Online** to go back to the classic embed. One thing Discord doesn't allow: a message that went out as a card can't become an embed again, so a card that is already posted stays a card until its stream is over. The next stream starts with the embed. It works the other way round too: an announcement that is live while you switch the layout on becomes a card on its next update.
+Switch off **Components V2 Layout** on **Broadcaster → Online** (your own announcements and their ended message) or **Streamer Friends → Online** to go back to the classic embed. One thing Discord doesn't allow: a message that went out as a card can't become an embed again, so a card that is already posted stays a card until its stream is over. The next stream starts with the embed. It works the other way round too: an announcement that is live while you switch the layout on becomes a card on its next update.
 
 GameVox and Stoat always get the classic embed — neither knows Components V2.
 
+**Q: Can I see what my announcement will look like before I go live?**
+
+Yes, since v3.0.0: click **Preview in Browser** at the top right of **Broadcaster → Online**. Your browser opens with the announcement drawn the way Discord shows it, with the settings as they are in the Settings window, unsaved changes included, so you can try a setting and look again without saving. Tabs on the page switch to the ended message, to a Streamer Friend's announcement, and between Twitch, YouTube and Kick; the light theme and the phone width are one click away. The same button sits on Broadcaster → Offline and on both Streamer Friends pages.
+
+Nothing is posted. The button asks Twitch, YouTube and Kick for your channels and for the first Streamer Friend on each list, with the logins and keys BsA already has, so names, pictures, titles and categories are real, and a stream that is live right now brings its viewers and picture along. Whatever a platform can't tell (a viewer count while you're offline) or won't answer (no Kick app set up, no Google API key) is filled in with an example, and the notes above the message say so. The page draws its own copy of Discord, so spacing can differ a little from the real message.
+
+**Q: Which placeholders can I use in the messages?**
+
+`{user}` (the channel name), `{title}` (the stream title), `{game}` (the category), `{url}` (the link to the stream) and `{viewers}` (the viewer count). They work in **Hypeline Message**, **Custom Stream Title** and the description on **Broadcaster** and **Streamer Friends** → **Online** and **Offline**; on Broadcaster since v3.0.0. The help of each text box lists the ones it knows.
+
+- **Broadcaster → Offline** fills them with the stream that just ended, and `{url}` is your channel; `{viewers}` is not among them.
+- **One Card for Multistreams** fills them with the details of Twitch, else Kick, else YouTube, and `{viewers}` counts all platforms together.
+- **Streamer Friends** fill them with each friend's own details.
+
+**Preview in Browser** shows them filled in.
+
+**Q: I stream on Picarto, Owncast, Rumble or TikTok. Can BsA announce my own stream there?**
+
+Yes, since v3.0.0. Streamer.bot has stream events for Twitch, YouTube and Kick only, so for the other four a new action, `Broadcaster (Other Platforms)`, checks every 2 minutes whether you're live and hands what it finds to `Broadcaster Online` and `Broadcaster Offline`. Fill in your channel under **Broadcaster → Platforms** (Picarto: channel name plus Client ID and Secret or a bearer token; Owncast: your server's address; Rumble: your Live Stream API URL and channel page; TikTok: your user name) and switch on **Check My Other Platforms**. The announcement then goes to the same places with the same texts, mentions and colors as on Twitch, and joins the multistream card. Because it checks on a timer, the post can come up to a few minutes after you went live. It works without Streamer Friends.
+
+**Q: I stream to Twitch, YouTube and Kick at the same time. Can that be one announcement?**
+
+Yes, since v3.0.0: switch on **One Card for Multistreams** on **Broadcaster → Online**. The first platform to go live posts the announcement as usual. Every platform that follows within **Multistream Join Window (Minutes)** (15 by default, 0 means any time while the card is live) is added to that card instead of getting a post of its own: one line, viewer count and **Watch** button per platform. The mentions go out once. When a platform ends it stays on the card as ended, and the card becomes the ended message once every platform has ended. A platform that starts after the window gets its own announcement, as before.
+
+GameVox and Stoat list the platforms as links in a **Platforms** field of the classic embed. Custom Crosspost delivers the first platform's announcement only, since it can't edit what it already posted.
+
+**Q: A friend streams on several platforms at once. Can they get one announcement?**
+
+Yes, since v3.0.0: switch on **One Card for Multistreams** on **Streamer Friends → Online** and say under **Multistream Friends** which names belong to one friend. One friend per entry, entries separated by `;`, their platforms as `platform:name` joined by `|`: `twitch:foo|kick:foo_tv|youtube:@foo; picarto:bar|tiktok:bar`. Each name as it stands in that platform's Friends list on the Promotion tab, where every channel still has to be (Owncast by its server address, Rumble by its API URL, watch URL or name); case, `https://`, `www.` and a leading `@` don't matter. The card then works as your own: one line, viewer count and **Watch** button per platform, the mentions once, ended platforms marked, the ended message once the last one has ended, **Multistream Join Window (Minutes)** for late starters. A friend who isn't listed keeps one post per platform.
+
+**Q: Where do the platform logos on the multistream card come from?**
+
+From your bot. When the bot posts the card, BsA gives the bot's Discord application three emojis of its own, `bsa_twitch`, `bsa_youtube` and `bsa_kick`, the first time it draws a card, and each platform's line starts with its logo. An application's emojis work in every server its bot posts in, so there is nothing to add to your server and no emoji slot is used there. You'll find them in the [Discord Developer Portal](https://discord.com/developers/applications) under your application → **Emojis**. Delete them and BsA puts them back within a day.
+
+A card posted through a webhook shows a colored dot per platform instead, since a webhook can't count on the bot's emojis; so do GameVox and Stoat. If Discord won't take the emojis, the bot's card uses the dots too, and the Streamer.bot log says why.
+
 **Q: Can BsA announce on GameVox or Stoat instead of, or as well as, Discord?**
 
-Yes. Broadcaster → Platforms and Streamer Friends → Platforms each take a GameVox webhook and a Stoat webhook. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once **Remove Old Message** takes it down. A target that isn't set up, or that refuses a post, never holds the other two back, so a GameVox or Stoat webhook on its own is enough to announce with.
+Yes. Broadcaster → Platforms and Streamer Friends → Platforms each take a GameVox webhook and a Stoat webhook. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once **Remove Old Message** takes it down. A target that isn't set up, or that refuses a post, never holds the other two back, so a GameVox or Stoat webhook on its own is enough to announce with. Each one also has a **Post To …** switch on both Platforms tabs: switched off, it's left out as if it weren't set up, and what you entered stays saved.
 
 What each one leaves out:
 - **GameVox** speaks Discord's webhook API, so it gets the Discord post as a classic embed, minus the buttons and the role mentions (those roles only exist on Discord). The time moves from the embed timestamp into the footer, and it posts under the webhook's own name and picture.
@@ -86,15 +137,19 @@ A message is only posted for a stream that is starting, so a webhook added while
 **Q: Why didn't my announcement post when I went live?**
 
 Check, in this order:
-1. **Help → Status Log** in the Settings window. It usually says why in one line.
-2. **The actions `Broadcaster Online` and `Broadcaster Offline` are enabled** in Streamer.bot. They come switched off in the import, so nothing goes out before you've set things up.
+1. **Status Log** in the Settings window. It usually says why in one line.
+2. **The actions `Broadcaster Online` and `Broadcaster Offline` are enabled** in Streamer.bot: **Announce My Stream** on Broadcaster → Online and **Edit Or Post When I End** on Broadcaster → Offline switch them. They come switched off in the import, so nothing goes out before you've set things up.
 3. **Filter by Category / Filter by Title** (Broadcaster → Online → Filters). If either is set, nothing gets posted unless the category matches one of your entries exactly or the title contains your keyword. Empty means no filtering.
-4. A **20-minute cooldown** after your last announcement keeps a shaky reconnect from posting twice. That's intentional; only the hidden `BA_SkipCooldown` debug flag bypasses it (Broadcaster → Online → Debug & Testing, visible once **Show Debug / Testing Sections** is on in About → Advanced).
-5. Nowhere to post: `BOT_Token` + `BA_ChannelId` missing or wrong, no `BA_WebhookUrl` as fallback, and no GameVox or Stoat webhook either. **Home → Right Now** says so in its first line.
+4. A **20-minute cooldown** after your last announcement keeps a shaky reconnect from posting twice. That's intentional; only the hidden `BA_SkipCooldown` debug flag bypasses it (Broadcaster → Online → Debug & Testing, visible once **Show Debug / Testing Sections** is on under Backup & Restore → Window).
+5. Nowhere to post: `BOT_Token` + `BA_ChannelId` missing or wrong, no `BA_WebhookUrl` as fallback, and no GameVox or Stoat webhook either, or the ones you set up are switched off on Broadcaster → Platforms. **Home → Right Now** says so in its first line.
 
 **Q: Random Embed Color is on — do the per-platform hex colors still matter?**
 
 Not while it's on. **Random Embed Color** replaces the fixed per-platform colors completely; they're only used with it off. The one thing that beats it is **Use My Profile Color** / **Use Streamer's Profile Color**, whenever that finds a color.
+
+**Q: Every ended message has the same orange. How do I get a color per platform?**
+
+Broadcaster → Offline and Streamer Friends → Offline have a color per platform under **Embed Style**, like Online. The one color those pages had before is now **Fallback Embed Color**, and while it holds a color it wins over the platform colors, so an install that had `#f15f09` there keeps it. Empty **Fallback Embed Color** and each platform gets its own. **Use My Profile Color** / **Use Streamer's Profile Color** and **Random Embed Color** still go over both.
 
 **Q: How does "Use Streamer's Profile Color" pick a color?**
 
@@ -103,7 +158,9 @@ Per streamer, in this order:
 2. **Everyone else:** the dominant color of their profile picture. Pixels count by how saturated they are, so a small vivid logo beats a large muted background, and a fully greyscale avatar gives a matching grey instead of a random hue.
 3. If neither works: **Random Embed Color** (if it's on), then your fixed per-platform hex.
 
-Results are cached in memory, so each friend's color is looked up once, not on every poll.
+Results are cached in memory, so each friend's color is looked up once, not on every poll. The ended message has a
+switch of its own on Streamer Friends → Offline, which picks the color the same way. For your own stream, **Use My
+Profile Color** on Broadcaster → Offline reuses the color Broadcaster Online found when you went live.
 
 **Q: "Use Streamer's Profile Color" isn't working for my Kick friends.**
 
@@ -121,6 +178,12 @@ Two different features with a similar name:
 - **Auto Crosspost** (`BA_AutoCrosspost` / `SF_AutoCrosspost`) presses Discord's own **Publish** button on your announcement, so servers that *follow* your announcement channel get it too. Your channel has to be an Announcement channel.
 - **Custom Crosspost** (its own section below) is an opt-in system where members register their *own* webhook and receive copies of the announcements in their own server. Nobody has to follow anything.
 
+**Q: How does BsA know how long the stream ran?**
+
+It asks the platform. **Show Stream Length** on Broadcaster → Offline counts from when Twitch, YouTube or Kick says your stream started, which Broadcaster Online notes when it announces the stream, so a late announcement doesn't make the stream look shorter. On YouTube it also asks when the broadcast ended, because Streamer.bot only notices that at its next check; Twitch and Kick tell Streamer.bot right away, so the offline event marks the end. When a platform doesn't answer (no Google API key, no Kick app), BsA counts from its own announcement as before. A multistream card shows the length of the platform that ended last.
+
+For a Streamer Friend, the start is the platform's too (Picarto doesn't say, so there it's when BsA first saw the stream). The end is the last check that saw the stream live, or, on YouTube and Owncast, the end the platform reports.
+
 ---
 
 ## 👥 Streamer Friends
@@ -128,6 +191,12 @@ Two different features with a similar name:
 **Q: Which platforms can Streamer Friends announce?**
 
 Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok. Each platform is its own action with its own friends list, Discord map and ISLIVE role. TikTok is the one without a public API: its liveness comes from the public live page, which TikTok can change at any time.
+
+Twitch, YouTube and Kick come switched on, Owncast, Rumble, Picarto and TikTok off: switch on the ones you use with **Check Owncast** and so on under **Streamer Friends → Platforms**. An import over an existing install switches those four off again. A platform's timer follows its switch, and a platform with nobody on its list says so once in the log and stays quiet after that.
+
+**Q: How do I give one friend a text of their own?**
+
+In that platform's `Streamer Friends (…)` action, add a `Set Argument` sub-action to the group `Custom Messages`, name the variable after the friend plus `Message` and put the text in its value: `%aaskjerMessage%` for the friend `aaskjer`. Upper and lower case don't matter, so `%MauriceWeberMessage%` finds the Twitch login `mauriceweber`. A YouTube `@handle` goes in without the `@`, an Owncast friend by the server's host name, a Rumble friend by their display name. The text replaces **Generic Description** for that friend on the live message and on the ended one, and takes the same placeholders. Before v3.0.0 the name had to match exactly, and the ended message ignored it.
 
 **Q: My friend's ISLIVE role never gets assigned — why?**
 
@@ -141,7 +210,7 @@ This role comes from the platform's API, not from Discord presence. Check:
 
 No. **Reconnect Window (Minutes)** (default 15) treats a quick reconnect as the *same* stream, so nothing gets posted twice. **Session Cooldown (Hours)** (default 1) covers the longer gap: if a friend goes live again within that many hours after their stream ended, their "ended" announcement turns back into a live one instead of a new post appearing. After that, the next stream gets a fresh announcement; `0` means always a fresh one.
 
-**Q: "Register Again" says it didn't work and the log shows nothing at all.**
+**Q: "Register Slash Commands Again" says it didn't work and the log shows nothing at all.**
 
 Then Streamer.bot never found the method. `ExecuteMethod` resolves its target by the **Name** of the *Execute C# Code sub-action*, not by the action's name, and it fails silently when nothing matches. Open **[BsA] - Discord Bot Presence**, select its C# sub-action, and set its **Name** field to exactly `[BsA] - Discord Bot Presence`. The same Name is what lets Presence Role Assign reach the shared gateway, so it's worth setting even if you never press the button.
 
@@ -168,7 +237,7 @@ Turn on **Update Announcements** (Streamer Friends → Online). It edits the *ex
 
 **Q: Can members add themselves instead of me typing everyone into the lists?**
 
-Yes, with self-linking (Discord Bot → Role Assign → **Enable Self-Assign**). A member runs `/streamerfriends link`, picks the platform and enters their account; the bot checks that the account exists and adds it to the friends list and the Discord map in one go. Details are in the Self-Assign section below.
+Yes, with self-linking (Discord Bot → Role Assign → **Members May Link Themselves**). A member runs `/streamerfriends link`, picks the platform and enters their account; the bot checks that the account exists and adds it to the friends list and the Discord map in one go. Details are in the Self-Assign section below.
 
 ---
 
@@ -229,13 +298,14 @@ They're replaced by the slash commands above. Discord increasingly expects bots 
 **Q: The slash commands don't show up in my server.**
 
 - The bot registers them by itself when it connects. With a **Server ID** set they appear right away; without one they're registered globally, which can take Discord up to an hour.
-- The bot needs the **applications.commands** scope. If it was invited with only "bot", invite it again with both scopes (see the Bot Token tooltip).
-- **Slash Commands → Register Again** (Discord Bot → Bot Presence) pushes them once more, for example after a re-invite.
+- The bot needs the **applications.commands** scope. If it was invited with only "bot", invite it again with both scopes (see **How do I make a bot?** under Discord Bot → Bot Presence).
+- **Register Slash Commands Again** (Discord Bot → Bot Presence) pushes them once more, for example after a re-invite.
 
 **Q: Setting the bot's Avatar/Banner/Description in the GUI didn't do anything.**
 
 Historically, two causes:
 - `Profile Update On Start` only pushes changes when Streamer.bot starts. You don't need it for live edits.
+- **Manage Bot Profile** (Discord Bot → Bot Presence) is off. While it is, BsA leaves the profile alone; switching it on pushes the fields.
 - `Profile Banner Url` and `Profile Description` used to be settings that weren't connected to Discord at all. They work now: the banner goes through Discord's user-profile endpoint together with the avatar, and the description is Discord's application-level "About Me", updated separately. Edits to `settings.json`, including the GUI's Save button, apply on their own within about a second; no restart or admin command needed.
 
 **Q: Why does `/bsa reload-profile` sometimes say it's rate-limited?**
@@ -298,11 +368,11 @@ Whatever they picked in `/crosspost setup`: every Streamer Friends announcement 
 
 **Q: Can subscribers choose how the announcements look?**
 
-Yes, since v2.2.0. `/crosspost setup` asks for a layout before the webhook, with a preview of each:
+Yes, since v3.0.0. `/crosspost setup` asks for a layout before the webhook, with a preview of each:
 - **Normal:** the full announcement, the way your own server gets it (a Components V2 card or the classic embed, whatever **Components V2 Layout** says).
 - **Compact:** one small card per stream: who is live, the title, the game, the viewers and when it started, with a **Watch** button on the side.
 
-Subscriptions from before v2.2.0 are **Normal**. To change a layout, remove the subscription and set it up again.
+Subscriptions from before v3.0.0 are **Normal**. To change a layout, remove the subscription and set it up again.
 
 **Q: Do members need to allow DMs from the bot?**
 
@@ -320,7 +390,7 @@ The key for that encryption (`BsA_Crosspost.key`) is itself protected by Windows
 
 **Q: I'm moving to a new PC / reinstalling Windows. What happens to the crosspost subscriptions?**
 
-Because the key only works for your current Windows account, you need the **recovery code**. Get it beforehand under **Discord Bot → Custom Crosspost → Webhook Key → Recovery Code → Show** and keep it somewhere safe, a password manager for example. On the new PC, copy over `BsA_Crosspost.json` as usual and use **Restore From Code**. Before replacing anything, BsA checks whether the code actually opens the stored subscriptions.
+Because the key only works for your current Windows account, you need the **recovery code**. Get it beforehand with **Show Recovery Code** under **Discord Bot → Custom Crosspost** and keep it somewhere safe, a password manager for example. On the new PC, copy over `BsA_Crosspost.json` as usual (a backup from **Backup & Restore** with **Include Custom Crosspost Subscriptions** on carries it), paste the code into **Recovery Code To Restore** and click **Restore From Code**. Before replacing anything, BsA checks whether the code actually opens the stored subscriptions.
 
 Treat the code like a password: together with `BsA_Crosspost.json` it reveals every member's webhook URL.
 
@@ -342,14 +412,14 @@ Yes. **User Role ID(s)** limits who can run `/crosspost setup` at all (empty = e
 
 **Q: Which platforms are supported?**
 
-- **Broadcaster:** Twitch, YouTube and Kick.
+- **Broadcaster:** Twitch, YouTube and Kick through Streamer.bot's own stream events; Picarto, Owncast, Rumble and TikTok through `Broadcaster (Other Platforms)`, which checks them every 2 minutes.
 - **Streamer Friends:** Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok.
 
-YouTube needs a Google API key and Kick its own Client ID/Secret, in both features. Twitch is the odd one out: **Broadcaster** needs no separate credentials (it reads your own channel through Streamer.bot's Twitch connection), while **Streamer Friends** needs its own Twitch app Client ID/Secret, because it looks up *other* people's channels, which your own login can't. Picarto needs a Client ID/Secret (preferred, the token renews itself) or a bearer token, which is only used while one of the two is empty; Owncast needs nothing; each Rumble friend brings their own livestream API URL; TikTok needs nothing either, since it is read off the public live page.
+YouTube needs a Google API key and Kick its own Client ID/Secret, in both features. Twitch is the odd one out: **Broadcaster** needs no separate credentials (it reads your own channel through Streamer.bot's Twitch connection), while **Streamer Friends** needs its own Twitch app Client ID/Secret, because it looks up *other* people's channels, which your own login can't. Picarto needs a Client ID/Secret (preferred, the token renews itself) or a bearer token, which is only used while one of the two is empty; Owncast needs nothing; each Rumble friend brings their own livestream API URL; TikTok needs nothing either, since it is read off the public live page. For your own stream on those four, **Broadcaster → Platforms** has fields of its own: your Picarto channel with a Client ID/Secret or bearer token, your Owncast server, your Rumble Live Stream API URL and your TikTok user name.
 
 **Q: Does going live on multiple platforms at once cause duplicate announcements or role conflicts?**
 
-No. Each platform is tracked separately per streamer or friend, with its own session state, its own cooldowns and its own role list. The per-platform "ISLIVE Role ID(s)" fields exist precisely so multi-platform streamers get the right role for the right platform.
+No. Each platform is tracked separately per streamer or friend, with its own session state, its own cooldowns and its own role list. **One Card for Multistreams** can also put all platforms into one announcement, for your own stream and for friends listed under **Multistream Friends** (see above). The per-platform "ISLIVE Role ID(s)" fields exist precisely so multi-platform streamers get the right role for the right platform.
 
 ---
 
@@ -357,7 +427,7 @@ No. Each platform is tracked separately per streamer or friend, with its own ses
 
 **Q: How do I know when a new version is available?**
 
-Opening the Settings window checks GitHub for the latest release. While that isn't the version you have installed, a popup offers to open the releases page each time the window opens, and the window's title says **🔔 Update available** with the new version. Home and About show the version you run.
+Opening the Settings window checks GitHub for the latest release. When it is newer than the version you have installed, a notice at the top of the window names it, with **Release Notes** to open the releases page, and the window's title says **🔔 Update available**. ✕ on the notice hides it until the next release comes out; the title keeps the note. Home and About show the version you run.
 
 **Q: Can I check for updates without opening the full Settings window?**
 
