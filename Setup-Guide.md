@@ -141,8 +141,8 @@ Where your own announcement is posted, and the keys your platforms need:
   `Broadcaster (Other Platforms)` then looks every 2 minutes and hands what it finds to `Broadcaster Online` and
   `Broadcaster Offline`, so these streams are announced like the other three: the same places, texts, mentions and
   multistream card, with a color per platform on Online and Offline. It doesn't need Streamer Friends.
-- **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own, and YouTube reports no game. It isn't used for
-  Picarto, Owncast, Rumble or TikTok either, which report no game.
+- **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own. YouTube, Picarto, Owncast, Rumble
+  and TikTok report no game, so they only get box art with **Game From Title** on [Online](#online).
 
 ### Online
 <p align="center"><img src="Assets/setup-guide/broadcaster-online.png" alt="Broadcaster Online tab" width="680"></p>
@@ -151,7 +151,11 @@ The post that goes out when you go live. **Announce My Stream** at the top switc
 
 - **Filters:** post only for certain categories, or for titles that contain a keyword. Empty means always.
 - **Mentions:** @everyone, @here or roles.
-- **Embed Content:** game, box art, viewer and follower counts, tags.
+- **Embed Content:** game, box art, viewer and follower counts, tags. YouTube, Picarto, Owncast, Rumble and TikTok
+  report no game; **Game From Title** takes it from your stream title instead, from the first part in brackets that
+  looks like a game: `Hardcore day 3 [Minecraft]`, and the same with `( )`, `{ }`, `|pipes without spaces|` or
+  `-- --`. Tags like `[DE]`, `[18+]`, `(Day 3)` or `(!discord)` are skipped. With a SteamGridDB key the game brings
+  its box art too, and Broadcaster Offline reads the title the same way. Twitch and Kick keep their own game.
 - **Embed Style:** keep the post up to date while you stream (**Update Announcements**), publish it to the servers that
   follow your announcement channel (**Auto Crosspost**), the card or the classic embed (**Components V2 Layout**), one
   card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the side
