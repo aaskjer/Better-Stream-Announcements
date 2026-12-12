@@ -104,6 +104,10 @@ Nothing is posted. The button asks Twitch, YouTube and Kick for your channels an
 
 **Preview in Browser** shows them filled in.
 
+**Q: I stream on Picarto, Owncast, Rumble or TikTok. Can BsA announce my own stream there?**
+
+Yes, since v3.0.0. Streamer.bot has stream events for Twitch, YouTube and Kick only, so for the other four a new action, `Broadcaster (Other Platforms)`, checks every 2 minutes whether you're live and hands what it finds to `Broadcaster Online` and `Broadcaster Offline`. Fill in your channel under **Broadcaster → Platforms** (Picarto: channel name plus Client ID and Secret or a bearer token; Owncast: your server's address; Rumble: your Live Stream API URL and channel page; TikTok: your user name) and switch on **Check My Other Platforms**. The announcement then goes to the same places with the same texts, mentions and colors as on Twitch, and joins the multistream card. Because it checks on a timer, the post can come up to a few minutes after you went live. It works without Streamer Friends.
+
 **Q: I stream to Twitch, YouTube and Kick at the same time. Can that be one announcement?**
 
 Yes, since v3.0.0: switch on **One Card for Multistreams** on **Broadcaster → Online**. The first platform to go live posts the announcement as usual. Every platform that follows within **Multistream Join Window (Minutes)** (15 by default, 0 means any time while the card is live) is added to that card instead of getting a post of its own: one line, viewer count and **Watch** button per platform. The mentions go out once. When a platform ends it stays on the card as ended, and the card becomes the ended message once every platform has ended. A platform that starts after the window gets its own announcement, as before.
@@ -408,10 +412,10 @@ Yes. **User Role ID(s)** limits who can run `/crosspost setup` at all (empty = e
 
 **Q: Which platforms are supported?**
 
-- **Broadcaster:** Twitch, YouTube and Kick.
+- **Broadcaster:** Twitch, YouTube and Kick through Streamer.bot's own stream events; Picarto, Owncast, Rumble and TikTok through `Broadcaster (Other Platforms)`, which checks them every 2 minutes.
 - **Streamer Friends:** Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok.
 
-YouTube needs a Google API key and Kick its own Client ID/Secret, in both features. Twitch is the odd one out: **Broadcaster** needs no separate credentials (it reads your own channel through Streamer.bot's Twitch connection), while **Streamer Friends** needs its own Twitch app Client ID/Secret, because it looks up *other* people's channels, which your own login can't. Picarto needs a Client ID/Secret (preferred, the token renews itself) or a bearer token, which is only used while one of the two is empty; Owncast needs nothing; each Rumble friend brings their own livestream API URL; TikTok needs nothing either, since it is read off the public live page.
+YouTube needs a Google API key and Kick its own Client ID/Secret, in both features. Twitch is the odd one out: **Broadcaster** needs no separate credentials (it reads your own channel through Streamer.bot's Twitch connection), while **Streamer Friends** needs its own Twitch app Client ID/Secret, because it looks up *other* people's channels, which your own login can't. Picarto needs a Client ID/Secret (preferred, the token renews itself) or a bearer token, which is only used while one of the two is empty; Owncast needs nothing; each Rumble friend brings their own livestream API URL; TikTok needs nothing either, since it is read off the public live page. For your own stream on those four, **Broadcaster → Platforms** has fields of its own: your Picarto channel with a Client ID/Secret or bearer token, your Owncast server, your Rumble Live Stream API URL and your TikTok user name.
 
 **Q: Does going live on multiple platforms at once cause duplicate announcements or role conflicts?**
 

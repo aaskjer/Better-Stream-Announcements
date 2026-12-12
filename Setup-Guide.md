@@ -15,8 +15,9 @@ You get sixteen actions in the group `[BsA] - Better Stream Announcements`, seve
 |---|---|
 | `[BsA] - .Settings` | Opens the Settings window. |
 | `[BsA] - .Settings Host` | Builds the Settings window's pages and answers it. It has no trigger; leave it enabled. |
-| `Broadcaster Online` | Your own go-live announcement, for Twitch, YouTube and Kick. |
+| `Broadcaster Online` | Your own go-live announcement. Twitch, YouTube and Kick start it through Streamer.bot's own stream events. |
 | `Broadcaster Offline` | Turns it into the stream-ended message when you stop. |
+| `Broadcaster (Other Platforms)` | Your own stream on Picarto, Owncast, Rumble and TikTok: checks them every 2 minutes and hands what it finds to `Broadcaster Online` and `Broadcaster Offline`. |
 | `Streamer Friends (Twitch)`, `(YouTube)`, `(Kick)`, `(Owncast)`, `(Rumble)`, `(Picarto)`, `(TikTok)` | One per platform: checks your friends whenever its timer fires and announces them. |
 | `[BsA] - Discord Bot Presence` | Your own Discord bot: the connection, its status and the slash commands. Starts with Streamer.bot. |
 | `[SF] - Presence Role Assign` | ISLIVE roles from Discord's own "Streaming" activity. |
@@ -38,6 +39,9 @@ Some things come switched off, so nothing is posted before you have set it up:
   **Announce My Stream** on [Broadcaster → Online](#online) and **Edit Or Post When I End** on
   [Broadcaster → Offline](#offline) once [Broadcaster → Platforms](#platforms) has somewhere to post. Check them again
   after an update, since the import can bring them back switched off.
+- **`Broadcaster (Other Platforms)`.** If you stream on Picarto, Owncast, Rumble or TikTok, fill in your channel under
+  [Broadcaster → Platforms](#platforms) and switch on **Check My Other Platforms** there. That switches on the action
+  and its timer `[BsA\BA] - Other Platforms` together.
 - **Owncast, Rumble, Picarto and TikTok.** Twitch, YouTube and Kick come switched on, the other four Streamer Friends
   platforms off. Switch on the ones you use under [Streamer Friends → Platforms](#platforms-1). An import over an
   existing install switches those four off again, so check them after an update too.
@@ -126,6 +130,17 @@ Where your own announcement is posted, and the keys your platforms need:
   the ended message's own channel on Offline too.
 - **YouTube** needs a Google API key, **Kick** a Client ID and Client Secret of its own. Twitch needs nothing here: it
   comes through Streamer.bot's own Twitch connection.
+- **Other Platforms:** Streamer.bot only has stream events for Twitch, YouTube and Kick. For your own stream on
+  Picarto, Owncast, Rumble or TikTok, fill in the platforms you use and switch on **Check My Other Platforms**:
+  - **Picarto:** your channel name, plus a Client ID and Client Secret of a Picarto application (the token renews itself)
+    or a bearer token you supply yourself.
+  - **Owncast:** your server's address.
+  - **Rumble:** your channel's Live Stream API URL, and your channel page for the **Watch** button.
+  - **TikTok:** your user name. TikTok has no API, so BsA reads your live page, which TikTok can change at any time.
+
+  `Broadcaster (Other Platforms)` then looks every 2 minutes and hands what it finds to `Broadcaster Online` and
+  `Broadcaster Offline`, so these streams are announced like the other three: the same places, texts, mentions and
+  multistream card, with a color per platform on Online and Offline. It doesn't need Streamer Friends.
 - **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own, and YouTube reports no game.
 
 ### Online
