@@ -141,7 +141,8 @@ Where your own announcement is posted, and the keys your platforms need:
   `Broadcaster (Other Platforms)` then looks every 2 minutes and hands what it finds to `Broadcaster Online` and
   `Broadcaster Offline`, so these streams are announced like the other three: the same places, texts, mentions and
   multistream card, with a color per platform on Online and Offline. It doesn't need Streamer Friends.
-- **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own, and YouTube reports no game.
+- **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own, and YouTube reports no game. It isn't used for
+  Picarto, Owncast, Rumble or TikTok either, which report no game.
 
 ### Online
 <p align="center"><img src="Assets/setup-guide/broadcaster-online.png" alt="Broadcaster Online tab" width="680"></p>
