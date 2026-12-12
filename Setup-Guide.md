@@ -66,8 +66,9 @@ between the light and the dark theme, reset every setting or only the page in vi
 until you save), and the pen turns on the customise mode, where you can rename, move and hide fields and export or
 import your settings.
 
-Hover over a field to read what it does. A setting that does nothing at the moment, because the switch it depends on
-is off, is greyed out. Bot tokens, API keys, client secrets and webhook URLs show as dots; 👁 beside one shows it. A link
+Hover over a field to read what it does. Longer explanations sit in folds under their field: click **How do I create a
+Discord webhook?** or a question like it to open one. A setting that does nothing at the moment, because the switch it
+depends on is off, is greyed out. Bot tokens, API keys, client secrets and webhook URLs show as dots; 👁 beside one shows it. A link
 under a field opens the page where you get that key. Every setting is stored in `Announcements\Discord\settings.json`
 next to Streamer.bot.
 
@@ -213,6 +214,17 @@ How a friend's live announcement looks: the same filters, mentions and content a
 **Components V2 Layout** (a card with a **Watch Stream** button, or the classic embed), the side bar's color (each friend's
 profile color, a random one or a color per platform), and a **Hypeline Message**, **Custom Stream Title** and **Generic
 Description** for everyone, with `{user}`, `{title}`, `{game}`, `{url}` and `{viewers}` filled in for each friend.
+
+**One Card for Multistreams** does for a friend what it does for your own stream: when the same friend is live on
+several platforms, they get one card with a line, a viewer count and a **Watch** button per platform, and the mentions
+go out once. BsA can't tell by itself that `foo` on Twitch and `foo_tv` on Kick are the same person, so list them
+under **Multistream Friends**: one friend per entry, entries separated by `;`, and that friend's platforms as
+`platform:name` joined by `=`, for example `twitch:foo = kick:foo_tv = youtube:@foo; picarto:bar = tiktok:bar`. Write
+each name as it stands in that platform's list (Owncast by its server address, Rumble by its API URL, watch URL or
+name); upper and lower case, `https://`, `www.` and a leading `@` don't matter. A friend who isn't listed keeps one
+post per platform. A platform that goes live more than **Multistream Join Window (Minutes)** after the card was
+posted gets a post of its own (0: it joins any time while the card is live). GameVox and Stoat get the classic embed
+with the platforms as links.
 
 A friend can have a text of their own. In that platform's Streamer Friends action, add a `Set Argument` sub-action to the
 group `Custom Messages` and name the variable after the friend plus `Message`: `%aaskjerMessage%` for the friend

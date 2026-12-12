@@ -39,7 +39,7 @@ runs perfectly 24/7 on a remote server.
 - 📣 **Go-live and stream-ended posts.** For your own channel, posted by themselves to Discord, Stoat or GameVox,
   or all three. The ended message says how long you were live.
 - 📡 **Seven platforms.** Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok, with consistent
-  announcements across all of them. Multistreaming? Your platforms can share one announcement.
+  announcements across all of them. Multistreaming? Your platforms can share one announcement, and so can your friends'.
 - 🎨 **Announcements the way you want them.** Discord's Components V2 cards or classic embeds, with game info,
   viewer and follower counts, tags, box art, preview images, the stream length and a Watch button. Your own line
   above it, title and description take placeholders such as `{title}` and `{game}`.
