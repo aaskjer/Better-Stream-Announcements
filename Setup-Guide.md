@@ -219,10 +219,10 @@ Description** for everyone, with `{user}`, `{title}`, `{game}`, `{url}` and `{vi
 several platforms, they get one card with a line, a viewer count and a **Watch** button per platform, and the mentions
 go out once. BsA can't tell by itself that `foo` on Twitch and `foo_tv` on Kick are the same person, so list them
 under **Multistream Friends**: one friend per entry, entries separated by `;`, and that friend's platforms as
-`platform:name` joined by `=`, for example `twitch:foo = kick:foo_tv = youtube:@foo; picarto:bar = tiktok:bar`. Write
-each name as it stands in that platform's list (Owncast by its server address, Rumble by its API URL, watch URL or
-name); upper and lower case, `https://`, `www.` and a leading `@` don't matter. A friend who isn't listed keeps one
-post per platform. A platform that goes live more than **Multistream Join Window (Minutes)** after the card was
+`platform:name` joined by `|`, for example `twitch:foo|kick:foo_tv|youtube:@foo; picarto:bar|tiktok:bar`. Write each
+name as it stands in that platform's Friends list on the Promotion tab, since every channel still has to be there (Owncast by its server address, Rumble by its API URL, watch URL or
+name); upper and lower case, `https://`, `www.` and a leading `@` don't matter. The channels of a listed friend get
+the one card instead of their separate posts, never both; a friend who isn't listed keeps one post per platform. A platform that goes live more than **Multistream Join Window (Minutes)** after the card was
 posted gets a post of its own (0: it joins any time while the card is live). GameVox and Stoat get the classic embed
 with the platforms as links.
 
