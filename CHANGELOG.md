@@ -2,6 +2,25 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v3.0.1 — Mentions in Stream Titles
+
+### Upgrade notes
+- **Nothing to redo.** Import the new version over the old one: twelve of the sixteen scripts carry new code (Broadcaster Online and Offline, all seven Streamer Friends actions, Custom Crosspost and the two Settings actions), and your settings stay as they are.
+- **The Settings window offers UIFramework 3.0.1 the next time you open it.** Every extension that uses UIFramework shares it.
+- **Owncast, Rumble, Picarto and TikTok come switched off**, and an import over an existing install switches them off again. If you announce friends there, switch them on again with **Check Owncast** and so on under **Streamer Friends → Platforms**. Their timers follow.
+- **Check that `Broadcaster Online` and `Broadcaster Offline` are enabled afterwards** if BsA announces your own stream. Both come switched off in the import, and an import over an existing install can switch them off again.
+
+### Added
+- **A `@name` in a stream title mentions that member of your server.** On a Discord card, with **Bot Token** set and the bot on the server the announcement goes to, a `@name` in your own or a friend's stream title becomes a mention of the member whose username, display name or server nickname is exactly that name, and the card pings them when it is posted (an update pings nobody). A name that fits nobody, or more than one member, stays text, and so it does on GameVox, Stoat and the classic embed, whose titles can't hold a mention.
+
+### Changed
+- **`[BsA] - .Settings` is UIFramework's settings action 1.0.0**, and `[BsA] - .Settings Host` carries the host block of UIFramework 3.0.1. Nothing in your settings changes.
+- **The window's layout file has moved.** `uiframework.layout.json`, which keeps the theme and your layout of the window, lies in `Announcements\Discord\UIFramework` now. The window moves it there by itself.
+- **An update straight from v2 starts the window dark.** `DarkMode` in the old settings file is no longer taken over; the button at the bottom left picks the theme.
+
+### Fixed
+- **A `@name` no longer cuts the title link.** A plain `@name` stays part of the link to the stream; only `@everyone`, `@here` and real mentions sit between the links.
+
 ## v3.0.0 — A New Settings Window and Components V2 Cards
 
 ### Upgrade notes
