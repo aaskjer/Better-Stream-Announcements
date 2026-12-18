@@ -2,6 +2,76 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v3.1.0 — GameVox and Stoat Bots
+
+### Upgrade notes
+- **Nothing to redo.** Import the new version over the old one: all sixteen scripts carry new code, `[BsA] - Discord Bot Presence` is renamed `[BsA] - Bot Presence` by its ID (so its triggers stay), and your settings stay as they are. Until you import, the other actions still find it under its old name.
+- **The Settings window needs UIFramework 3.3.0**, for the sections side by side. `[BsA] - .Settings` offers the update when the window opens.
+- **Owncast, Rumble, Picarto and TikTok come switched off**, and an import over an existing install switches them off again. If you announce friends there, switch them on again with **Check Owncast** and so on under **Streamer Friends → Platforms**. **Check that `Broadcaster Online`, `Broadcaster Offline` and `Broadcaster (Other Platforms)` are enabled afterwards** if BsA announces your own stream: they come switched off in the import as well.
+- **Post To Discord/GameVox/Stoat switched off no longer stops the bot**: it is the webhook's switch now, **Post Through The Webhook**. If you switched one off to keep that platform quiet altogether, also switch off **Post Through The Bot** on its Bot tab.
+- **Streamer Friends' ended messages lose their title link** until **Clickable Title** is switched on.
+- **GameVox bot:** install it with the permissions 52224 (View Channel, Send Messages, Embed Links, Attach Files). GameVox gives an app its rights only at install, as a group of its own that can't be given by hand later; a bot installed without them is online but posts nothing ('Missing Permissions'). Uninstall it from the server and install it again with the permissions set.
+- **GameVox bot:** a new command is the server owner's alone at first. Under Server Settings → Integrations in GameVox, give `/bsa` and `/streamerfriends` to the groups that should have them.
+- `SE_ChannelId`, `SE_MentionEveryone`, `SE_MentionHere`, `SE_MentionRoles` and `SE_RoleIds` are no longer read.
+
+### Added
+- **GameVox bot** (new **GameVox** page). Your own bot on GameVox, beside the Discord bot or without one:
+  - it shows the status and activity from its **Bot** tab;
+  - it answers `/bsa help`, `status` and `refresh-presence`, and all of `/streamerfriends`, on your GameVox server;
+  - `/streamerfriends` has its own switch, channels, roles and admin roles on the **Role Assign** tab;
+  - with a **Channel-ID** for Broadcaster or Streamer Friends on its **Bot** tab, announcements go to GameVox through the bot: under its name and picture, with a **Watch Stream** button while live. Messages the webhook posted earlier keep going through the webhook.
+
+  Live roles and `/crosspost` stay on Discord; the bot's name and picture are set in GameVox's developer portal.
+- **Stoat bot** (new **Stoat** page). Your own bot on Stoat, beside the other bots or without them:
+  - it shows the status and status text from its **Bot** tab, and keeps its display name, avatar, background and About Me (**Bot Profile**);
+  - it answers `/bsa help`, `status`, `refresh-presence` and `reload-profile`, and `/streamerfriends`, typed as messages in your Stoat server: Stoat has no slash commands, buttons or private answers, so the bot replies in the channel, and `/streamerfriends link twitch yourname` takes everything in one line;
+  - `/streamerfriends` has its own switch, channels, roles and admin roles on the **Role Assign** tab;
+  - with a **Channel-ID** for Broadcaster or Streamer Friends on its **Bot** tab, announcements go to Stoat through the bot: under its name and picture, and **with the stream's preview picture**, which a Stoat webhook can't show. Messages the webhook posted earlier keep going through the webhook.
+
+  Live roles from presence and `/crosspost` stay on Discord.
+- **Webhook With The Bot** (Webhooks tab of the Discord, GameVox and Stoat pages, for Broadcaster and Streamer Friends each). What a webhook does while the bot posts as well:
+  - **Off** (default): nothing, the bot posts alone, as before;
+  - **Fallback**: the webhook posts whenever the bot can't (offline, no access, refused);
+  - **Also**: the webhook posts an announcement of its own beside the bot's, for example into another server, and updates, ends and deletes it like the bot's.
+
+  A bot post that got no answer in time may still have gone through, so the webhook never posts it a second time.
+- **A switch of its own for each bot and each webhook.** **Post Through The Bot** and the bot's **Channel-ID** sit on the **Bot** tab of the Discord, GameVox and Stoat pages; **Post Through The Webhook** (formerly Post To Discord/GameVox/Stoat) on the **Webhooks** tab now switches only the webhook.
+- **Clickable Title on the ended message** (Streamer Friends → Offline → Embed Content, off by default). Off, the title of a friend's ended message is plain text; on, it links to their channel as before. Card, classic embed, GameVox, Stoat and the multistream ended card alike.
+
+### Changed
+- **'[BsA] - Discord Bot Presence' is now '[BsA] - Bot Presence'**: one action runs the Discord, GameVox and Stoat bots. Its log lines say `[BsA/Bot Presence]`.
+- **Where the announcements go moved to the Discord, GameVox and Stoat pages.** The webhooks moved from Broadcaster → Platforms and Streamer Friends → Platforms to the new **Webhooks** tab of each page, the bot's channel IDs to its **Bot** tab (formerly Bot Presence), each with a section for Broadcaster and one for Streamer Friends. The Platforms tabs keep the platforms' keys. Nothing needs to be entered again.
+- **The Discord Bot page is now called Discord**, as it holds the webhooks as well as the bot.
+- **One "How do I create a webhook?" per page**, and the Stoat page explains where to find the Server ID, as Discord and GameVox do.
+- **The ended message honours Edit Live Announcement Instead with a webhook too.** Through a webhook, the live announcement was always edited into the ended message; switched off, a new message is posted now, as with the bot.
+- **Fallback Embed Color on the Offline tabs is now called Standard Embed Color**, since while it holds a color it is used for every ended message.
+- **A tidier settings window.** On the Bot tabs of the Discord, GameVox and Stoat pages the bot's Broadcaster and Streamer Friends channels come first; Mentions come before Filters on the Online tabs; on Streamer Friends → Platforms SteamGrid DB follows Picarto, and on Broadcaster → Platforms Owncast follows Rumble. Paired fields share a line (the Self-Assign channels and roles, Custom Crosspost's limits and roles, the webhook key's recovery code), and the section with the Announce/Edit switch on Broadcaster's Online and Offline tabs is called Broadcaster. Sections stand side by side: Broadcaster and Streamer Friends on the Discord, GameVox and Stoat pages, Bot Presence and Bot Profile, the platforms on both Platforms tabs, Mentions and Filters, the ISLIVE roles of Twitch, YouTube and Kick, Right Now and Today, Backups and Restore. A layout of your own from the customise mode still wins.
+- **`/streamerfriends` settings per platform.** Discord keeps its settings on Discord → Role Assign; GameVox and Stoat each have their own on their page. `/streamerfriends service on|off` opens or closes the platform it is used on.
+- **Picarto needs no keys.** Picarto answers the channel lookups without a token and no longer offers applications to ordinary accounts, so Client ID, Client Secret and Bearer Token are optional, for Broadcaster and Streamer Friends alike.
+- Every script now opens and closes with a block naming its version, its slash commands and the project's links.
+
+### Fixed
+- **`<3`, `<-`, `>>>` and other special characters stay in the title link.** A `<` leaves the link only where it opens one of Discord's codes (`<t:…>`, `<@…>`, `<:emoji:id>`); symbols such as ★ ♪ ° → ✓ ♥ ❤ stay linked. Only real emoji (❤️ ✨ ⚡ ©, `:fire:`) sit between the links, because Discord doesn't allow them in a bot's link.
+- **A classic embed's title no longer turns into markdown.** `||so||` in a title made a spoiler and `**` bold text when **Components V2 Layout** was off; the title now reads exactly as on the stream. (The card already did this; GameVox and Stoat always showed the title as plain text.)
+- **`{title}` in your own texts no longer turns into markdown on Discord.** A stream title put into the line above the post or the description with `{title}` is escaped there, so its `||so||`, `**` or `@everyone` read as written; your own markdown around it (`**{title}**`) still works. GameVox and Stoat get the text as before.
+- **Closing Streamer.bot no longer waits on an open settings dialog.** The settings action is UIFramework's 1.0.1 stub (UIFramework 3.0.4): a message box nobody answered closes with Streamer.bot.
+- **The Discord bot goes offline cleanly when Streamer.bot closes.** Its gateway connection is closed on exit instead of being dropped, so the bot no longer shows online for a while afterwards.
+- **Failed requests say why in the log.** Streamer Friends and Broadcaster (Other Platforms) logged a network error as "One or more errors occurred" and a timeout as "A task was canceled" (in Streamer.bot's language). They now log the cause itself, and a timeout as `no answer in time (timed out)`.
+- **Kick friends' announcements show the stream preview again.** Kick now hands out its preview as `web.kick.com/api/v1/channels/<id>/thumbnail.jpeg?height=720`, which answers the `t=` BsA added to refresh the picture with 400 Bad Request, so Discord showed "image not found" and Stoat got no picture. A URL that already has parameters is now left as it is; Kick lets it be cached for 60 seconds only, so it still refreshes.
+- **Broadcaster Online sends the YouTube API key in the `X-Goog-Api-Key` header** instead of the URL.
+- **TikTok friends and your own TikTok are seen again.** TikTok now answers the live page with a verification page from some addresses. The live state comes from the room call TikTok's own web app uses instead, with the page as the way back. A name with no TikTok account behind it now says so in the log.
+- **YouTube friends with a long-running stream are announced.** Only a channel's 5 latest uploads were checked, so a stream running for days behind newer uploads or Shorts was never seen. Now the 50 latest count, at no extra quota: an upload or finished stream is asked about only once.
+- **YouTube Friends takes links too**: a channel link, an @handle link or a link to one of the channel's videos.
+- **Picarto works again, with its viewer counts and preview pictures.** A token Picarto refuses is dropped instead of stopping the check. Your own Picarto channel was turned away by Picarto's edge for sending no User-Agent; it sends one now. Viewer counts show again (Picarto calls them `viewers`), and so does the stream preview: Picarto serves it from the server the stream runs on now, and the old address answers with an error.
+- **GameVox shows descriptions without stray markdown.** GameVox shows `*so*` with its asterisks, so the GameVox copy drops the markdown in the description and in field values; a link keeps its address in brackets.
+- **A Rumble video or channel link in Rumble Friends, or in your own Live Stream API URL on the Broadcaster page,** is skipped with one clear log line instead of failing every cycle: Rumble tells a live state only through the channel's own Live Stream API URL.
+- **`/streamerfriends link` takes Picarto, TikTok and YouTube accounts again.** A Picarto account was refused without a Picarto token, which Picarto no longer hands out, and Picarto's edge turned the lookup away for sending no User-Agent; it needs neither now. A TikTok account is checked through TikTok's public live data first, with the profile page as the way back. A YouTube video or live link is looked up as the channel that published it, instead of as an @handle named "watch". A Rumble page link gets an answer that names the URL Rumble needs.
+- **The note that Twitch needs credentials of its own sits under Twitch** on Streamer Friends → Platforms; it showed under TikTok.
+
+### Removed
+- **The ended message's own channel** (Broadcaster → Offline: Channel-ID and its mentions). The ended message goes where the live announcement is, and pings no one: the mentions went out with the live announcement.
+- **Native unfurl** for your own announcements, which nobody used.
+
 ## v3.0.1 — Mentions in Stream Titles
 
 ### Upgrade notes
