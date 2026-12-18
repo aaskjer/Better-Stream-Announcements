@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platforms-Twitch%20%7C%20YouTube%20%7C%20Kick%20%7C%20Owncast%20%7C%20Rumble%20%7C%20Picarto%20%7C%20TikTok-9146FF" alt="Platforms">
-  <img src="https://img.shields.io/badge/webhooks-Discord%20%7C%20Stoat%20%7C%20GameVox-5865F2" alt="Webhooks">
+  <img src="https://img.shields.io/badge/posts%20to-Discord%20%7C%20Stoat%20%7C%20GameVox-5865F2" alt="Posts to">
   <img src="https://img.shields.io/badge/tool-streamer.bot-0b73ff" alt="Streamer.bot">
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow" alt="License: MIT"></a>
   <img src="https://img.shields.io/github/v/release/aaskjer/Better-Stream-Announcements?label=stable" alt="Release">
@@ -41,7 +41,7 @@ runs perfectly 24/7 on a remote server.
 ## ✨ Highlights
 
 - 📣 **Go-live and stream-ended posts.** For your own channel, posted by themselves to Discord, Stoat or GameVox,
-  or all three. The ended message says how long you were live.
+  or all three, through a webhook or your own bot on each. The ended message says how long you were live.
 - 📡 **Seven platforms.** Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok, with consistent
   announcements across all of them, for your own stream and your friends'. Multistreaming? Your platforms can share one announcement, and so can your friends'.
 - 🎨 **Announcements the way you want them.** Discord's Components V2 cards or classic embeds, with game info,
@@ -50,8 +50,8 @@ runs perfectly 24/7 on a remote server.
 - 🤝 **Streamer Friends.** It tracks the creators you select and announces their streams too, mapped to
   Discord roles and platform accounts.
 - 🔔 **Control over pings.** @everyone, @here or role mentions, automatic crossposting and cooldowns.
-- 🙋 **Self-service in Discord.** A bot presence and a self-assign flow let members register themselves for
-  announcements and roles.
+- 🙋 **Self-service in Discord, GameVox and Stoat.** A bot presence and a self-assign flow let members register
+  themselves for announcements and roles.
 - ⌨️ **Slash commands.** `/bsa`, `/streamerfriends` and `/crosspost`. `/bsa setup` picks channels, ping roles
   and ISLIVE roles with Discord's own pickers, so nobody has to copy IDs by hand.
 - ⚙️ **A settings window.** Configuration, theming and troubleshooting without editing code, and a preview in your

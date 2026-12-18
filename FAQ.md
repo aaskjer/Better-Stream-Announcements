@@ -9,10 +9,10 @@
 Everything lives in one shared file under your Streamer.bot base directory:
 
 ```
-Announcements/Discord/settings.json   ← every setting for every feature (Broadcaster, Streamer Friends, Discord Bot, Role Assign, Custom Crosspost)
+Announcements/Discord/settings.json   ← every setting for every feature (Broadcaster, Streamer Friends, Discord, GameVox, Stoat, Role Assign, Custom Crosspost)
 ```
 
-You shouldn't have to edit it by hand; the Settings GUI covers all of it. Every BsA action (Broadcaster Online/Offline, Streamer Friends, Discord Bot Presence, Presence Role Assign, Self-Assign, Custom Crosspost) reads this one file, so a change made on any page reaches every script that cares about it.
+You shouldn't have to edit it by hand; the Settings GUI covers all of it. Every BsA action (Broadcaster Online/Offline, Streamer Friends, Bot Presence, Presence Role Assign, Self-Assign, Custom Crosspost) reads this one file, so a change made on any page reaches every script that cares about it.
 
 ---
 
@@ -61,7 +61,7 @@ With the two buttons at the bottom left of the Settings window: the curved arrow
 
 **Q: I saved settings but nothing changed. Why?**
 
-Most scripts (Streamer Friends, Broadcaster) read `settings.json` again at the start of their next `Execute()`, so the next trigger already uses your change, no restart needed. **Discord Bot Presence** and **Presence Role Assign** go further: they watch the file and apply relevant changes (presence text, bot profile, role lists) live, usually within a second.
+Most scripts (Streamer Friends, Broadcaster) read `settings.json` again at the start of their next `Execute()`, so the next trigger already uses your change, no restart needed. **Bot Presence** and **Presence Role Assign** go further: they watch the file and apply relevant changes (presence text, bot profile, role lists) live, usually within a second.
 
 ---
 
@@ -75,10 +75,10 @@ A real bug in older releases. A few embed-building calls used `new JArray { item
 
 **Q: What's the difference between the Channel-ID and Webhook options?**
 
-- **Channel-ID** (with `BOT_Token` set): the bot posts as itself.
-- **Webhook URL**: no bot needed. Since v3.0.0 it gets the **Watch** and **VOD/Channel** buttons as well. Editing and deleting work here too, so Broadcaster Offline can turn the live announcement into the "ended" one, just like with the bot. A webhook is tied to one channel, though, so a separate stream-ended channel is a bot-only option.
+- **Channel-ID** (on the **Bot** tab of the Discord, GameVox or Stoat page, with that bot's token set): the bot posts as itself.
+- **Webhook** (on the **Webhooks** tab of the same page): no bot needed. On Discord it gets the **Watch** and **VOD/Channel** buttons as well. Editing and deleting work here too, so Broadcaster Offline can turn the live announcement into the "ended" one, just like with the bot.
 
-You only need one of the two. With both set, the channel and the bot win.
+You only need one of the two. With both set, the bot posts, and **Webhook With The Bot** on the Webhooks tab says what the webhook does: nothing (**Off**, the default), post whenever the bot can't (**Fallback**), or post an announcement of its own beside the bot's, for example into another server (**Also**).
 
 **Q: What is the Components V2 layout, and can I keep the old embeds?**
 
@@ -106,7 +106,7 @@ Nothing is posted. The button asks Twitch, YouTube and Kick for your channels an
 
 **Q: I stream on Picarto, Owncast, Rumble or TikTok. Can BsA announce my own stream there?**
 
-Yes, since v3.0.0. Streamer.bot has stream events for Twitch, YouTube and Kick only, so for the other four a new action, `Broadcaster (Other Platforms)`, checks every 2 minutes whether you're live and hands what it finds to `Broadcaster Online` and `Broadcaster Offline`. Fill in your channel under **Broadcaster → Platforms** (Picarto: channel name plus Client ID and Secret or a bearer token; Owncast: your server's address; Rumble: your Live Stream API URL and channel page; TikTok: your user name) and switch on **Check My Other Platforms**. The announcement then goes to the same places with the same texts, mentions and colors as on Twitch, and joins the multistream card. Because it checks on a timer, the post can come up to a few minutes after you went live. It works without Streamer Friends.
+Yes, since v3.0.0. Streamer.bot has stream events for Twitch, YouTube and Kick only, so for the other four a new action, `Broadcaster (Other Platforms)`, checks every 2 minutes whether you're live and hands what it finds to `Broadcaster Online` and `Broadcaster Offline`. Fill in your channel under **Broadcaster → Platforms** (Picarto: your channel name; Owncast: your server's address; Rumble: your Live Stream API URL from `rumble.com/account/livestream-api` and your channel page; TikTok: your user name) and switch on **Check My Other Platforms**. The announcement then goes to the same places with the same texts, mentions and colors as on Twitch, and joins the multistream card. Because it checks on a timer, the post can come up to a few minutes after you went live. It works without Streamer Friends.
 
 **Q: My announcement on YouTube (or Picarto, Owncast, Rumble, TikTok) shows no game. Can it?**
 
@@ -130,13 +130,21 @@ A card posted through a webhook shows a colored dot per platform instead, since 
 
 **Q: Can BsA announce on GameVox or Stoat instead of, or as well as, Discord?**
 
-Yes. Broadcaster → Platforms and Streamer Friends → Platforms each take a GameVox webhook and a Stoat webhook. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once **Remove Old Message** takes it down. A target that isn't set up, or that refuses a post, never holds the other two back, so a GameVox or Stoat webhook on its own is enough to announce with. Each one also has a **Post To …** switch on both Platforms tabs: switched off, it's left out as if it weren't set up, and what you entered stays saved.
+Yes. The **GameVox** and **Stoat** pages each take a webhook (**Webhooks** tab) and, since v3.1.0, a bot of your own (**Bot** tab), for your own announcements and for Streamer Friends alike. Discord, GameVox and Stoat are three delivery targets of their own: each one is posted when a stream starts, updated while it runs, switched to its ended form when it ends and, for a Streamer Friend, deleted once **Remove Old Message** takes it down. A target that isn't set up, or that refuses a post, never holds the other two back, so GameVox or Stoat on its own is enough to announce with. **Post Through The Webhook** and **Post Through The Bot** switch a webhook or a bot off; what you entered stays saved.
 
 What each one leaves out:
-- **GameVox** speaks Discord's webhook API, so it gets the Discord post as a classic embed, minus the buttons and the role mentions (those roles only exist on Discord). The time moves from the embed timestamp into the footer, and it posts under the webhook's own name and picture.
-- **Stoat** has no author line, fields or footer in its embeds, so they become lines of text, and there's no preview picture: Stoat only takes pictures uploaded through a bot account. Message and embed share Stoat's 2000 characters, so a long description is shortened.
+- **GameVox** speaks Discord's webhook API, so it gets the Discord post as a classic embed, minus the role mentions (those roles only exist on Discord). The time moves from the embed timestamp into the footer. A webhook posts under its own name and picture, without buttons; the GameVox bot posts under its name and picture, with a **Watch Stream** button.
+- **Stoat** has no author line, fields or footer in its embeds, so they become lines of text. Message and embed share Stoat's 2000 characters, so a long description is shortened. A Stoat webhook shows no preview picture, since Stoat only takes pictures uploaded through a bot account: the Stoat bot posts the stream's preview picture with the announcement.
+
+Both bots answer `/bsa` and `/streamerfriends` on their server; on Stoat, which has no slash commands, they're typed as messages. Live roles and `/crosspost` stay on Discord. How to make the bots: [Create A GameVox Bot](Setup-Guide.md#create-a-gamevox-bot) and [Create A Stoat Bot](Setup-Guide.md#create-a-stoat-bot).
 
 A message is only posted for a stream that is starting, so a webhook added while someone is live starts with their next stream.
+
+**Q: My GameVox bot is online but posts nothing, and the log says 'Missing Permissions'.**
+
+GameVox gives an app its rights only when it's installed, as a group of its own that can't be given to it by hand later. Uninstall the app from your server (**Uninstall application**), tick the permissions **52224** (View Channel, Send Messages, Embed Links and Attach Files) on the application's **Installation** tab at [developers.gamevox.com](https://developers.gamevox.com/), and install it again, leaving the permissions ticked on the confirm screen. Its ID and your settings stay.
+
+If `/bsa` and `/streamerfriends` work for you but not for your members: a new command is the server owner's alone at first. Give them to the groups that should have them under **Server Settings → Integrations** in GameVox.
 
 **Q: Why didn't my announcement post when I went live?**
 
@@ -145,7 +153,7 @@ Check, in this order:
 2. **The actions `Broadcaster Online` and `Broadcaster Offline` are enabled** in Streamer.bot: **Announce My Stream** on Broadcaster → Online and **Edit Or Post When I End** on Broadcaster → Offline switch them. They come switched off in the import, so nothing goes out before you've set things up.
 3. **Filter by Category / Filter by Title** (Broadcaster → Online → Filters). If either is set, nothing gets posted unless the category matches one of your entries exactly or the title contains your keyword. Empty means no filtering.
 4. A **20-minute cooldown** after your last announcement keeps a shaky reconnect from posting twice. That's intentional; only the hidden `BA_SkipCooldown` debug flag bypasses it (Broadcaster → Online → Debug & Testing, visible once **Show Debug / Testing Sections** is on under Backup & Restore → Window).
-5. Nowhere to post: `BOT_Token` + `BA_ChannelId` missing or wrong, no `BA_WebhookUrl` as fallback, and no GameVox or Stoat webhook either, or the ones you set up are switched off on Broadcaster → Platforms. **Home → Right Now** says so in its first line.
+5. Nowhere to post: no bot channel (**Bot** tab, with that bot's token) and no webhook (**Webhooks** tab) on the Discord, GameVox or Stoat page, or the ones you set up are switched off there (**Post Through The Bot**, **Post Through The Webhook**). **Home → Right Now** says so in its first line.
 
 **Q: Random Embed Color is on — do the per-platform hex colors still matter?**
 
@@ -153,7 +161,7 @@ Not while it's on. **Random Embed Color** replaces the fixed per-platform colors
 
 **Q: Every ended message has the same orange. How do I get a color per platform?**
 
-Broadcaster → Offline and Streamer Friends → Offline have a color per platform under **Embed Style**, like Online. The one color those pages had before is now **Fallback Embed Color**, and while it holds a color it wins over the platform colors, so an install that had `#f15f09` there keeps it. Empty **Fallback Embed Color** and each platform gets its own. **Use My Profile Color** / **Use Streamer's Profile Color** and **Random Embed Color** still go over both.
+Broadcaster → Offline and Streamer Friends → Offline have a color per platform under **Embed Style**, like Online. The one color those pages had before is now **Standard Embed Color** (called Fallback Embed Color in v3.0), and while it holds a color it wins over the platform colors, so an install that had `#f15f09` there keeps it. Empty **Standard Embed Color** and each platform gets its own. **Use My Profile Color** / **Use Streamer's Profile Color** and **Random Embed Color** still go over both.
 
 **Q: How does "Use Streamer's Profile Color" pick a color?**
 
@@ -194,7 +202,7 @@ For a Streamer Friend, the start is the platform's too (Picarto doesn't say, so 
 
 **Q: Which platforms can Streamer Friends announce?**
 
-Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok. Each platform is its own action with its own friends list, Discord map and ISLIVE role. TikTok is the one without a public API: its liveness comes from the public live page, which TikTok can change at any time.
+Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok. Each platform is its own action with its own friends list, Discord map and ISLIVE role. TikTok is the one without a public API: its liveness comes from TikTok's public live data, which TikTok can change at any time.
 
 Twitch, YouTube and Kick come switched on, Owncast, Rumble, Picarto and TikTok off: switch on the ones you use with **Check Owncast** and so on under **Streamer Friends → Platforms**. An import over an existing install switches those four off again. A platform's timer follows its switch, and a platform with nobody on its list says so once in the log and stays quiet after that.
 
@@ -208,7 +216,7 @@ This role comes from the platform's API, not from Discord presence. Check:
 1. Their login, handle, slug or URL is in that platform's **Friends** list.
 2. They're linked to a Discord account under **Assign Role To** for that platform. Owncast and Rumble pairs use `|` instead of `:` (`https://stream.example.org|123…`), because the URL already contains a colon.
 3. A role is set up: either the platform's own **ISLIVE Role ID(s)**, which *replaces* "All Platforms" for that platform instead of adding to it, or the shared **All Platforms** role.
-4. With **Skip Offline/Invisible Discord Users** on, the friend's Discord status mustn't be Offline or Invisible. That check needs **Presence Role Assign** (Discord Bot → Role Assign) switched on, since that's the only script that reports Discord status.
+4. With **Skip Offline/Invisible Discord Users** on, the friend's Discord status mustn't be Offline or Invisible. That check needs **Presence Role Assign** (Discord → Role Assign) switched on, since that's the only script that reports Discord status.
 
 **Q: A friend reconnects quickly after a stream drop — does that spam a new announcement?**
 
@@ -216,7 +224,7 @@ No. **Reconnect Window (Minutes)** (default 15) treats a quick reconnect as the 
 
 **Q: "Register Slash Commands Again" says it didn't work and the log shows nothing at all.**
 
-Then Streamer.bot never found the method. `ExecuteMethod` resolves its target by the **Name** of the *Execute C# Code sub-action*, not by the action's name, and it fails silently when nothing matches. Open **[BsA] - Discord Bot Presence**, select its C# sub-action, and set its **Name** field to exactly `[BsA] - Discord Bot Presence`. The same Name is what lets Presence Role Assign reach the shared gateway, so it's worth setting even if you never press the button.
+Then Streamer.bot never found the method. `ExecuteMethod` resolves its target by the **Name** of the *Execute C# Code sub-action*, not by the action's name, and it fails silently when nothing matches. Open **[BsA] - Bot Presence**, select its C# sub-action, and set its **Name** field to exactly `[BsA] - Bot Presence` (up to v3.0.1: `[BsA] - Discord Bot Presence`). The same Name is what lets Presence Role Assign reach the shared gateway, so it's worth setting even if you never press the button.
 
 If the log *does* have a line, it says what Discord refused — usually the bot token, or a missing `applications.commands` scope on the invite.
 
@@ -241,7 +249,7 @@ Turn on **Update Announcements** (Streamer Friends → Online). It edits the *ex
 
 **Q: Can members add themselves instead of me typing everyone into the lists?**
 
-Yes, with self-linking (Discord Bot → Role Assign → **Members May Link Themselves**). A member runs `/streamerfriends link`, picks the platform and enters their account; the bot checks that the account exists and adds it to the friends list and the Discord map in one go. Details are in the Self-Assign section below.
+Yes, with self-linking (Discord → Role Assign → **Members May Link Themselves**; GameVox and Stoat have their own on their Role Assign tabs). A member runs `/streamerfriends link`, picks the platform and enters their account; the bot checks that the account exists and adds it to the friends list and the Discord map in one go. Details are in the Self-Assign section below.
 
 ---
 
@@ -253,7 +261,7 @@ Yes, with self-linking (Discord Bot → Role Assign → **Members May Link Thems
 
 | | Presence Role Assign | Streamer Friends |
 |---|---|---|
-| Source of truth | Discord's own "Streaming" activity (gateway presence) | Polling the platforms (Twitch, YouTube, Kick, Owncast, Rumble, Picarto through their APIs; TikTok off its public live page) |
+| Source of truth | Discord's own "Streaming" activity (gateway presence) | Polling the platforms (Twitch, YouTube, Kick, Owncast, Rumble, Picarto through their APIs; TikTok off its public live data) |
 | Role combination | **Additive**: "All Platforms" role + the matching per-platform role | **Override**: the per-platform role replaces "All Platforms" instead of stacking |
 | Reacts to | A live→offline *transition* it saw itself | Whatever the latest poll reports |
 | Removes a role it didn't grant? | Never | N/A (it's the authority for its own roles) |
@@ -293,7 +301,7 @@ The bot uses slash commands. Type `/` in your server and Discord lists them with
 | `/crosspost service on\|off` | Crosspost admins | Open or close new subscriptions |
 | `/crosspost help` | Everyone | How crossposting works |
 
-**Bot admins** are the members, and everyone holding a role, listed under **Admin User/Role (IDs)** (Discord Bot → Bot Presence). User and role IDs can be mixed. While that list is empty, anyone with Discord's **Manage Server** permission counts as one. Self-Assign and Crosspost admins come from their own **Admin Role ID(s)** fields.
+**Bot admins** are the members, and everyone holding a role, listed under **Admin User/Role (IDs)** (Discord → Bot). User and role IDs can be mixed. While that list is empty, anyone with Discord's **Manage Server** permission counts as one. Self-Assign and Crosspost admins come from their own **Admin Role ID(s)** fields.
 
 **Q: Where did `?bsahelp`, `?cc`, `?sfadd` and the other `?` commands go?**
 
@@ -302,14 +310,14 @@ They're replaced by the slash commands above. Discord increasingly expects bots 
 **Q: The slash commands don't show up in my server.**
 
 - The bot registers them by itself when it connects. With a **Server ID** set they appear right away; without one they're registered globally, which can take Discord up to an hour.
-- The bot needs the **applications.commands** scope. If it was invited with only "bot", invite it again with both scopes (see **How do I make a bot?** under Discord Bot → Bot Presence).
-- **Register Slash Commands Again** (Discord Bot → Bot Presence) pushes them once more, for example after a re-invite.
+- The bot needs the **applications.commands** scope. If it was invited with only "bot", invite it again with both scopes (see **How do I make a bot?** under Discord → Bot).
+- **Register Slash Commands Again** (Discord → Bot) pushes them once more, for example after a re-invite.
 
 **Q: Setting the bot's Avatar/Banner/Description in the GUI didn't do anything.**
 
 Historically, two causes:
 - `Profile Update On Start` only pushes changes when Streamer.bot starts. You don't need it for live edits.
-- **Manage Bot Profile** (Discord Bot → Bot Presence) is off. While it is, BsA leaves the profile alone; switching it on pushes the fields.
+- **Manage Bot Profile** (Discord → Bot) is off. While it is, BsA leaves the profile alone; switching it on pushes the fields.
 - `Profile Banner Url` and `Profile Description` used to be settings that weren't connected to Discord at all. They work now: the banner goes through Discord's user-profile endpoint together with the avatar, and the description is Discord's application-level "About Me", updated separately. Edits to `settings.json`, including the GUI's Save button, apply on their own within about a second; no restart or admin command needed.
 
 **Q: Why does `/bsa reload-profile` sometimes say it's rate-limited?**
@@ -325,14 +333,14 @@ Under **Privileged Gateway Intents** in the Discord Developer Portal, turn on **
 Start with `/bsa status`. It shows the connection, whether the presence is switched on, whether the settings watcher is still alive, and any error that stopped the session. Then go down this list:
 
 - **Privileged intents got switched off.** The usual reason a bot that worked yesterday is offline today. Discord refuses the connection outright (close code `4014`) when the bot asks for an intent the application isn't approved for, and it revokes them by itself once an unverified bot passes 100 servers. BsA then reconnects without them, so the bot still comes online and the slash commands keep working; the log and `/bsa status` say so. Presence Role Assign stays without data until you turn the intents back on in the Developer Portal and restart the action.
-- **Status is set to "Offline".** On the Bot Presence page that means Discord's *invisible*, which looks exactly like a dead bot. Pick **Online** for the green dot.
+- **Status is set to "Offline".** Under **Bot Presence** (Discord → Bot) that means Discord's *invisible*, which looks exactly like a dead bot. Pick **Online** for the green dot.
 - **Activity Type is "Streaming" without a usable Stream URL.** Discord quietly drops a Streaming activity unless it carries a `twitch.tv` or `youtube.com` link, leaving the bot with no activity line at all. BsA falls back to *Playing* and logs why.
 - **The settings watcher died.** Live updates rely on a file watcher, and Windows silently kills it when its buffer overflows or the folder gets replaced. `/bsa status` shows whether it's still watching; it's rebuilt on every reconnect anyway, and the settings are read again on every connect.
 - **Something else drives this bot's presence.** Switch **Set Bot Presence** off (next question) and let the other thing own it.
 
 **Q: Can I stop BsA from touching the bot's presence at all?**
 
-Yes: **Discord Bot → Bot Presence → Set Bot Presence**. With it off, BsA never sends a status or activity. The bot still connects and every command and feature keeps working; it just shows as plain *Online* without an activity line, and the rest of that section is ignored. Switching it off on a running bot clears the activity immediately instead of leaving the last one stuck. It's also the quickest way to rule the presence out while you troubleshoot something else.
+Yes: **Discord → Bot → Set Bot Presence**. With it off, BsA never sends a status or activity. The bot still connects and every command and feature keeps working; it just shows as plain *Online* without an activity line, and the rest of that section is ignored. Switching it off on a running bot clears the activity immediately instead of leaving the last one stuck. It's also the quickest way to rule the presence out while you troubleshoot something else.
 
 ---
 
@@ -340,15 +348,15 @@ Yes: **Discord Bot → Bot Presence → Set Bot Presence**. With it off, BsA nev
 
 **Q: How does a member link an account?**
 
-`/streamerfriends link`, then pick the platform and enter the account. Members who know the drill can pass everything at once: `/streamerfriends link platform:Twitch account:yourname`. What to enter per platform:
+`/streamerfriends link`, then pick the platform and enter the account. Members who know the drill can pass everything at once: `/streamerfriends link platform:Twitch account:yourname`. On Stoat, which has no menus or forms for bots, everything goes in one line: `/streamerfriends link twitch yourname`. What to enter per platform:
 
 - **Twitch, Kick, Picarto:** the channel name (a pasted channel link works too)
-- **YouTube:** the @handle or channel ID
+- **YouTube:** the @handle, the channel ID, or a link to the channel or one of its videos
 - **Owncast:** the server address, e.g. `stream.example.org`
-- **Rumble:** the livestream API URL, plus the channel link (optional) for the name shown in announcements
+- **Rumble:** their Live Stream API URL from `rumble.com/account/livestream-api` (a channel or video link alone can't tell whether they're live), plus the channel link (optional) for the name shown in announcements
 - **TikTok:** the user name, as in `tiktok.com/@yourname`
 
-The bot looks the account up before saving it, so typos and wrong platforms are caught right away. For Twitch, YouTube, Kick and Picarto this needs the credentials under Streamer Friends → Platforms; TikTok is checked against the public profile page.
+The bot looks the account up before saving it, so typos and wrong platforms are caught right away. For Twitch, YouTube and Kick this needs the credentials under Streamer Friends → Platforms; Picarto, Owncast and TikTok need none.
 
 **Q: How do "Exclusive Role ID(s)" work for Self-Assign?**
 
@@ -394,7 +402,7 @@ The key for that encryption (`BsA_Crosspost.key`) is itself protected by Windows
 
 **Q: I'm moving to a new PC / reinstalling Windows. What happens to the crosspost subscriptions?**
 
-Because the key only works for your current Windows account, you need the **recovery code**. Get it beforehand with **Show Recovery Code** under **Discord Bot → Custom Crosspost** and keep it somewhere safe, a password manager for example. On the new PC, copy over `BsA_Crosspost.json` as usual (a backup from **Backup & Restore** with **Include Custom Crosspost Subscriptions** on carries it), paste the code into **Recovery Code To Restore** and click **Restore From Code**. Before replacing anything, BsA checks whether the code actually opens the stored subscriptions.
+Because the key only works for your current Windows account, you need the **recovery code**. Get it beforehand with **Show Recovery Code** under **Discord → Custom Crosspost** and keep it somewhere safe, a password manager for example. On the new PC, copy over `BsA_Crosspost.json` as usual (a backup from **Backup & Restore** with **Include Custom Crosspost Subscriptions** on carries it), paste the code into **Recovery Code To Restore** and click **Restore From Code**. Before replacing anything, BsA checks whether the code actually opens the stored subscriptions.
 
 Treat the code like a password: together with `BsA_Crosspost.json` it reveals every member's webhook URL.
 
@@ -419,7 +427,7 @@ Yes. **User Role ID(s)** limits who can run `/crosspost setup` at all (empty = e
 - **Broadcaster:** Twitch, YouTube and Kick through Streamer.bot's own stream events; Picarto, Owncast, Rumble and TikTok through `Broadcaster (Other Platforms)`, which checks them every 2 minutes.
 - **Streamer Friends:** Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok.
 
-YouTube needs a Google API key and Kick its own Client ID/Secret, in both features. Twitch is the odd one out: **Broadcaster** needs no separate credentials (it reads your own channel through Streamer.bot's Twitch connection), while **Streamer Friends** needs its own Twitch app Client ID/Secret, because it looks up *other* people's channels, which your own login can't. Picarto needs a Client ID/Secret (preferred, the token renews itself) or a bearer token, which is only used while one of the two is empty; Owncast needs nothing; each Rumble friend brings their own livestream API URL; TikTok needs nothing either, since it is read off the public live page. For your own stream on those four, **Broadcaster → Platforms** has fields of its own: your Picarto channel with a Client ID/Secret or bearer token, your Owncast server, your Rumble Live Stream API URL and your TikTok user name.
+YouTube needs a Google API key and Kick its own Client ID/Secret, in both features. Twitch is the odd one out: **Broadcaster** needs no separate credentials (it reads your own channel through Streamer.bot's Twitch connection), while **Streamer Friends** needs its own Twitch app Client ID/Secret, because it looks up *other* people's channels, which your own login can't. Picarto, Owncast and TikTok need nothing: Picarto answers without a key (its Client ID/Secret and bearer token are only for the day it starts refusing lookups again), and TikTok is read off its public live data. Each Rumble friend brings their own Live Stream API URL. For your own stream on those four, **Broadcaster → Platforms** has fields of its own: your Picarto channel, your Owncast server, your Rumble Live Stream API URL and your TikTok user name.
 
 **Q: Does going live on multiple platforms at once cause duplicate announcements or role conflicts?**
 
