@@ -19,7 +19,7 @@ You get sixteen actions in the group `[BsA] - Better Stream Announcements`, seve
 | `Broadcaster Offline` | Turns it into the stream-ended message when you stop. |
 | `Broadcaster (Other Platforms)` | Your own stream on Picarto, Owncast, Rumble and TikTok: checks them every 2 minutes and hands what it finds to `Broadcaster Online` and `Broadcaster Offline`. |
 | `Streamer Friends (Twitch)`, `(YouTube)`, `(Kick)`, `(Owncast)`, `(Rumble)`, `(Picarto)`, `(TikTok)` | One per platform: checks your friends whenever its timer fires and announces them. |
-| `[BsA] - Bot Presence` | Your own Discord, GameVox and Stoat bots: their connections, their status and the slash commands. Starts with Streamer.bot. |
+| `[BsA] - Bot Presence` | Your own Discord, GameVox and Stoat bots: their connections, their status and the slash commands. Starts with Streamer.bot; its timer `[BsA] - Bot Presence` starts the bots again within two minutes when they are not running, after an import for example. |
 | `[SF] - Presence Role Assign` | ISLIVE roles from Discord's own "Streaming" activity. |
 | `[SF] - Self Role Assign` | `/streamerfriends`: members link their own streaming accounts, on Discord, GameVox and Stoat. |
 | `[CC] - Custom Crosspost` | `/crosspost`: members subscribe a channel on their own server to your announcements. |
@@ -46,6 +46,10 @@ Some things come switched off, so nothing is posted before you have set it up:
 - **Owncast, Rumble, Picarto and TikTok.** Twitch, YouTube and Kick come switched on, the other four Streamer Friends
   platforms off. Switch on the ones you use under [Streamer Friends → Platforms](#platforms-1). An import over an
   existing install switches those four off again, so check them after an update too.
+
+`[BsA] - Bot Presence` has a timer of its own, which comes switched on: every two minutes it starts the bots if they
+are not running, so they come back by themselves after an import, or within two minutes of switching on **Run The
+Bot**. A running bot, or one without a token, costs it nothing. Leave it on.
 
 A platform's timer follows its action: whenever the Settings window opens Home or saves, the `[BsA\SF]` timer of a
 platform that is switched on starts, and the one of a platform that is switched off stops. YouTube fires every 700
