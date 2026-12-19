@@ -11,7 +11,7 @@ All notable changes to Better Stream Announcements are documented here.
 
 ### Changed
 - **A tidier Home page.** **Right Now** has three lines: whether BsA is ready, who is live (by name up to three, else per platform) and what it posted last, and where, without message IDs. **Today** counts announcements, warnings and errors and names the last problem, its UTC times in your own. A new box, **Setup**, lists where announcements go, which bots have a token, how many Streamer Friends you have and the extras that are switched on. A layout of your own still wins: **Reset layout** in the edit mode (the pencil at the bottom left) brings the new one.
-- **The bot comes first on the Bot tabs.** On Discord, GameVox and Stoat, the bot itself (Run The Bot, token, Server ID, admins) now stands above the Broadcaster and Streamer Friends channels.
+- **The bot comes first on the Bot tabs.** On Discord, GameVox and Stoat, the bot itself (Run The Bot, token, Server ID, admins) now stands above the Broadcaster and Streamer Friends channels. Under GameVox → Bot Presence, **Set Bot Presence** and **Activity Type** share a line.
 - **"Twitch isn't missing"** on Broadcaster → Platforms moved from Kick to YouTube.
 
 ### Fixed
