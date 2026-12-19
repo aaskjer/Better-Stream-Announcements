@@ -102,11 +102,11 @@ starts it again.
 ## Home
 <p align="center"><img src="Assets/setup-guide/home.png" alt="Home page" width="680"></p>
 
-**Right Now** says whether BsA has somewhere to post, who is live, where announcements go, how many Streamer Friends
-each platform has and what your bot does; while nothing is set up to post, it points to the Discord, GameVox and Stoat
-pages. It
-follows the window as you type. **Today** counts the announcements, warnings and errors in today's log and names the
-last problem. **Help And Links** leads to this guide, the FAQ and the BsA thread on the Streamer.bot Discord.
+**Right Now** says whether BsA is ready to post, who is live (by name up to three, else per platform) and what it
+posted last, and where. **Today** counts the announcements, warnings and errors in today's log and names the last
+problem, its times in your own. **Setup** lists where announcements go, which bots have a token, how many Streamer
+Friends you have and the extras that are switched on. Right Now and Setup follow the window as you type. **Help And
+Links** leads to this guide, the FAQ and the BsA thread on the Streamer.bot Discord.
 
 ## Where Announcements Go
 
@@ -305,8 +305,8 @@ makes the ended message's title a link to the friend's channel; off, it is plain
 ### Bot
 <p align="center"><img src="Assets/setup-guide/discord-bot.png" alt="Discord Bot tab" width="680"></p>
 
-Your own Discord bot: the channels it posts into, then **Run The Bot**, its token, your **Server ID** and the bot admins
-(users or roles; while empty, everyone with **Manage Server** counts as one). Below that, the status and activity it
+Your own Discord bot: **Run The Bot**, its token, your **Server ID** and the bot admins (users or roles; while empty,
+everyone with **Manage Server** counts as one), then the channels it posts into. Below that, the status and activity it
 shows (**Set Bot Presence**), and its name, avatar, banner and description (**Bot Profile**): with **Manage Bot Profile** off, BsA
 leaves them as they are on Discord. A webhook alone needs none of this, but the bot is what runs the slash commands and
 the roles, and its token is what turns a `@name` in a stream title into a mention.
@@ -340,7 +340,7 @@ There, paste it into **Recovery Code To Restore** and click **Restore From Code*
 <p align="center"><img src="Assets/setup-guide/gamevox-bot.png" alt="GameVox Bot tab" width="680"></p>
 
 The same as Discord, for your GameVox server, with or without Discord: a webhook on **Webhooks**, or your own GameVox
-bot on **Bot**, with its channels, token, **Server ID**, admins and the status and activity it shows. The bot answers
+bot on **Bot**, with its token, **Server ID**, admins, channels and the status and activity it shows. The bot answers
 `/bsa help`, `status` and `refresh-presence`, and `/streamerfriends`. Its name and picture are set in GameVox's
 developer portal. How to make it: [Create A GameVox Bot](#create-a-gamevox-bot).
 

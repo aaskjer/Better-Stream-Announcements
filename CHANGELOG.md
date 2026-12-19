@@ -2,12 +2,17 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
-## v3.1.1 — Bots Come Back After An Import
+## v3.1.1 — Bots Come Back After An Import, A Tidier Home
 
 ### Upgrade notes
 - **Nothing to redo.** Import the new version over the old one: `[BsA] - Bot Presence` and `[BsA] - .Settings Host` carry new code, and `[BsA] - Bot Presence` gets a timer of its own, `[BsA] - Bot Presence`, which comes switched on. Your settings stay as they are.
 - **The Settings window needs UIFramework 3.3.0**, as in v3.1.0.
 - **Owncast, Rumble, Picarto and TikTok come switched off**, and an import over an existing install switches them off again. If you announce friends there, switch them on again with **Check Owncast** and so on under **Streamer Friends → Platforms**. **Check that `Broadcaster Online`, `Broadcaster Offline` and `Broadcaster (Other Platforms)` are enabled afterwards** if BsA announces your own stream.
+
+### Changed
+- **A tidier Home page.** **Right Now** has three lines: whether BsA is ready, who is live (by name up to three, else per platform) and what it posted last, and where, without message IDs. **Today** counts announcements, warnings and errors and names the last problem, its UTC times in your own. A new box, **Setup**, lists where announcements go, which bots have a token, how many Streamer Friends you have and the extras that are switched on. A layout of your own still wins: **Reset layout** in the edit mode (the pencil at the bottom left) brings the new one.
+- **The bot comes first on the Bot tabs.** On Discord, GameVox and Stoat, the bot itself (Run The Bot, token, Server ID, admins) now stands above the Broadcaster and Streamer Friends channels.
+- **"Twitch isn't missing"** on Broadcaster → Platforms moved from Kick to YouTube.
 
 ### Fixed
 - **The bots come back by themselves after an import.** An import, or a save of the `[BsA] - Bot Presence` script, unloads the code that runs the Discord, GameVox and Stoat bots, and only the next start of Streamer.bot ran it again, so the bots stayed offline until then. The timer `[BsA] - Bot Presence` now looks every two minutes and starts them when they are not running; a running bot costs it nothing and it says nothing then. A bot that was stopped, or whose token was refused, is left as it is, and a missing token is said once instead of every two minutes.
