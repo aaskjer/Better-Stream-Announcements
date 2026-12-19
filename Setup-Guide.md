@@ -65,8 +65,11 @@ Settings window. The first time, a short [tour](#tour) shows you around.
 
 The pages sit in a sidebar: **Home**, **Broadcaster**, **Streamer Friends**, **Discord**, **GameVox** and **Stoat** on
 top, **Backup & Restore**, **Status Log** and **About** at the bottom. Every page but Home and the bottom three has its
-tabs along the top. The two pills in the header say at a glance whether your own announcements and the Streamer Friends ones
-have somewhere to post.
+tabs along the top. The pills in the header say where your own announcements and the Streamer Friends ones go
+(**Broadcaster → Discord · Stoat**; the tooltip says whether by bot or webhook), or what keeps them from going out: an
+action switched off (**Broadcaster: switched off**, **Friends: TikTok off**, as after an import) or nowhere to post. A
+third pill, **Bots**, shows only while something is wrong with your bots: a token while **Run The Bot** is off, or a
+channel for a bot without its token.
 
 `Ctrl+F` or the magnifying glass finds any setting, note or page by a word in its name or help, and takes you there.
 `Ctrl+S` or **Save** saves and keeps the window open, **Save & Exit** closes it, **Cancel** drops what you changed. The
