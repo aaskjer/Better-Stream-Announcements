@@ -14,7 +14,7 @@ All notable changes to Better Stream Announcements are documented here.
 - **The bot comes first on the Bot tabs.** On Discord, GameVox and Stoat, the bot itself (Run The Bot, token, Server ID, admins) now stands above the Broadcaster and Streamer Friends channels. Under GameVox → Bot Presence, **Set Bot Presence** and **Activity Type** share a line.
 - **Header pills that say something.** The pills for your own stream and your friends name where the announcements go (**Broadcaster → Discord · Stoat**, by bot or webhook in the tooltip), or what keeps them from going out: an action an import switched off (**Broadcaster: switched off**, **Friends: TikTok off**), a missing action, nowhere to post. A third pill, **Bots**, shows only while **Run The Bot** is off with a token set, or a bot has a channel but no token.
 - **The Settings window opens smaller**, at 750 × 700 instead of 940 × 700. It still widens by itself when the header needs more room.
-- **About lists the full credits**: Responsible, Built for, Community and Thanks, as in the README.
+- **About lists the credits** (Responsible, Built for, Thanks) and has the help links in their own section, **Help**.
 - **"Twitch isn't missing"** on Broadcaster → Platforms moved from Kick to YouTube.
 
 ### Fixed
