@@ -150,7 +150,7 @@ If `/bsa` and `/streamerfriends` work for you but not for your members: a new co
 
 Check, in this order:
 1. **Status Log** in the Settings window. It usually says why in one line.
-2. **The actions `Broadcaster Online` and `Broadcaster Offline` are enabled** in Streamer.bot: **Announce My Stream** on Broadcaster → Online and **Edit Or Post When I End** on Broadcaster → Offline switch them. They come switched off in the import, so nothing goes out before you've set things up.
+2. **Announce My Stream is on** (Broadcaster → Online), and **Edit Or Post When I End** (Broadcaster → Offline) for the end of the stream. Both start switched off, so nothing goes out before you've set things up. Their actions, `Broadcaster Online` and `Broadcaster Offline`, stay enabled in Streamer.bot.
 3. **Filter by Category / Filter by Title** (Broadcaster → Online → Filters). If either is set, nothing gets posted unless the category matches one of your entries exactly or the title contains your keyword. Empty means no filtering.
 4. A **20-minute cooldown** after your last announcement keeps a shaky reconnect from posting twice. That's intentional; only the hidden `BA_SkipCooldown` debug flag bypasses it (Broadcaster → Online → Debug & Testing, visible once **Show Debug / Testing Sections** is on under Backup & Restore → Window).
 5. Nowhere to post: no bot channel (**Bot** tab, with that bot's token) and no webhook (**Webhooks** tab) on the Discord, GameVox or Stoat page, or the ones you set up are switched off there (**Post Through The Bot**, **Post Through The Webhook**). **Home → Right Now** says so in its first line.
@@ -204,7 +204,7 @@ For a Streamer Friend, the start is the platform's too (Picarto doesn't say, so 
 
 Twitch, YouTube, Kick, Owncast, Rumble, Picarto and TikTok. Each platform is its own action with its own friends list, Discord map and ISLIVE role. TikTok is the one without a public API: its liveness comes from TikTok's public live data, which TikTok can change at any time.
 
-Twitch, YouTube and Kick come switched on, Owncast, Rumble, Picarto and TikTok off: switch on the ones you use with **Check Owncast** and so on under **Streamer Friends → Platforms**. An import over an existing install switches those four off again. A platform's timer follows its switch, and a platform with nobody on its list says so once in the log and stays quiet after that.
+All seven start switched off: switch on the ones you use with **Check Twitch** and so on under **Streamer Friends → Platforms**. The switches are saved with your settings, so an import never changes them. A platform that is switched off, or has nobody on its list, says so once in the log and stays quiet after that.
 
 **Q: How do I give one friend a text of their own?**
 
@@ -333,6 +333,7 @@ Under **Privileged Gateway Intents** in the Discord Developer Portal, turn on **
 Start with `/bsa status`. It shows the connection, whether the presence is switched on, whether the settings watcher is still alive, and any error that stopped the session. Then go down this list:
 
 - **An import, or saving the bot's script, took it offline (before v3.1.1).** Either unloads the code that runs the bots, and up to v3.1.0 only the next start of Streamer.bot ran it again. Since v3.1.1 the timer `[BsA] - Bot Presence` starts the bots again within two minutes; check that it is there and switched on under **Settings → Timed Actions** in Streamer.bot.
+- **Run The Bot is off** on that platform's Bot tab. The bot goes offline within two minutes of switching it off and comes back as soon after switching it on.
 - **Privileged intents got switched off.** The usual reason a bot that worked yesterday is offline today. Discord refuses the connection outright (close code `4014`) when the bot asks for an intent the application isn't approved for, and it revokes them by itself once an unverified bot passes 100 servers. BsA then reconnects without them, so the bot still comes online and the slash commands keep working; the log and `/bsa status` say so. Presence Role Assign stays without data until you turn the intents back on in the Developer Portal and restart the action.
 - **Status is set to "Offline".** Under **Bot Presence** (Discord → Bot) that means Discord's *invisible*, which looks exactly like a dead bot. Pick **Online** for the green dot.
 - **Activity Type is "Streaming" without a usable Stream URL.** Discord quietly drops a Streaming activity unless it carries a `twitch.tv` or `youtube.com` link, leaving the bot with no activity line at all. BsA falls back to *Playing* and logs why.

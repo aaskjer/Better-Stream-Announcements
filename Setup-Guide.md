@@ -9,7 +9,7 @@ Click `Import` in [Streamer.bot](https://streamer.bot/) and drag
 An update works the same way: import the new version over the old one. Your settings live in a file of their own
 and stay as they are.
 
-You get sixteen actions in the group `[BsA] - Better Stream Announcements`, seven timers and a queue named `BsA`:
+You get sixteen actions in the group `[BsA] - Better Stream Announcements`, nine timers and a queue named `BsA`:
 
 | Action | What it is for |
 |---|---|
@@ -33,28 +33,28 @@ good, for every extension that uses it.
 
 ## Switch On What You Use
 
-Some things come switched off, so nothing is posted before you have set it up:
+Every action and timer comes switched on: leave them so in Streamer.bot. What runs is decided by the switches in the
+Settings window, which are saved with your settings, so an update never changes them. These start switched off, so
+nothing is posted before you have set it up:
 
-- **`Broadcaster Online` and `Broadcaster Offline`.** If BsA should announce your own stream, switch on
-  **Announce My Stream** on [Broadcaster → Online](#online) and **Edit Or Post When I End** on
-  [Broadcaster → Offline](#offline) once Discord, GameVox or Stoat has somewhere to post
-  ([Where Announcements Go](#where-announcements-go)). Check them again after an update, since the import can bring
-  them back switched off.
-- **`Broadcaster (Other Platforms)`.** If you stream on Picarto, Owncast, Rumble or TikTok, fill in your channel under
-  [Broadcaster → Platforms](#platforms) and switch on **Check My Other Platforms** there. That switches on the action
-  and its timer `[BsA\BA] - Other Platforms` together. The import switches it off again as well.
-- **Owncast, Rumble, Picarto and TikTok.** Twitch, YouTube and Kick come switched on, the other four Streamer Friends
-  platforms off. Switch on the ones you use under [Streamer Friends → Platforms](#platforms-1). An import over an
-  existing install switches those four off again, so check them after an update too.
+- **Your own stream.** If BsA should announce it, switch on **Announce My Stream** on [Broadcaster → Online](#online)
+  and **Edit Or Post When I End** on [Broadcaster → Offline](#offline) once Discord, GameVox or Stoat has somewhere to
+  post ([Where Announcements Go](#where-announcements-go)).
+- **Your other platforms.** If you stream on Picarto, Owncast, Rumble or TikTok, fill in your channel under
+  [Broadcaster → Platforms](#platforms) and switch on **Check My Other Platforms** there.
+- **Streamer Friends.** Switch on the platforms your friends stream on, **Check Twitch** to **Check TikTok**, under
+  [Streamer Friends → Platforms](#platforms-1).
 
-`[BsA] - Bot Presence` has a timer of its own, which comes switched on: every two minutes it starts the bots if they
-are not running, so they come back by themselves after an import, or within two minutes of switching on **Run The
-Bot**. A running bot, or one without a token, costs it nothing. Leave it on.
+**Run The Bot**, **Answer /streamerfriends**, **Watch Discord Presence** and **Run Custom Crosspost** start switched
+on; they do nothing until a bot has its token.
 
-A platform's timer follows its action: whenever the Settings window opens Home or saves, the `[BsA\SF]` timer of a
-platform that is switched on starts, and the one of a platform that is switched off stops. YouTube fires every 700
-seconds to stay inside Google's API quota, the others every 400. A platform with nobody on its list says so once in the
-log and does nothing else.
+`[BsA] - Bot Presence` has a timer of its own: every two minutes it starts the bots if they are not running, so they
+come back by themselves after an import, or within two minutes of switching on **Run The Bot**. A running bot, or one
+without a token, costs it nothing.
+
+The `[BsA\SF]` timers fire whether their platform is switched on or not; a platform that is switched off says so once
+in the log and does nothing else, as does one with nobody on its list. YouTube fires every 700 seconds to stay inside
+Google's API quota, the others every 400.
 
 ---
 
@@ -66,10 +66,9 @@ Settings window. The first time, a short [tour](#tour) shows you around.
 The pages sit in a sidebar: **Home**, **Broadcaster**, **Streamer Friends**, **Discord**, **GameVox** and **Stoat** on
 top, **Backup & Restore**, **Status Log** and **About** at the bottom. Every page but Home and the bottom three has its
 tabs along the top. The pills in the header say where your own announcements and the Streamer Friends ones go
-(**Broadcaster → Discord · Stoat**; the tooltip says whether by bot or webhook), or what keeps them from going out: an
-action switched off (**Broadcaster: switched off**, **Friends: TikTok off**, as after an import) or nowhere to post. A
-third pill, **Bots**, shows only while something is wrong with your bots: a token while **Run The Bot** is off, or a
-channel for a bot without its token.
+(**Broadcaster → Discord · Stoat**; the tooltip says whether by bot or webhook), or what keeps them from going out:
+switched off (**Broadcaster: off**, **Friends: off**) or nowhere to post. A third pill shows only while a bot has a
+channel but no token (**Discord bot: no token**).
 
 `Ctrl+F` or the magnifying glass finds any setting, note or page by a word in its name or help, and takes you there.
 `Ctrl+S` or **Save** saves and keeps the window open, **Save & Exit** closes it, **Cancel** drops what you changed. The
@@ -84,9 +83,8 @@ depends on is off, is greyed out. Bot tokens, API keys, client secrets and webho
 under a field opens the page where you get that key. Every setting is stored in `Announcements\Discord\settings.json`
 next to Streamer.bot.
 
-**Switches that turn a BsA action on or off** (Announce My Stream, Check Twitch, Run The Bot and the like) act in
-Streamer.bot right away and are not part of Save. **Run The Bot** on the Discord, GameVox and Stoat pages is one and the
-same switch: `[BsA] - Bot Presence` runs all three bots.
+**Run The Bot** on the Discord, GameVox and Stoat pages runs that platform's bot only: switched off, it goes offline;
+switched on, it comes online within two minutes. **Answer /streamerfriends** is the same per platform.
 
 The four tabs that shape a message, **Broadcaster** and **Streamer Friends** → **Online** and **Offline**, have
 **Preview in Browser** at the top right. It opens your browser with the message as Discord would show it, with the
@@ -225,8 +223,8 @@ here take `{user}`, `{title}`, `{game}` and `{url}`, filled with the stream that
 <p align="center"><img src="Assets/setup-guide/friends-platforms.png" alt="Streamer Friends Platforms tab" width="680"></p>
 
 The platforms BsA checks for your friends. Where they are announced is set on the Discord, GameVox and Stoat pages,
-in their **Streamer Friends** sections ([Where Announcements Go](#where-announcements-go)). **Check Twitch**, **Check YouTube** and so on switch a platform's action on or off, and its
-timer follows (see [Switch On What You Use](#switch-on-what-you-use)). The keys they need:
+in their **Streamer Friends** sections ([Where Announcements Go](#where-announcements-go)). **Check Twitch**, **Check YouTube** and so on switch a platform on or off
+(see [Switch On What You Use](#switch-on-what-you-use)). The keys they need:
 
 - **Twitch:** a Client ID and Client Secret of your own Twitch app. Streamer.bot's login only covers your own channel, not
   other people's.
@@ -323,7 +321,7 @@ after inviting the bot again. How to make the bot: [Create A Discord Bot](#creat
 - **Answer /streamerfriends** runs Self-Assign; with **Members May Link Themselves**, members add themselves to Streamer
   Friends with `/streamerfriends link`. Limit it to roles with **Exclusive Role ID(s)** (e.g. `Members`) if not
   literally everybody should be able to. These settings are Discord's; GameVox and Stoat have their own.
-- **Watch Discord Presence** with **Enable Check For Discord Presence** gives the ISLIVE roles below to members whose
+- **Watch Discord Presence** gives the ISLIVE roles below to members whose
   Discord shows them as streaming. It runs apart from the Streamer Friends checks; a role is only ever taken back by the
   side that gave it.
 
