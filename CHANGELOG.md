@@ -2,24 +2,26 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
-## v3.1.1 — Bots Come Back After An Import, A Tidier Home
+## v3.1.1 — Imports Keep Your Switches, Bots Come Back, A Tidier Home
 
 ### Upgrade notes
-- **Nothing to redo.** Import the new version over the old one: `[BsA] - Bot Presence` and `[BsA] - .Settings Host` carry new code, and `[BsA] - Bot Presence` gets a timer of its own, `[BsA] - Bot Presence`, which comes switched on. Your settings stay as they are.
+- **Switch on once what you use.** The switches in the Settings window are saved with your settings now, instead of switching the actions in Streamer.bot. After this update they start from their defaults: **Announce My Stream**, **Edit Or Post When I End**, **Check My Other Platforms** and every Streamer Friends platform, **Check Twitch** to **Check TikTok**, are off; **Run The Bot**, **Answer /streamerfriends**, **Watch Discord Presence** and **Run Custom Crosspost** are on. Open the Settings window, switch on what you use and save. From then on an import never changes them.
+- **Every BsA action and timer comes switched on, and stays on.** Leave them so in Streamer.bot: BsA decides by your switches what runs, and an action switched off there does nothing. `[BsA] - Bot Presence` gets a timer of its own, `[BsA] - Bot Presence`. Your other settings stay as they are.
 - **The Settings window needs UIFramework 3.3.0**, as in v3.1.0.
-- **Owncast, Rumble, Picarto and TikTok come switched off**, and an import over an existing install switches them off again. If you announce friends there, switch them on again with **Check Owncast** and so on under **Streamer Friends → Platforms**. **Check that `Broadcaster Online`, `Broadcaster Offline` and `Broadcaster (Other Platforms)` are enabled afterwards** if BsA announces your own stream.
 
 ### Changed
 - **A tidier Home page.** **Right Now** has three lines: whether BsA is ready, who is live (by name up to three, else per platform) and what it posted last, and where, without message IDs. **Today** counts announcements, warnings and errors and names the last problem, its UTC times in your own. A new box, **Setup**, lists where announcements go, which bots have a token, how many Streamer Friends you have and the extras that are switched on. A layout of your own still wins: **Reset layout** in the edit mode (the pencil at the bottom left) brings the new one.
 - **The bot comes first on the Bot tabs.** On Discord, GameVox and Stoat, the bot itself (Run The Bot, token, Server ID, admins) now stands above the Broadcaster and Streamer Friends channels. Under GameVox → Bot Presence, **Set Bot Presence** and **Activity Type** share a line.
-- **Header pills that say something.** The pills for your own stream and your friends name where the announcements go (**Broadcaster → Discord · Stoat**, by bot or webhook in the tooltip), or what keeps them from going out: an action an import switched off (**Broadcaster: switched off**, **Friends: TikTok off**), a missing action, nowhere to post. A third pill, **Bots**, shows only while **Run The Bot** is off with a token set, or a bot has a channel but no token.
+- **Switches that are settings.** **Announce My Stream**, **Check Twitch** to **Check TikTok**, **Run The Bot** and the other switches are saved in `settings.json` and read by the scripts, so they are part of Save and Cancel like everything else. **Run The Bot** and **Answer /streamerfriends** now work per platform: switched off on the GameVox page, only the GameVox bot goes offline or stops answering. **/streamerfriends** and **/crosspost** switched off say so instead of not answering, and **Run Custom Crosspost** off holds every announcement back from the subscriptions. **Enable Check For Discord Presence** is now **Watch Discord Presence**, one switch where there were two. Home → **Setup** names a bot or a platform that is switched off.
+- **Header pills that say something.** The pills for your own stream and your friends name where the announcements go (**Broadcaster → Discord · Stoat**, by bot or webhook in the tooltip), or what keeps them from going out: switched off (**Broadcaster: off**, **Friends: off**) or nowhere to post. A third pill shows only while a bot has a channel but no token (**Discord bot: no token**).
 - **The Settings window opens smaller**, at 750 × 700 instead of 940 × 700. It still widens by itself when the header needs more room.
 - **About lists the credits** (Responsible, Built for, Thanks) and has the help links in their own section, **Help**.
 - **"Twitch isn't missing"** on Broadcaster → Platforms moved from Kick to YouTube.
 
 ### Fixed
 - **The bots come back by themselves after an import.** An import, or a save of the `[BsA] - Bot Presence` script, unloads the code that runs the Discord, GameVox and Stoat bots, and only the next start of Streamer.bot ran it again, so the bots stayed offline until then. The timer `[BsA] - Bot Presence` now looks every two minutes and starts them when they are not running; a running bot costs it nothing and it says nothing then. A bot that was stopped, or whose token was refused, is left as it is, and a missing token is said once instead of every two minutes.
-- **Run The Bot switched on starts the bots.** It only switched the action on, so the bots waited for Streamer.bot's next start; the timer now starts them within two minutes.
+- **An import no longer switches anything on or off.** Streamer.bot sets every action and timer as the import has them, so each update switched Owncast, Rumble, Picarto, TikTok and your own announcements off again, and a platform you had switched off, such as Kick, back on. The import now brings everything switched on, and your switches in `settings.json` decide.
+- **Run The Bot switched on starts the bot, and switched off stops it,** within two minutes and without a restart of Streamer.bot. Before, it only switched the action, so a bot waited for Streamer.bot's next start, and one switched off stayed online until then.
 
 ## v3.1.0 — GameVox and Stoat Bots
 
