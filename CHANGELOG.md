@@ -2,6 +2,33 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v3.1.2 — Uptime on Live Announcements, Stricter With What Others Send
+
+### Upgrade notes
+- **Nothing to redo.** Import the new version over the old one: thirteen of the sixteen scripts carry new code (Broadcaster Online and Offline, all seven Streamer Friends actions, Custom Crosspost, Bot Presence, Self Role Assign and the Settings window). Your settings and your switches stay as they are.
+- **Is your bot in more than one server? Save the Server ID.** `/bsa` and `/streamerfriends` now answer only on BsA's own server: the one saved as **Server ID** on the Discord, GameVox or Stoat page or, while none is saved, the only server the bot is in. In several servers without a saved ID, the bot answers that the ID is missing.
+- **Look at Admin User/Role (IDs).** An entry there that is no ID used to count as no entry, which left `/bsa` to everyone with Manage Server. Now it closes `/bsa` to everyone until it is corrected, and the log says so.
+
+### Added
+- **Uptime on the live announcement.** **Show Uptime**, beside **Include Viewer Count** on Broadcaster → Online and on Streamer Friends → Online, adds how long the stream has been running: "⏱️ Uptime **3h 12m**" under the viewer count on a card, an **Uptime** field on a classic embed, and the same line on a multistream card. GameVox and Stoat get it as text. The ended message keeps its "Live for 3h 12m".
+  - **It is the time as of the announcement's last update,** like the viewer count beside it. So it needs **Update Announcements**, is greyed out without it, and is left out in a stream's first minute.
+  - **Streamer Friends:** updated with every check of the platform.
+  - **Your own stream:** on Picarto, Owncast, Rumble and TikTok, which BsA checks itself while you're live. Twitch, YouTube and Kick tell BsA when your stream starts and when it ends, so that announcement isn't edited in between and shows no uptime; a multistream card gets it when another platform joins.
+
+### Fixed
+- **A member's link could make BsA call addresses on your PC or in your home network.** An Owncast server a member links with `/streamerfriends link`, the logo that server names, a Rumble API URL and a picture uploaded to Stoat were fetched wherever they pointed, redirects included. Now they are fetched from the public internet only, every redirect is checked, and an answer over the size limit is not read. A Rumble entry is asked at rumble.com only. An Owncast server you typed into the friends list yourself may still be one at home.
+- **A linked account could become another member's.** The friends lists are comma lists with `:` or `|` between an account and its member, and an account name that carried one of them turned into a second entry or changed someone else's. `/streamerfriends link` now takes only what an account can be: letters, digits, `_`, `.` and `-`; for Owncast a server address and nothing after it; for Rumble a rumble.com link.
+- **A stream title could ping your server.** A friend's name, title and game are text somebody else wrote. `@everyone`, `@here` and role, member or channel mentions in it now show as typed and ping no one, `](` can no longer turn a name into a link, and a title is one line of a sane length. A role that is listed but not mentioned (**Mention @Role(s)** off) can no longer be pinged by a text that names it.
+- **`/bsa` worked from any server the bot is in.** Manage Server on another server was taken for permission on yours, so `/bsa setup` from there could name its own bot admins. The upgrade notes say what counts as BsA's own server now. On GameVox and Stoat the same holds, and the server owner who may use it is the owner of BsA's own server.
+- **A GameVox or Stoat member's link was lost.** On platforms that put a `:` between account and member, the member's mark was read as part of the account name: the member's own link was never found again, and anyone could link the account anew.
+- **`/streamerfriends unlink` took friends off the list that you had entered yourself.** An account that was on your list before a member linked it stays there; unlinking takes back the link only.
+- **One wrong name in the Twitch friends list cost every friend the check.** Twitch refuses a whole request when one login in it is no login (a link, a name with a space). Such an entry is now left out and named in the log.
+- **A post too long for Discord was refused on every try.** Every announcement is cut to Discord's limits before it goes out, the longest text first: 4000 characters on a card, each part's own limit on a classic embed.
+
+### Documentation
+- **Setup Guide:** Show Uptime on Broadcaster → Online and Streamer Friends → Online, with new pictures of both tabs.
+- **FAQ:** the uptime, and why your own Twitch, YouTube or Kick announcement shows none; what `/bsa` wants when the bot is in several servers.
+
 ## v3.1.1 — Imports Keep Your Switches, Bots Come Back, A Tidier Home
 
 ### Upgrade notes

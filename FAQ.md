@@ -196,6 +196,14 @@ It asks the platform. **Show Stream Length** on Broadcaster → Offline counts f
 
 For a Streamer Friend, the start is the platform's too (Picarto doesn't say, so there it's when BsA first saw the stream). The end is the last check that saw the stream live, or, on YouTube and Owncast, the end the platform reports.
 
+**Q: Can the live announcement show how long the stream has been running?**
+
+Yes, since v3.1.2: switch on **Show Uptime** on **Broadcaster → Online** or **Streamer Friends → Online**. It adds "Uptime 3h 12m" under the viewer count. BsA writes it whenever it updates the announcement, so it is as fresh as the viewer count beside it and needs **Update Announcements**; in a stream's first minute it is left out. The ended message says "Live for 3h 12m" instead (**Show Stream Length**).
+
+**Q: Show Uptime is on, but my own Twitch, YouTube or Kick announcement shows none.**
+
+Those three tell BsA when your stream starts and when it ends, and nothing in between, so BsA doesn't edit that announcement while you're live. The uptime shows on your Picarto, Owncast, Rumble and TikTok announcements, which BsA checks itself while you're live, and on every Streamer Friend's.
+
 ---
 
 ## 👥 Streamer Friends
@@ -323,6 +331,10 @@ Historically, two causes:
 **Q: Why does `/bsa reload-profile` sometimes say it's rate-limited?**
 
 Discord rate-limits profile updates. After a successful update, BsA waits a short cooldown (about 30 seconds, longer if Discord asks for it with a 429) before allowing the next one. That applies no matter where the update came from: the command, the GUI's Save or the file watcher.
+
+**Q: `/bsa` answers "BsA is set up for a different server" or "BsA has no server saved yet".**
+
+Since v3.1.2 `/bsa` and `/streamerfriends` work on BsA's own server only: the one saved as **Server ID** on the Discord page (GameVox and Stoat have their own), or, while none is saved, the only server the bot is in. A bot that is in several servers needs the ID saved; then it answers there and nowhere else. If **Admin User/Role (IDs)** holds something that is no ID, `/bsa` is closed to everyone until that is corrected.
 
 **Q: What Discord permissions/intents does the bot need?**
 
