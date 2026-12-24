@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img src="Assets/preview/BsA-preview.gif" alt="Better Stream Announcements at work: go-live notifications broken down in the Status Log, then posted to Discord as one Components V2 card for a Twitch and YouTube multistream, to Stoat and to GameVox" width="880">
+  <img src="Assets/preview/BsA-preview.gif" alt="Better Stream Announcements at work: go-live notifications broken down in the Status Log, then posted to Discord as one Components V2 card for a Twitch and YouTube multistream, to Stoat, where the post is kept current with viewers and uptime, and to GameVox" width="880">
 </p>
 
 ---
