@@ -186,6 +186,9 @@ The post that goes out when you go live. **Announce My Stream** at the top switc
   looks like a game: `Hardcore day 3 [Minecraft]`, and the same with `( )`, `{ }`, `|pipes without spaces|` or
   `-- --`. Tags like `[DE]`, `[18+]`, `(Day 3)` or `(!discord)` are skipped. With a SteamGridDB key the game brings
   its box art too, and Broadcaster Offline reads the title the same way. Twitch and Kick keep their own game.
+  **Show Uptime** adds how long you've been live under the viewer count, as of the post's last update, so it needs
+  **Update Announcements**. Twitch, YouTube and Kick only tell BsA when you go live and when you end, so the line
+  shows on Picarto, Owncast, Rumble and TikTok, which BsA checks itself while you're live.
 - **Embed Style:** keep the post up to date while you stream (**Update Announcements**), publish it to the servers that
   follow your announcement channel (**Auto Crosspost**), the card or the classic embed (**Components V2 Layout**), one
   card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the side
@@ -266,6 +269,8 @@ How a friend's live announcement looks: the same filters, mentions and content a
 **Components V2 Layout** (a card with a **Watch Stream** button, or the classic embed), the side bar's color (each friend's
 profile color, a random one or a color per platform), and a **Hypeline Message**, **Custom Stream Title** and **Generic
 Description** for everyone, with `{user}`, `{title}`, `{game}`, `{url}` and `{viewers}` filled in for each friend.
+**Show Uptime** adds how long the friend has been live under the viewer count, updated with every check; it needs
+**Update Announcements**.
 **Game From Title** works as on Broadcaster → Online: for a friend on YouTube, Picarto, Owncast, Rumble or TikTok, the
 game comes from a bracketed part of their stream title, with its box art when there's a SteamGridDB key under
 Streamer Friends → Platforms.
