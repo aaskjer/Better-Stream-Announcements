@@ -220,6 +220,11 @@ while it holds one, so empty it to give each platform its own. **Use My Profile 
 you went live. An edited post keeps the **Hypeline Message** but not the mentions, since an edit pings no one. The texts
 here take `{user}`, `{title}`, `{game}` and `{url}`, filled with the stream that ended.
 
+**Include Game Box Art** and **Include Profile Picture** each decide on their own, and off means that picture is not
+in the message. With both on, a card shows your profile picture beside the title and the box art beside game and
+stream length; a classic embed has one place for a picture, so the box art takes it and the profile picture sits
+small beside your name. With one of them on, that one is the picture.
+
 ## Streamer Friends
 
 ### Platforms
@@ -302,7 +307,8 @@ Stream Title** replaces their last title and **Generic Description** is the text
 `Custom Messages` wins), with the same placeholders as on Online. **Embed Style** works as on Broadcaster → Offline: a
 color per platform, and a **Standard Embed Color** that wins over them while it holds one. **Use Streamer's Profile
 Color** colors it like the live one, except on Rumble and TikTok. **Clickable Title** (Embed Content, off by default)
-makes the ended message's title a link to the friend's channel; off, it is plain text.
+makes the ended message's title a link to the friend's channel; off, it is plain text. **Include Game Box Art** and
+**Include Profile Picture** work as on Broadcaster → Offline: each on its own, and both together on one message.
 
 ## Discord
 
