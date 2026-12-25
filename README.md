@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img src="Assets/preview/BsA-preview.gif" alt="Better Stream Announcements at work: three streamer friends live on Twitch, Kick and YouTube, and their announcements as Discord, GameVox and Stoat show them, kept current with viewers and uptime" width="880">
+  <img src="Assets/preview/BsA-preview.gif" alt="Better Stream Announcements at work: six streamer friends live on Twitch, Kick, Owncast, TikTok, YouTube and Picarto, and their announcements as Discord, GameVox and Stoat show them, kept current with viewers and uptime" width="880">
 </p>
 
 ---
