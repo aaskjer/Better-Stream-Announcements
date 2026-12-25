@@ -40,8 +40,9 @@ nothing is posted before you have set it up:
 - **Your own stream.** If BsA should announce it, switch on **Announce My Stream** on [Broadcaster → Online](#online)
   and **Edit Or Post When I End** on [Broadcaster → Offline](#offline) once Discord, GameVox or Stoat has somewhere to
   post ([Where Announcements Go](#where-announcements-go)).
-- **Your other platforms.** If you stream on Picarto, Owncast, Rumble or TikTok, fill in your channel under
-  [Broadcaster → Platforms](#platforms) and switch on **Check My Other Platforms** there.
+- **Your platforms.** Every platform has a switch under [Broadcaster → Platforms](#platforms). **Announce Twitch**,
+  **Announce YouTube** and **Announce Kick** start switched on. If you stream on Picarto, Owncast, Rumble or TikTok,
+  switch that platform on there and fill in your channel.
 - **Streamer Friends.** Switch on the platforms your friends stream on, **Check Twitch** to **Check TikTok**, under
   [Streamer Friends → Platforms](#platforms-1).
 
@@ -151,13 +152,18 @@ being edited and ended through that webhook.
 ### Platforms
 <p align="center"><img src="Assets/setup-guide/broadcaster-platforms.png" alt="Broadcaster Platforms tab" width="680"></p>
 
-The keys your platforms need. Where your announcement is posted is set on the Discord, GameVox and Stoat pages
-([Where Announcements Go](#where-announcements-go)).
+A switch for each platform you stream on, and the keys it needs. Where your announcement is posted is set on the
+Discord, GameVox and Stoat pages ([Where Announcements Go](#where-announcements-go)).
 
+- **A switch per platform.** **Announce Twitch** to **Announce TikTok** decide which of your streams BsA announces. A
+  platform you switch off is left out, and what you entered for it stays, greyed out, for when you switch it back on.
+  Twitch, YouTube and Kick start switched on; Picarto, Owncast, Rumble and TikTok start switched off. If you switch a
+  platform off while you're live there, its announcement is still ended. **Announce My Stream** on
+  [Online](#online) switches all of them at once.
 - **YouTube** needs a Google API key, **Kick** a Client ID and Client Secret of its own. Twitch needs nothing here: it
   comes through Streamer.bot's own Twitch connection.
 - **Other Platforms:** Streamer.bot only has stream events for Twitch, YouTube and Kick. For your own stream on
-  Picarto, Owncast, Rumble or TikTok, fill in the platforms you use and switch on **Check My Other Platforms**:
+  Picarto, Owncast, Rumble or TikTok, switch the platform on and fill it in:
   - **Picarto:** your channel name. Picarto answers without a key; Client ID, Client Secret and Bearer Token are only
     for the day it starts refusing again (the log says so).
   - **Owncast:** your server's address.
@@ -167,9 +173,10 @@ The keys your platforms need. Where your announcement is posted is set on the Di
   - **TikTok:** your user name. TikTok has no API, so BsA reads TikTok's public live data, which TikTok can change at
     any time. TikTok shows no picture of the stream itself, so its announcement carries your profile picture.
 
-  `Broadcaster (Other Platforms)` then looks every 2 minutes and hands what it finds to `Broadcaster Online` and
-  `Broadcaster Offline`, so these streams are announced like the other three: the same places, texts, mentions and
-  multistream card, with a color per platform on Online and Offline. It doesn't need Streamer Friends.
+  `Broadcaster (Other Platforms)` then looks every 2 minutes at the platforms that are switched on and hands what it
+  finds to `Broadcaster Online` and `Broadcaster Offline`, so these streams are announced like the other three: the
+  same places, texts, mentions and multistream card, with a color per platform on Online and Offline. It doesn't need
+  Streamer Friends.
 - **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own. YouTube, Picarto, Owncast, Rumble
   and TikTok report no game, so they only get box art with **Game From Title** on [Online](#online). Streamer Friends
   has a key field of its own, so each works without the other; the same key can go into both.

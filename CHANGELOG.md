@@ -5,8 +5,17 @@ All notable changes to Better Stream Announcements are documented here.
 ## v3.1.3 — Box Art and Profile Picture on Ended Messages, Picarto Pictures on Stoat
 
 ### Upgrade notes
-- **Nothing to redo.** Import the new version over the old one: eleven of the sixteen scripts carry new code (Broadcaster Online and Offline, all seven Streamer Friends actions, Self Role Assign and the Settings window). Your settings and your switches stay as they are.
+- **Nothing to redo.** Import the new version over the old one: twelve of the sixteen scripts carry new code (Broadcaster Online, Offline and Other Platforms, all seven Streamer Friends actions, Self Role Assign and the Settings window). Your settings and your switches stay as they are.
+- **Installed v3.1.3 on its first day? Import it once more.** The download was replaced on 2026-12-25, a few hours after the release: it now also brings a switch for each of your own platforms (see Added). The version number is the same, so an install that already says v3.1.3 shows no update notice.
+- **Check My Other Platforms is now four switches.** **Announce Picarto**, **Announce Owncast**, **Announce Rumble** and **Announce TikTok** on Broadcaster → Platforms each take over what **Check My Other Platforms** was set to, so nothing stops or starts with the update. Switch off the ones you don't stream on. **Announce Twitch**, **Announce YouTube** and **Announce Kick** are new and start switched on.
 - **Want the profile picture on ended messages? Switch it on.** The small profile picture beside the name used to be on every ended message, whatever **Include Profile Picture** said. Now the switch decides, and it starts switched off: without it, an ended message carries no profile picture. It is on Broadcaster → Offline and on Streamer Friends → Offline.
+
+### Added
+- **A switch for each of your own platforms.** Broadcaster → Platforms has **Announce Twitch**, **Announce YouTube**, **Announce Kick**, **Announce Picarto**, **Announce Owncast**, **Announce Rumble** and **Announce TikTok**, as Streamer Friends has its Check switches. A platform you switch off is left out, and what you entered for it stays: the key, the channel, the API URL. Before, the only way to leave a platform out was to empty its fields.
+  - **Check My Other Platforms is gone.** It switched Picarto, Owncast, Rumble and TikTok together; each has its own switch now.
+  - **Twitch, YouTube and Kick start switched on,** as they were always announced. **Picarto, Owncast, Rumble and TikTok start switched off** on a new install and take over the old switch on an update.
+  - **Switched off while you're live there:** the announcement that is up is still ended, not left live.
+  - **Announce My Stream** (Online tab) still switches all of your announcements at once. With every platform switched off, the pill at the top says **Broadcaster: off**.
 
 ### Changed
 - **Box art and profile picture, both on one ended message.** **Include Game Box Art** and **Include Profile Picture** on Broadcaster → Offline and Streamer Friends → Offline shared one place for a picture: with both switched on, a friend's ended message showed the profile picture and no box art, your own the box art alone. Now each switch decides on its own:
@@ -20,8 +29,8 @@ All notable changes to Better Stream Announcements are documented here.
 
 ### Documentation
 - **README:** the animated preview shows real announcements now, from six platforms, as Discord, GameVox and Stoat show them.
-- **Setup Guide:** the two picture switches on Broadcaster → Offline and Streamer Friends → Offline.
-- **FAQ:** why an ended message has no profile picture any more, and how to get it back.
+- **Setup Guide:** the two picture switches on Broadcaster → Offline and Streamer Friends → Offline; the platform switches on Broadcaster → Platforms, with a new screenshot.
+- **FAQ:** why an ended message has no profile picture any more, and how to get it back; how to leave out a platform without deleting what you entered.
 
 ## v3.1.2 — Uptime on Live Announcements, Stricter With What Others Send
 
