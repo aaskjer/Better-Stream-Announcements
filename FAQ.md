@@ -159,6 +159,14 @@ Check, in this order:
 
 Not while it's on. **Random Embed Color** replaces the fixed per-platform colors completely; they're only used with it off. The one thing that beats it is **Use My Profile Color** / **Use Streamer's Profile Color**, whenever that finds a color.
 
+**Q: Since v3.1.3 my ended messages have no profile picture.**
+
+**Include Profile Picture** decides that now, and it starts switched off. Before, the small picture beside the name was on every ended message, whatever the switch said. Switch it on under **Embed Content** on **Broadcaster → Offline** for your own stream and on **Streamer Friends → Offline** for your friends.
+
+**Q: Can an ended message show the game's box art and the profile picture?**
+
+Yes, since v3.1.3: switch on **Include Game Box Art** and **Include Profile Picture** on the Offline tab. A card (Components V2) shows the profile picture beside the title and the box art beside game and stream length. A classic embed has one place for a picture, so the box art takes it and the profile picture sits small beside the name; GameVox and Stoat get the same. With one of the two on, that one is the picture.
+
 **Q: Every ended message has the same orange. How do I get a color per platform?**
 
 Broadcaster → Offline and Streamer Friends → Offline have a color per platform under **Embed Style**, like Online. The one color those pages had before is now **Standard Embed Color** (called Fallback Embed Color in v3.0), and while it holds a color it wins over the platform colors, so an install that had `#f15f09` there keeps it. Empty **Standard Embed Color** and each platform gets its own. **Use My Profile Color** / **Use Streamer's Profile Color** and **Random Embed Color** still go over both.

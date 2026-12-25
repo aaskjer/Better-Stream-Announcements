@@ -2,6 +2,27 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v3.1.3 — Box Art and Profile Picture on Ended Messages, Picarto Pictures on Stoat
+
+### Upgrade notes
+- **Nothing to redo.** Import the new version over the old one: eleven of the sixteen scripts carry new code (Broadcaster Online and Offline, all seven Streamer Friends actions, Self Role Assign and the Settings window). Your settings and your switches stay as they are.
+- **Want the profile picture on ended messages? Switch it on.** The small profile picture beside the name used to be on every ended message, whatever **Include Profile Picture** said. Now the switch decides, and it starts switched off: without it, an ended message carries no profile picture. It is on Broadcaster → Offline and on Streamer Friends → Offline.
+
+### Changed
+- **Box art and profile picture, both on one ended message.** **Include Game Box Art** and **Include Profile Picture** on Broadcaster → Offline and Streamer Friends → Offline shared one place for a picture: with both switched on, a friend's ended message showed the profile picture and no box art, your own the box art alone. Now each switch decides on its own:
+  - **Both on:** a card (Components V2) shows the profile picture beside the title and the box art beside game and stream length. A classic embed has one place for a picture: the box art takes it and the profile picture sits small beside the name. GameVox and Stoat get the same.
+  - **One on:** that one is the picture.
+  - **Off means not in the message.** Before, a switched-off profile picture still sat beside the name, and your own ended message put it in place of a box art that wasn't found. Now a game without box art leaves the place empty unless **Include Profile Picture** is on.
+- **Preview in Browser** draws the ended message the same way.
+
+### Fixed
+- **A Picarto announcement on Stoat had no preview picture.** Stoat shows a picture only when the bot uploads it, so BsA fetches it first. That fetch named no program it came from, and Picarto's picture server answers such a request with a check page instead of the picture. BsA now names itself on every fetch of this kind: preview pictures and logos for Stoat, Owncast servers, Rumble's API.
+
+### Documentation
+- **README:** the animated preview shows real announcements now, from six platforms, as Discord, GameVox and Stoat show them.
+- **Setup Guide:** the two picture switches on Broadcaster → Offline and Streamer Friends → Offline.
+- **FAQ:** why an ended message has no profile picture any more, and how to get it back.
+
 ## v3.1.2 — Uptime on Live Announcements, Stricter With What Others Send
 
 ### Upgrade notes
