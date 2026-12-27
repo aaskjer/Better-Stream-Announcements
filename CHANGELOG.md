@@ -2,6 +2,46 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v3.2.0 — Test Announcements, Your Own Preview Picture, Streams That End Unseen
+
+### Upgrade notes
+- **Import the new version over the old one.** Fifteen of the sixteen scripts carry new code (all but `[BsA] - .Settings`). Your settings and your switches stay as they are.
+- **Bot and webhook both set up? Now both post.** **Webhook With The Bot** is gone, and with it its default, under which the webhook stayed quiet while the bot posted. Whatever is filled in and switched on posts. If you want one announcement only, switch off **Post Through The Webhook** or **Post Through The Bot** on the **Connect** tab of the Discord, GameVox or Stoat page, for Broadcaster and Streamer Friends each.
+- **The Settings window needs UIFramework 3.8.5** and offers to download it the first time you open it.
+- **Some settings moved:**
+  - The **Webhooks** and **Bot** tabs of Discord, GameVox and Stoat are one tab, **Connect**.
+  - **One Card for Multistreams** and **Multistream Friends** for Streamer Friends are on **Promotion** instead of Online.
+  - Both **Multistream Join Window (Minutes)** settings are under **Debug & Testing**.
+  - **Show Debug / Testing Sections** is on the **About** page.
+- **Custom Preview now counts for every platform** and comes before the platform's own picture. Before, YouTube never used it, and Picarto, Owncast, Rumble and TikTok only without a picture of their own. If your field is filled in and you don't want that, switch off **Use Custom Preview**.
+- **Left the crosspost subscriptions out of your backups?** That switch is gone; they are ticked again under **What To Back Up**.
+
+### Added
+- **Test announcements.** **Send Test Announcement** on Broadcaster → Online and Streamer Friends → Online posts a made-up stream through every bot and webhook set up there, and lists for each whether it arrived or why it was refused. **Send Test Ended Message** on both Offline tabs ends it the way your real announcements end, and **Remove Test Posts** deletes the tests again. A test pings nobody, isn't crossposted and leaves your real announcements alone.
+- **A preview picture from your PC.** **Custom Preview (URL or File)** on Broadcaster → Online takes a PNG, JPG, GIF or WebP file up to 10 MB as well as a web address. **Use Custom Preview** switches it off without emptying the field.
+- **Choose what a backup holds.** **What To Back Up** and **What To Restore** list the pages, tokens and keys, crosspost subscriptions, member links and the window layout. What you leave out of a restore stays as it is. Member links and the window layout are new in a backup.
+- **Reconnect Window and Session Cooldown for your own stream,** as Streamer Friends has them (Broadcaster → Online → Debug & Testing). Back within 15 minutes counts as a lost connection, back within an hour as a break; both turn your old announcement live again. Before, it was a fixed 20 minutes.
+- **A text of its own for live and for ended.** Beside `%NameMessage%`, one friend can have `%NameOnlineMessage%` and `%NameOfflineMessage%`.
+- **Buttons for the placeholders** under every message text: a click puts `{user}`, `{title}` and so on in.
+
+### Changed
+- **Bot and webhook are independent of each other.** Each posts, updates, ends and deletes its own announcement.
+- **Home** shows errors and warnings apart, whose announcements were posted, whether your bots are really online, and your webhooks. A few warnings no longer turn it orange.
+- **The help texts** in the Settings window are shorter, with examples, and the longer explanations are folds.
+
+### Fixed
+- **A stream that ended while Streamer.bot was closed** kept the next one from being announced. BsA now sees that it is another stream, ends the old announcement and posts a new one, for you and for your friends.
+- **You stayed "live" after your stream ended.** A go-live that was still waiting when the stream ended brought the announcement back afterwards. The end now drops every go-live before it.
+- **A dropped connection cost you the announcement.** BsA tries again right away, and your own announcement up to five more times about 2 minutes apart while you're still live. A bot's post on Discord can't appear twice that way.
+- **A friend you took off the list, or whose platform you switched off, while they were live** kept a live announcement forever. It is ended now.
+- **A friend who went live again while their old post waited to be deleted** wasn't announced.
+- **A damaged or empty `settings.json` stopped every action.** They now read the copy of the save before it, and the log says so.
+
+### Documentation
+- **Setup Guide:** the Connect tab, test announcements, the new Backup & Restore, all moved settings, and new pictures of the window. The import brings seventeen actions, not sixteen.
+- **FAQ:** double posts, test announcements, your own preview picture and what happens when your stream drops. Corrected: how the ended message of a friend works, how many stops the tour has, and that nothing has to be switched on in Streamer.bot on a new PC.
+- **Links to UIFramework** lead to its repository again.
+
 ## v3.1.3 — Box Art and Profile Picture on Ended Messages, Picarto Pictures on Stoat
 
 ### Upgrade notes
@@ -182,7 +222,7 @@ All notable changes to Better Stream Announcements are documented here.
 - **Check that `Broadcaster Online` and `Broadcaster Offline` are enabled afterwards** if BsA announces your own stream. Both come switched off in the import, and an import over an existing install can switch them off again.
 
 ### Added
-- **A new Settings window.** Built with [UIFramework](https://github.com/aaskjer/UIFramework), smaller and quicker to find your way in:
+- **A new Settings window.** Built with [UIFramework](https://github.com/aaskjer/UIFramework-Streamer.bot), smaller and quicker to find your way in:
   - **Pages with tabs.** Home, Broadcaster (Platforms, Online, Offline), Streamer Friends (Platforms, Promotion, Online, Offline) and Discord Bot (Bot Presence, Role Assign, Custom Crosspost), with Backup & Restore, Status Log and About at the bottom. Two pills in the header say whether your own announcements and the Streamer Friends ones have somewhere to post.
   - **Switches that act in Streamer.bot.** **Announce My Stream**, **Edit Or Post When I End**, **Check My Other Platforms**, **Check Twitch** … **Check TikTok**, **Run The Bot**, **Answer /streamerfriends**, **Watch Discord Presence** and **Run Custom Crosspost** turn their action on or off right away, without Save. A Streamer Friends platform's timer follows its action, and Custom Crosspost's dispatch follows it too.
   - **Search** (`Ctrl+F`) finds any setting, note or page by a word in its name or help. The footer counts unsaved changes and a dot marks every tab that holds some; **Save** (`Ctrl+S`), **Save & Exit** and **Cancel** sit beside it.

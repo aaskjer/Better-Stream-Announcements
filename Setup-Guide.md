@@ -9,7 +9,7 @@ Click `Import` in [Streamer.bot](https://streamer.bot/) and drag
 An update works the same way: import the new version over the old one. Your settings live in a file of their own
 and stay as they are.
 
-You get sixteen actions in the group `[BsA] - Better Stream Announcements`, nine timers and a queue named `BsA`:
+You get seventeen actions in the group `[BsA] - Better Stream Announcements`, nine timers and a queue named `BsA`:
 
 | Action | What it is for |
 |---|---|
@@ -27,7 +27,7 @@ You get sixteen actions in the group `[BsA] - Better Stream Announcements`, nine
 
 Leave everything inside the `NO TOUCHY!` sub-action groups as it is.
 
-The Settings window is built with [UIFramework](https://github.com/aaskjer/UIFramework). The first time you open it,
+The Settings window is built with [UIFramework](https://github.com/aaskjer/UIFramework-Streamer.bot). The first time you open it,
 BsA asks to download `UIFramework.dll` from GitHub into Streamer.bot's folder; say **Yes** once and it is there for
 good, for every extension that uses it.
 
@@ -89,7 +89,8 @@ switched on, it comes online within two minutes. **Answer /streamerfriends** is 
 
 The four tabs that shape a message, **Broadcaster** and **Streamer Friends** → **Online** and **Offline**, have
 **Preview in Browser** at the top right. It opens your browser with the message as Discord would show it, with the
-settings as they are in the window, unsaved ones included. Nothing is posted.
+settings as they are in the window, unsaved ones included. Nothing is posted. To see a real post in your channel, use the
+[test buttons](#test-it-before-you-go-live) on the same tabs.
 
 Most Discord picks can also be made from Discord itself: `/bsa setup` chooses channels, ping roles, ISLIVE roles and bot
 admins from Discord's own menus, so you never copy an ID by hand. It needs [your own bot](#create-a-discord-bot).
@@ -105,10 +106,11 @@ starts it again.
 <p align="center"><img src="Assets/setup-guide/home.png" alt="Home page" width="680"></p>
 
 **Right Now** says whether BsA is ready to post, who is live (by name up to three, else per platform) and what it
-posted last, and where. **Today** counts the announcements, warnings and errors in today's log and names the last
-problem, its times in your own. **Setup** lists where announcements go, which bots have a token, how many Streamer
-Friends you have and the extras that are switched on. Right Now and Setup follow the window as you type. **Help And
-Links** leads to this guide, the FAQ and the BsA thread on the Streamer.bot Discord.
+posted last, and where. **Today** counts the announcements (yours and your friends'), errors and warnings in today's log
+and names the last of each, its times in your own. **Setup** lists where your stream and your friends are posted, whether
+your bots are online, your webhooks, how many Streamer Friends you have and the extras that are switched on. Right Now and
+Setup follow the window as you type. **Help And Links** leads to this guide, the FAQ and the BsA thread on the
+Streamer.bot Discord.
 
 ## Where Announcements Go
 
@@ -124,28 +126,32 @@ BsA posts to three places, each with a page of its own, and each one works on it
 
 Set up any one of them, or all three. A target that is not set up, or that refuses a post, never holds the others back.
 Your own announcements and the Streamer Friends ones have settings of their own, so they can go to different channels:
-every page has a **Broadcaster** and a **Streamer Friends** section on both tabs below.
+every page has a webhook and a bot channel for each of the two, all on its **Connect** tab.
 
-### Webhooks
-<p align="center"><img src="Assets/setup-guide/discord-webhooks.png" alt="Discord Webhooks tab" width="680"></p>
+### Connect
+<p align="center"><img src="Assets/setup-guide/discord-bot.png" alt="Discord Connect tab" width="680"></p>
 
-A webhook needs no bot: paste its URL into **Webhook**. **How do I create a … webhook?** under it has the steps for that
-page's platform. **Post Through The Webhook** switches the webhook off without losing the URL. **Webhook With The Bot**
-decides what the webhook does while the bot posts the same announcements:
+The first tab of the Discord, GameVox and Stoat pages holds everything that connects BsA to that platform: your bot on the
+left, **Broadcaster Webhook** and **Streamer Friends Webhook** on the right, the bot's channels below.
 
-- **Off** (default): nothing, the bot posts alone.
-- **Fallback**: the webhook posts whenever the bot can't (offline, no access, refused).
-- **Also**: the webhook posts an announcement of its own beside the bot's, best into another channel or server, and
-  updates, ends and deletes it like the bot's.
+- **A webhook** needs no bot: paste its URL into **Webhook**. **How do I create a Discord webhook?** (or GameVox, or
+  Stoat) under it has the steps. **Post Through The Webhook** switches it off without losing the URL.
+- **A bot** needs its token on the same tab: see [Discord](#discord), [GameVox](#gamevox) and [Stoat](#stoat). A
+  **Channel-ID** for Broadcaster or Streamer Friends sends those announcements through it, and **Post Through The Bot**
+  switches that off without losing the channel.
 
-A bot post that got no answer in time is never repeated by the webhook, so nothing stands twice.
+**What you fill in and leave switched on, posts.** With a bot channel and a webhook set up for the same announcements,
+both post, each an announcement of its own that is updated, ended and deleted by itself. That is handy for a second server.
+If you want one post, switch one of the two off.
 
-### Through A Bot
+### Test It Before You Go Live
 
-On a page's **Bot** tab, a **Channel-ID** for Broadcaster or Streamer Friends sends those announcements through that
-platform's bot, and **Post Through The Bot** switches that off without losing the channel. The bot needs its token on the
-same tab: see [Discord](#discord), [GameVox](#gamevox) and [Stoat](#stoat). A message a webhook posted before keeps
-being edited and ended through that webhook.
+**Send Test Announcement** on **Broadcaster → Online** and **Streamer Friends → Online** posts a made-up stream through
+every bot and webhook set up for that page, with your texts, colors and layout, and says for each one whether it arrived or
+why it was refused. **Send Test Ended Message** on the two **Offline** tabs ends that post the way a real one ends; click
+it again after changing a setting to see it anew. A test carries **🧪 Test announcement** above the post, pings nobody, is
+not crossposted, ignores your filters and leaves your real announcements alone. **Remove Test Posts** deletes them all.
+The two Send buttons save the window first.
 
 ## Broadcaster
 
@@ -186,7 +192,8 @@ Discord, GameVox and Stoat pages ([Where Announcements Go](#where-announcements-
 
 The post that goes out when you go live. **Announce My Stream** at the top switches `Broadcaster Online` on or off.
 
-- **Filters:** post only for certain categories, or for titles that contain a keyword. Empty means always.
+- **Filters:** post only for certain categories, or for titles that contain one of your keywords, both separated by
+  commas. Empty means always.
 - **Mentions:** @everyone, @here or roles.
 - **Embed Content:** game, box art, viewer and follower counts, tags. YouTube, Picarto, Owncast, Rumble and TikTok
   report no game; **Game From Title** takes it from your stream title instead, from the first part in brackets that
@@ -201,11 +208,22 @@ The post that goes out when you go live. **Announce My Stream** at the top switc
   card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the side
   bar's color comes from — your profile color, a random one, or a fixed color per platform, with **Fallback Embed Color**
   for a platform whose own color is empty. The button beside each color opens a picker.
+- **Custom Preview (URL or File):** a picture of your own in place of the platform's preview, on every platform: a web
+  address, or a PNG, JPG, GIF or WebP file on this PC, up to 10 MB. **Use Custom Preview** switches it off without
+  emptying the field. When the picture can't be used, because the file is gone for example, the platform's own preview is
+  shown. A Stoat webhook can't show pictures; the Stoat bot can.
 - **Messages:** a line above the embed (**Hypeline Message**), a title of your own in place of your stream title
   (**Custom Stream Title**) and the embed's own text. All three take the placeholders `{user}`, `{title}`, `{game}`,
-  `{url}` and `{viewers}`. On a multistream card they hold the details of Twitch, else Kick, else YouTube.
+  `{url}` and `{viewers}`; click one of the buttons under a text to put it in. On a multistream card they hold the
+  details of Twitch, else Kick, else YouTube.
 
-**Preview in Browser** shows the result before you go live. Tabs on the page switch between your stream and a
+**When your stream drops.** Back within the **Reconnect Window** (15 minutes), your announcement turns live again; the
+second time within 30 minutes it says **Connection trouble**. Back within the **Session Cooldown** (1 hour) counts as a
+break: the ended message turns live again too. After that, you get a new announcement. Both are under **Debug & Testing**
+at the bottom of this tab, once **Show Debug / Testing Sections** is switched on under **About**.
+
+**Send Test Announcement** posts it for real ([Test It Before You Go Live](#test-it-before-you-go-live)), and
+**Preview in Browser** shows it without posting. Tabs on the page switch between your stream and a
 Streamer Friend, live and ended, and between Twitch, YouTube and Kick. The button asks those platforms for your
 channels and the first friend on each list, with the logins and keys you already set up, so the names, pictures, titles
 and categories are the real ones; a stream that is live right now brings its viewers and its picture too. Notes above
@@ -249,7 +267,7 @@ in their **Streamer Friends** sections ([Where Announcements Go](#where-announce
 - **SteamGridDB** (optional): box art for a friend's game on YouTube, Picarto, Owncast, Rumble and TikTok, with
   **Game From Title** on [Online](#online-1). Separate from Broadcaster's key; the same key works in both.
 
-The Discord Server ID lives on [Discord → Bot](#discord); the roles, `/bsa setup` and the slash commands share it.
+The Discord Server ID lives on [Discord → Connect](#connect); the roles, `/bsa setup` and the slash commands share it.
 
 ### Promotion
 <p align="center"><img src="Assets/setup-guide/friends-promotion.png" alt="Streamer Friends Promotion tab" width="680"></p>
@@ -269,6 +287,18 @@ With self-linking switched on ([Role Assign](#role-assign)), members add themsel
 A platform that is switched off under Platforms is greyed out here, its list and its live roles alike, with a line
 saying so: nobody on it is checked until you switch it on again.
 
+**Multistreams:** **One Card for Multistreams** does for a friend what it does for your own stream: when the same friend is live on
+several platforms, they get one card with a line, a viewer count and a **Watch** button per platform, and the mentions
+go out once. BsA can't tell by itself that `foo` on Twitch and `foo_tv` on Kick are the same person, so list them
+under **Multistream Friends**: one friend per entry, entries separated by `;`, and that friend's platforms as
+`platform:name` joined by `|`, for example `twitch:foo|kick:foo_tv|youtube:@foo; picarto:bar|tiktok:bar`. Write each
+name as it stands in that platform's Friends list above, since every channel still has to be there (Owncast by its server address, Rumble by its API URL, watch URL or
+name); upper and lower case, `https://`, `www.` and a leading `@` don't matter. The channels of a listed friend get
+the one card instead of their separate posts, never both; a friend who isn't listed keeps one post per platform. A platform that goes live more than 15 minutes after the card was
+posted gets a post of its own (**Multistream Join Window (Minutes)**, under **Debug & Testing** below; 0: it joins any
+time while the card is live). GameVox and Stoat get the classic embed
+with the platforms as links.
+
 **Discord ISLIVE Role Assign** gives a friend a Discord role while they are live. Link their platform name to their
 Discord user ID under **Assign Role To** (`aaskjer:123456789012345678`; Owncast and Rumble use `|` instead of `:`, since a
 URL already holds one). **All Platforms** is the role for everyone; a platform's own **ISLIVE Role ID(s)** replace it for
@@ -287,22 +317,16 @@ Description** for everyone, with `{user}`, `{title}`, `{game}`, `{url}` and `{vi
 game comes from a bracketed part of their stream title, with its box art when there's a SteamGridDB key under
 Streamer Friends → Platforms.
 
-**One Card for Multistreams** does for a friend what it does for your own stream: when the same friend is live on
-several platforms, they get one card with a line, a viewer count and a **Watch** button per platform, and the mentions
-go out once. BsA can't tell by itself that `foo` on Twitch and `foo_tv` on Kick are the same person, so list them
-under **Multistream Friends**: one friend per entry, entries separated by `;`, and that friend's platforms as
-`platform:name` joined by `|`, for example `twitch:foo|kick:foo_tv|youtube:@foo; picarto:bar|tiktok:bar`. Write each
-name as it stands in that platform's Friends list on the Promotion tab, since every channel still has to be there (Owncast by its server address, Rumble by its API URL, watch URL or
-name); upper and lower case, `https://`, `www.` and a leading `@` don't matter. The channels of a listed friend get
-the one card instead of their separate posts, never both; a friend who isn't listed keeps one post per platform. A platform that goes live more than **Multistream Join Window (Minutes)** after the card was
-posted gets a post of its own (0: it joins any time while the card is live). GameVox and Stoat get the classic embed
-with the platforms as links.
-
 A friend can have a text of their own. In that platform's Streamer Friends action, add a `Set Argument` sub-action to the
-group `Custom Messages` and name the variable after the friend plus `Message`: `%aaskjerMessage%` for the friend
-`aaskjer`. Upper and lower case don't matter. A YouTube `@handle` goes in without the `@`, an Owncast friend by the
-server's host name (`stream.example.orgMessage`), a Rumble friend by their display name. That text replaces **Generic
-Description** for this friend, on the live message and on the ended one, and takes the same placeholders.
+group `Custom Messages` and name the variable after the friend. For the friend `aaskjer`:
+
+- `%aaskjerOnlineMessage%`: only while they're live
+- `%aaskjerOfflineMessage%`: only on the ended message
+- `%aaskjerMessage%`: both, where there is none of the two above
+
+Upper and lower case don't matter. A YouTube `@handle` goes in without the `@`, an Owncast friend by the server's host
+name (`stream.example.orgMessage`), a Rumble friend by their display name. The text replaces **Generic Description** for
+this friend and takes the same placeholders.
 
 ### Offline
 <p align="center"><img src="Assets/setup-guide/friends-offline.png" alt="Streamer Friends Offline tab" width="680"></p>
@@ -319,12 +343,9 @@ makes the ended message's title a link to the friend's channel; off, it is plain
 
 ## Discord
 
-**Webhooks** and the bot's channels are explained under [Where Announcements Go](#where-announcements-go).
-
 ### Bot
-<p align="center"><img src="Assets/setup-guide/discord-bot.png" alt="Discord Bot tab" width="680"></p>
 
-Your own Discord bot: **Run The Bot**, its token, your **Server ID** and the bot admins (users or roles; while empty,
+The webhooks and the bot's channels are explained under [Connect](#connect). On the same tab, your own Discord bot: **Run The Bot**, its token, your **Server ID** and the bot admins (users or roles; while empty,
 everyone with **Manage Server** counts as one), then the channels it posts into. Below that, the status and activity it
 shows (**Set Bot Presence**), and its name, avatar, banner and description (**Bot Profile**): with **Manage Bot Profile** off, BsA
 leaves them as they are on Discord. A webhook alone needs none of this, but the bot is what runs the slash commands and
@@ -356,10 +377,10 @@ Their webhook URLs are stored encrypted with a key tied to this Windows account.
 There, paste it into **Recovery Code To Restore** and click **Restore From Code**.
 
 ## GameVox
-<p align="center"><img src="Assets/setup-guide/gamevox-bot.png" alt="GameVox Bot tab" width="680"></p>
+<p align="center"><img src="Assets/setup-guide/gamevox-bot.png" alt="GameVox Connect tab" width="680"></p>
 
-The same as Discord, for your GameVox server, with or without Discord: a webhook on **Webhooks**, or your own GameVox
-bot on **Bot**, with its token, **Server ID**, admins, channels and the status and activity it shows. The bot answers
+The same as Discord, for your GameVox server, with or without Discord: a webhook or your own GameVox
+bot on **Connect**, the bot with its token, **Server ID**, admins, channels and the status and activity it shows. The bot answers
 `/bsa help`, `status` and `refresh-presence`, and `/streamerfriends`. Its name and picture are set in GameVox's
 developer portal. How to make it: [Create A GameVox Bot](#create-a-gamevox-bot).
 
@@ -368,9 +389,9 @@ roles. There are no live roles on GameVox (a member of a GameVox cloud server ho
 take their own away), and `/crosspost` stays on Discord.
 
 ## Stoat
-<p align="center"><img src="Assets/setup-guide/stoat-bot.png" alt="Stoat Bot tab" width="680"></p>
+<p align="center"><img src="Assets/setup-guide/stoat-bot.png" alt="Stoat Connect tab" width="680"></p>
 
-The same again for your Stoat server: a webhook on **Webhooks**, or your own Stoat bot on **Bot**. The bot posts with
+The same again for your Stoat server: a webhook or your own Stoat bot on **Connect**. The bot posts with
 the stream's preview picture, which a Stoat webhook can't show, and keeps its display name, avatar, background and About
 Me (**Bot Profile**). Stoat has no activity like "Playing …": **Status Text** is the whole line under the bot's name.
 How to make it: [Create A Stoat Bot](#create-a-stoat-bot).
@@ -390,17 +411,19 @@ here when something is not posted.
 ## Backup & Restore
 <p align="center"><img src="Assets/setup-guide/backup-restore.png" alt="Backup & Restore page" width="680"></p>
 
-**Back Up Now** saves the window and copies `settings.json` into a dated folder, `BsA-Backup-<date>_<time>`. With
-**Include Custom Crosspost Subscriptions** on, `BsA_Crosspost.json` and its key go along. Backups land in
-`Announcements\Discord\Backups` unless **Backup Folder** names another place; a second drive, a USB stick or a folder
-your cloud storage syncs outlasts a broken disk. A backup holds your bot token, webhooks and keys, so keep it the way you
-keep a password.
+**Back Up Now** saves the window and copies what is ticked under **What To Back Up** into a dated folder,
+`BsA-Backup-<date>_<time>`: the settings of each page, your tokens, keys and webhook URLs, the crosspost subscriptions with
+their key, the member links from `/streamerfriends`, and how you arranged the window. Everything is ticked at first.
+Backups land in `Announcements\Discord\Backups` unless **Backup Folder** names another place; a second drive, a USB stick or
+a folder your cloud storage syncs outlasts a broken disk. Tokens and webhook URLs are saved as plain text: keep a backup the
+way you keep a password, and untick **Tokens, Keys & Webhook URLs** before you give one to anyone.
 
-To restore, pick a backup under **Restore** and click **Restore This Backup**. BsA first backs up what is in use
-(`…-before-restore`), so a restore can be undone the same way. The backup's settings then appear in the window as unsaved
-changes: look them over and **Save**. Crosspost subscriptions in the backup are put back right away. The crosspost key
-only works under the Windows account that made it: on a new PC, bring the subscriptions back with the recovery code
-under [Discord → Custom Crosspost](#custom-crosspost).
+To restore, pick a backup under **Restore**, choose the parts under **What To Restore** and click **Restore This Backup**.
+What you untick, or what the backup doesn't hold, stays as it is. BsA first backs up what is in use (`…-before-restore`), so
+a restore can be undone the same way. The settings then appear in the window as unsaved changes: look them over and
+**Save**. Crosspost subscriptions and member links are put back right away, the window layout shows the next time you open
+the window. The crosspost key only works under the Windows account that made it: on a new PC, bring the subscriptions back
+with the recovery code under [Discord → Custom Crosspost](#custom-crosspost).
 
 ---
 
@@ -412,14 +435,14 @@ one.
 * Go to [discord.com/developers/applications](https://discord.com/developers/applications) and click `New Application`
 * Under `Bot`, go to `Privileged Gateway Intents`, enable `Presence Intent` and `Server Members Intent`, then save
   * `Message Content Intent` is not needed and can stay off: the bot runs on slash commands
-* Under `Bot`, click `Reset Token` and paste the token into **Bot Token** under Discord → Bot
+* Under `Bot`, click `Reset Token` and paste the token into **Bot Token** under Discord → Connect
 * Go to `OAuth2` → `OAuth2 URL Generator` and select the scopes `bot` **and** `applications.commands`
   * Without `applications.commands` the slash commands never show up in your server
 * Tick `Administrator` under the `Bot Permissions` that appear
 * Open the generated URL, pick your server and click `Authorize`
 
 The bot registers `/bsa`, `/streamerfriends` and `/crosspost` by itself once it connects. If they do not appear, use
-**Register Slash Commands Again** under Discord → Bot. Then run `/bsa setup` in your server.
+**Register Slash Commands Again** under Discord → Connect. Then run `/bsa setup` in your server.
 
 All commands are listed in the [FAQ](FAQ.md#-discord-bot--commands).
 
@@ -430,7 +453,7 @@ one.
 
 * Sign in at [developers.gamevox.com](https://developers.gamevox.com/) and click `New application`
 * Copy the bot token from the window that opens (GameVox shows it only once) and paste it into **Bot Token** under
-  GameVox → Bot
+  GameVox → Connect
 * On the application's `Installation` tab, under `Default install settings`, tick `Server` with the scopes `bot` and
   `applications.commands` and the permissions **52224** (View Channel, Send Messages, Embed Links and Attach Files)
 * Open the install link and pick your server. Leave the permissions ticked on the confirm screen: GameVox gives the bot
@@ -448,7 +471,7 @@ Needed for posting through a bot on Stoat, which brings the stream's preview pic
 `/streamerfriends` there. A Stoat webhook works without one.
 
 * In Stoat: `User Settings` → `My Bots` → `Create a new bot`, and give it a name
-* Click `Copy Token` and paste it into **Bot Token** under Stoat → Bot
+* Click `Copy Token` and paste it into **Bot Token** under Stoat → Connect
 * Click `Copy Invite URL`, open it and add the bot to your server. Stoat gives it no role: it can read and post in your
   channels as every member can. To let it post where members can't, give it a role with View Channel, Send Messages,
   Send Embeds and Upload Files
