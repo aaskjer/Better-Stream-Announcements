@@ -102,6 +102,12 @@ Nothing is posted. The button asks Twitch, YouTube and Kick for your channels an
 
 Yes, since v3.2.0: **Send Test Announcement** on **Broadcaster → Online** and **Streamer Friends → Online**, and **Send Test Ended Message** on both **Offline** tabs. BsA posts a made-up stream through every bot and webhook set up there and lists for each one whether it arrived or why it was refused. A test pings nobody, isn't crossposted, ignores filters and the switches for announcing, and leaves your real announcements alone. **Remove Test Posts** deletes them again; posts of a webhook or bot you've replaced since then have to be deleted by hand.
 
+**Q: The test says "The action 'Broadcaster Online' didn't start". Why?**
+
+Most likely because of its Delay. `Broadcaster Online` waits two minutes before it posts, so that the platform has a preview picture by then, but the test gives up after 15 seconds. A second click while the test still waits can say that `[BsA] - .Settings Host` did not answer within five seconds; that has the same cause.
+
+In Streamer.bot, open `Broadcaster Online`, expand its `NO TOUCHY!` group, switch off the **Delay** sub-action and test again. **Switch it on again afterwards**, or your real announcements can go out without a preview picture. If it still doesn't start, check that the action is enabled and that its queue isn't held up.
+
 **Q: Can I use my own preview picture?**
 
 Yes: **Custom Preview (URL or File)** on **Broadcaster → Online → Embed Style** takes a web address or, since v3.2.0, a PNG, JPG, GIF or WebP file on your PC, up to 10 MB. It replaces the platform's preview on every platform. **Use Custom Preview** switches it off and keeps the entry. A Stoat webhook can't show pictures; the Stoat bot can.

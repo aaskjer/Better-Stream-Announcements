@@ -2,6 +2,19 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v3.2.1 — A Tidier Connect Tab, Help When a Test Doesn't Start
+
+### Upgrade notes
+- **Nothing to redo.** Import the new version over the old one: only `[BsA] - .Settings Host` carries new code. Your settings and your switches stay as they are.
+- **Rearranged the Connect tab yourself?** Your own order stays. To get the new one, reset the layout in the window's customise mode (the pencil at the bottom left).
+
+### Changed
+- **The Connect tab of Discord, GameVox and Stoat starts with where to post.** **Broadcaster** and **Streamer Friends** stand side by side at the top, each with its bot channel and its webhook together. The bot follows below at full width, then its status and profile. The separate **Broadcaster Webhook** and **Streamer Friends Webhook** sections are gone; their settings are the same.
+- **"The action 'Broadcaster Online' didn't start"** after **Send Test Announcement** now names the most likely reason: the action's two-minute **Delay**, hidden in its `NO TOUCHY!` group. Switch it off for the test and on again afterwards.
+
+### Documentation
+- **Setup Guide and FAQ:** what to do when a test of your own announcement doesn't start, and new pictures of the three Connect tabs.
+
 ## v3.2.0 — Test Announcements, Your Own Preview Picture, Streams That End Unseen
 
 ### Upgrade notes
