@@ -25,7 +25,8 @@ You get seventeen actions in the group `[BsA] - Better Stream Announcements`, ni
 | `[CC] - Custom Crosspost` | `/crosspost`: members subscribe a channel on their own server to your announcements. |
 | `[CC] - Crosspost Dispatch` | Hands every new announcement to those subscriptions. |
 
-Leave everything inside the `NO TOUCHY!` sub-action groups as it is.
+Leave everything inside the `NO TOUCHY!` sub-action groups as it is. The one exception is the Delay in
+`Broadcaster Online` while you test your own announcement ([Test It Before You Go Live](#test-it-before-you-go-live)).
 
 The Settings window is built with [UIFramework](https://github.com/aaskjer/UIFramework-Streamer.bot). The first time you open it,
 BsA asks to download `UIFramework.dll` from GitHub into Streamer.bot's folder; say **Yes** once and it is there for
@@ -131,8 +132,9 @@ every page has a webhook and a bot channel for each of the two, all on its **Con
 ### Connect
 <p align="center"><img src="Assets/setup-guide/discord-bot.png" alt="Discord Connect tab" width="680"></p>
 
-The first tab of the Discord, GameVox and Stoat pages holds everything that connects BsA to that platform: your bot on the
-left, **Broadcaster Webhook** and **Streamer Friends Webhook** on the right, the bot's channels below.
+The first tab of the Discord, GameVox and Stoat pages holds everything that connects BsA to that platform. At the top, where to post:
+**Broadcaster** on the left and **Streamer Friends** on the right, each with a bot channel and a webhook. Below that your
+bot, and its status and profile.
 
 - **A webhook** needs no bot: paste its URL into **Webhook**. **How do I create a Discord webhook?** (or GameVox, or
   Stoat) under it has the steps. **Post Through The Webhook** switches it off without losing the URL.
@@ -152,6 +154,11 @@ why it was refused. **Send Test Ended Message** on the two **Offline** tabs ends
 it again after changing a setting to see it anew. A test carries **🧪 Test announcement** above the post, pings nobody, is
 not crossposted, ignores your filters and leaves your real announcements alone. **Remove Test Posts** deletes them all.
 The two Send buttons save the window first.
+
+**"The action 'Broadcaster Online' didn't start"?** That action waits two minutes before it posts, so that the platform has a
+preview picture by then, and the test gives up after 15 seconds. In Streamer.bot, open `Broadcaster Online`, expand its
+`NO TOUCHY!` group and switch off the **Delay** sub-action for the test. Switch it on again afterwards. The tests on the
+Streamer Friends page don't need this.
 
 ## Broadcaster
 
@@ -346,7 +353,7 @@ makes the ended message's title a link to the friend's channel; off, it is plain
 ### Bot
 
 The webhooks and the bot's channels are explained under [Connect](#connect). On the same tab, your own Discord bot: **Run The Bot**, its token, your **Server ID** and the bot admins (users or roles; while empty,
-everyone with **Manage Server** counts as one), then the channels it posts into. Below that, the status and activity it
+everyone with **Manage Server** counts as one). The channels it posts into are at the top of the tab. Below the bot, the status and activity it
 shows (**Set Bot Presence**), and its name, avatar, banner and description (**Bot Profile**): with **Manage Bot Profile** off, BsA
 leaves them as they are on Discord. A webhook alone needs none of this, but the bot is what runs the slash commands and
 the roles, and its token is what turns a `@name` in a stream title into a mention.
