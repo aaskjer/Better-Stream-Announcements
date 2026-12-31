@@ -38,9 +38,9 @@ Every action and timer comes switched on: leave them so in Streamer.bot. What ru
 Settings window, which are saved with your settings, so an update never changes them. These start switched off, so
 nothing is posted before you have set it up:
 
-- **Your own stream.** If BsA should announce it, switch on **Announce My Stream** on [Broadcaster → Online](#online)
-  and **Edit Or Post When I End** on [Broadcaster → Offline](#offline) once Discord, GameVox or Stoat has somewhere to
-  post ([Where Announcements Go](#where-announcements-go)).
+- **Your own stream.** If BsA should announce it, switch on **Send 'Online' Announcement** on
+  [Broadcaster → Online](#online) and **Send an 'Offline' Announcement** on [Broadcaster → Offline](#offline) once
+  Discord, GameVox or Stoat has somewhere to post ([Where Announcements Go](#where-announcements-go)).
 - **Your platforms.** Every platform has a switch under [Broadcaster → Platforms](#platforms). **Announce Twitch**,
   **Announce YouTube** and **Announce Kick** start switched on. If you stream on Picarto, Owncast, Rumble or TikTok,
   switch that platform on there and fill in your channel.
@@ -174,7 +174,7 @@ Discord, GameVox and Stoat pages ([Where Announcements Go](#where-announcements-
 - **A switch per platform.** **Announce Twitch** to **Announce TikTok** decide which of your streams BsA announces. A
   platform you switch off is left out, and what you entered for it stays, greyed out, for when you switch it back on.
   Twitch, YouTube and Kick start switched on; Picarto, Owncast, Rumble and TikTok start switched off. If you switch a
-  platform off while you're live there, its announcement is still ended. **Announce My Stream** on
+  platform off while you're live there, its announcement is still ended. **Send 'Online' Announcement** on
   [Online](#online) switches all of them at once.
 - **YouTube** needs a Google API key, **Kick** a Client ID and Client Secret of its own. Twitch needs nothing here: it
   comes through Streamer.bot's own Twitch connection.
@@ -200,7 +200,13 @@ Discord, GameVox and Stoat pages ([Where Announcements Go](#where-announcements-
 ### Online
 <p align="center"><img src="Assets/setup-guide/broadcaster-online.png" alt="Broadcaster Online tab" width="680"></p>
 
-The post that goes out when you go live. **Announce My Stream** at the top switches `Broadcaster Online` on or off.
+The post that goes out when you go live. Two switches at the top decide about it:
+
+- **Send 'Online' Announcement** switches the announcement on or off, for all your platforms.
+- **Update the Live Announcement** keeps title, game and viewer count current while you stream on Picarto, Owncast,
+  Rumble or TikTok. Twitch, YouTube and Kick only tell BsA when you go live and when you end.
+
+Below them:
 
 - **Filters:** post only for certain categories, or for titles that contain one of your keywords, both separated by
   commas. Empty means always.
@@ -211,13 +217,12 @@ The post that goes out when you go live. **Announce My Stream** at the top switc
   `-- --`. Tags like `[DE]`, `[18+]`, `(Day 3)` or `(!discord)` are skipped. With a SteamGridDB key the game brings
   its box art too, and Broadcaster Offline reads the title the same way. Twitch and Kick keep their own game.
   **Show Uptime** adds how long you've been live under the viewer count, as of the post's last update, so it needs
-  **Update Announcements**. Twitch, YouTube and Kick only tell BsA when you go live and when you end, so the line
+  **Update the Live Announcement**. Twitch, YouTube and Kick only tell BsA when you go live and when you end, so the line
   shows on Picarto, Owncast, Rumble and TikTok, which BsA checks itself while you're live.
-- **Embed Style:** keep the post up to date while you stream (**Update Announcements**), publish it to the servers that
-  follow your announcement channel (**Auto Crosspost**), the card or the classic embed (**Components V2 Layout**), one
-  card for all platforms when you multistream (**One Card for Multistreams**), the **Watch** button, and where the side
-  bar's color comes from — your profile color, a random one, or a fixed color per platform, with **Fallback Embed Color**
-  for a platform whose own color is empty. The button beside each color opens a picker.
+- **Embed Style:** publish the post to the servers that follow your announcement channel (**Auto Crosspost**), the card
+  or the classic embed (**Components V2 Layout**), one card for all platforms when you multistream (**One Card for
+  Multistreams**), the **Watch** button, and where the side bar's color comes from — your profile color, a random one,
+  or a fixed color per platform, with **Fallback Embed Color** for a platform whose own color is empty. The button beside each color opens a picker.
 - **Custom Preview (URL or File):** a picture of your own in place of the platform's preview, on every platform: a web
   address, or a PNG, JPG, GIF or WebP file on this PC, up to 10 MB. **Use Custom Preview** switches it off without
   emptying the field. When the picture can't be used, because the file is gone for example, the platform's own preview is
@@ -244,10 +249,15 @@ the message say what is an example. Click the button again after a change.
 ### Offline
 <p align="center"><img src="Assets/setup-guide/broadcaster-offline.png" alt="Broadcaster Offline tab" width="680"></p>
 
-What happens to that post when you stop; **Edit Or Post When I End** switches `Broadcaster Offline` on or off. With **Edit
-Live Announcement Instead** on (the default), the live post turns into the stream-ended one; with it off, a separate
-message is posted in the same channel, through the bot and through a webhook alike. It pings no one: the mentions went
-out with the live post. Content, a VOD or channel button and the texts work as on Online, and **Show Stream Length** adds how long the stream ran ("Live for
+What happens to that post when you stop. Two switches at the top decide about it:
+
+- **Send an 'Offline' Announcement** decides whether anything happens. Off, nothing is changed or posted, and the live
+  post stays as if you were still live.
+- **Update the Live Announcement** decides how. On (the default), the live post turns into the stream-ended one. Off, a
+  separate message is posted in the same Discord channel, through the bot and through a webhook alike, and the live post
+  stays. GameVox and Stoat always change the live post.
+
+The ended message pings no one: the mentions went out with the live post. Content, a VOD or channel button and the texts work as on Online, and **Show Stream Length** adds how long the stream ran ("Live for
 3h 12m"), from when the platform says the stream started rather than from the announcement; on a multistream card, the
 length of the platform that ended last. The card or embed follows Online's **Components V2 Layout**. **Embed Style** has
 a color per platform and **Random Embed Color**, as on Online; **Standard Embed Color** wins over the platform colors
