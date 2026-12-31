@@ -152,8 +152,11 @@ If you want one post, switch one of the two off.
 every bot and webhook set up for that page, with your texts, colors and layout, and says for each one whether it arrived or
 why it was refused. **Send Test Ended Message** on the two **Offline** tabs ends that post the way a real one ends; click
 it again after changing a setting to see it anew. A test carries **🧪 Test announcement** above the post, pings nobody, is
-not crossposted, ignores your filters and leaves your real announcements alone. **Remove Test Posts** deletes them all.
-The two Send buttons save the window first.
+not crossposted, ignores your filters and leaves your real announcements alone. It is removed automatically 5 minutes
+after it was sent or ended; **Remove Test Posts** deletes all tests right away. The two Send buttons save the window first.
+
+Streamer.bot's own `Test Trigger` on a Twitch, YouTube or Kick trigger of `Broadcaster Online` or `Broadcaster Offline`
+does the same: it posts or ends a test, never a real announcement.
 
 **"The action 'Broadcaster Online' didn't start"?** That action waits two minutes before it posts, so that the platform has a
 preview picture by then, and the test gives up after 15 seconds. In Streamer.bot, open `Broadcaster Online`, expand its

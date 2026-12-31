@@ -100,7 +100,13 @@ Nothing is posted. The button asks Twitch, YouTube and Kick for your channels an
 
 **Q: Can I send a test announcement?**
 
-Yes, since v3.2.0: **Send Test Announcement** on **Broadcaster → Online** and **Streamer Friends → Online**, and **Send Test Ended Message** on both **Offline** tabs. BsA posts a made-up stream through every bot and webhook set up there and lists for each one whether it arrived or why it was refused. A test pings nobody, isn't crossposted, ignores filters and the switches for announcing, and leaves your real announcements alone. **Remove Test Posts** deletes them again; posts of a webhook or bot you've replaced since then have to be deleted by hand.
+Yes, since v3.2.0: **Send Test Announcement** on **Broadcaster → Online** and **Streamer Friends → Online**, and **Send Test Ended Message** on both **Offline** tabs. BsA posts a made-up stream through every bot and webhook set up there and lists for each one whether it arrived or why it was refused. A test pings nobody, isn't crossposted, ignores filters and the switches for announcing, and leaves your real announcements alone. Since v3.2.2 a test post is removed automatically 5 minutes after it was sent or ended; **Remove Test Posts** deletes all of them right away. Posts of a webhook or bot you've replaced since then have to be deleted by hand.
+
+**Q: Can I use Streamer.bot's "Test Trigger" on Broadcaster Online or Offline?**
+
+Yes. Since v3.2.2 that is a test like the ones from the Settings window: `Test Trigger` on a Twitch, YouTube or Kick trigger of `Broadcaster Online` posts a test announcement, and on `Broadcaster Offline` it ends that test. It pings nobody, isn't crossposted, leaves your real announcements alone and is removed after 5 minutes. The platform has to be switched on under **Broadcaster → Platforms**, and **Announce My Stream** (for `Broadcaster Offline`: **Edit Or Post When I End**) has to be on.
+
+Until v3.2.1 it counted as a real go-live. BsA then took you for live, and your next stream could go without an announcement while its ended message still came. If that happened to you, update; there is nothing to reset.
 
 **Q: The test says "The action 'Broadcaster Online' didn't start". Why?**
 
@@ -177,6 +183,7 @@ Check, in this order:
 4. You were live a moment ago. Within the **Session Cooldown** (1 hour by default) after your stream ended, BsA turns the old announcement live again instead of posting a new one (next question).
 5. Nowhere to post: no bot channel (with that bot's token) and no webhook on the **Connect** tab of the Discord, GameVox or Stoat page, or the ones you set up are switched off there (**Post Through The Bot**, **Post Through The Webhook**). **Home → Right Now** says so in its first line.
 6. Discord or your connection was down at that moment. BsA tries again by itself, up to five more times about 2 minutes apart, as long as you're still live.
+7. Only the ended message came? Up to v3.2.1, `Test Trigger` on `Broadcaster Online` or a missed end of your last stream could make BsA think you were still live. Update to v3.2.2 or newer.
 
 **Send Test Announcement** on the same tab shows right away whether your bots and webhooks work.
 

@@ -2,6 +2,25 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v3.2.2 — Tests Stay Tests, and Clean Up After Themselves
+
+### Upgrade notes
+- **Nothing to redo.** Import the new version over the old one: eleven of the sixteen scripts carry new code (Broadcaster Online, Offline and Other Platforms, all seven Streamer Friends actions and the Settings window). Your settings and your switches stay as they are.
+- **Used `Test Trigger` on `Broadcaster Online` to announce a stream by hand?** That is a test now: it pings nobody and is removed after 5 minutes. A stream of yours is announced by the platform's own event.
+
+### Added
+- **Test posts are removed automatically,** 5 minutes after they were sent or ended, on Discord, GameVox and Stoat, through bots and webhooks. **Remove Test Posts** still removes them right away. If Streamer.bot is closed in the meantime, they go after the next start: a friend's with the next check of that platform, your own with the next run of `Broadcaster (Other Platforms)`.
+
+### Changed
+- **A trigger fired by hand is a test.** Right-click → `Test Trigger` on a Twitch, YouTube or Kick trigger of `Broadcaster Online` or `Broadcaster Offline` used to count as a real go-live or a real end. Now it posts, or ends, a test announcement, as the buttons in the Settings window do: no ping, no crosspost, and your real announcements stay untouched.
+- **Remove Test Posts for your own stream** no longer waits for the two-minute **Delay** in `Broadcaster Online`.
+
+### Fixed
+- **Your next stream wasn't announced, but its ended message came.** After a `Test Trigger` on `Broadcaster Online`, or when the end of a stream was missed, BsA took you for still live and left out the next go-live. It now sees by the stream itself that it is a new one: on Twitch and Kick by the start time that comes with the go-live, on YouTube by the video. That works without API keys. A short break still brings your old announcement back, as set under **Reconnect Window** and **Session Cooldown**.
+
+### Documentation
+- **Setup Guide and FAQ:** when test posts disappear, and what `Test Trigger` does.
+
 ## v3.2.1 — A Tidier Connect Tab, Help When a Test Doesn't Start
 
 ### Upgrade notes
