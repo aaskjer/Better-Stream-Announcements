@@ -104,7 +104,7 @@ Yes, since v3.2.0: **Send Test Announcement** on **Broadcaster → Online** and 
 
 **Q: Can I use Streamer.bot's "Test Trigger" on Broadcaster Online or Offline?**
 
-Yes. Since v3.2.2 that is a test like the ones from the Settings window: `Test Trigger` on a Twitch, YouTube or Kick trigger of `Broadcaster Online` posts a test announcement, and on `Broadcaster Offline` it ends that test. It pings nobody, isn't crossposted, leaves your real announcements alone and is removed after 5 minutes. The platform has to be switched on under **Broadcaster → Platforms**, and **Announce My Stream** (for `Broadcaster Offline`: **Edit Or Post When I End**) has to be on.
+Yes. Since v3.2.2 that is a test like the ones from the Settings window: `Test Trigger` on a Twitch, YouTube or Kick trigger of `Broadcaster Online` posts a test announcement, and on `Broadcaster Offline` it ends that test. It pings nobody, isn't crossposted, leaves your real announcements alone and is removed after 5 minutes. The platform has to be switched on under **Broadcaster → Platforms**, and **Send 'Online' Announcement** (for `Broadcaster Offline`: **Send an 'Offline' Announcement**) has to be on.
 
 Until v3.2.1 it counted as a real go-live. BsA then took you for live, and your next stream could go without an announcement while its ended message still came. If that happened to you, update; there is nothing to reset.
 
@@ -134,7 +134,7 @@ Yes, since v3.0.0. Streamer.bot has stream events for Twitch, YouTube and Kick o
 
 **Q: I don't stream on one of the platforms (any more). Do I have to delete its key or channel?**
 
-No. Since v3.1.3 every platform has its own switch under **Broadcaster → Platforms**: **Announce Twitch**, **Announce YouTube**, **Announce Kick**, **Announce Picarto**, **Announce Owncast**, **Announce Rumble** and **Announce TikTok**. Switch off the one you don't need: BsA leaves that platform out and keeps what you entered, so switching it back on is all it takes. Twitch, YouTube and Kick start switched on, the other four switched off. If you switch a platform off while you're live there, its announcement is still ended. **Check My Other Platforms**, which switched Picarto, Owncast, Rumble and TikTok together, is gone: an update hands its setting to the four new switches. **Announce My Stream** on the Online tab still switches all of your announcements at once.
+No. Since v3.1.3 every platform has its own switch under **Broadcaster → Platforms**: **Announce Twitch**, **Announce YouTube**, **Announce Kick**, **Announce Picarto**, **Announce Owncast**, **Announce Rumble** and **Announce TikTok**. Switch off the one you don't need: BsA leaves that platform out and keeps what you entered, so switching it back on is all it takes. Twitch, YouTube and Kick start switched on, the other four switched off. If you switch a platform off while you're live there, its announcement is still ended. **Check My Other Platforms**, which switched Picarto, Owncast, Rumble and TikTok together, is gone: an update hands its setting to the four new switches. **Send 'Online' Announcement** on the Online tab still switches all of your announcements at once.
 
 **Q: My announcement on YouTube (or Picarto, Owncast, Rumble, TikTok) shows no game. Can it?**
 
@@ -178,7 +178,7 @@ If `/bsa` and `/streamerfriends` work for you but not for your members: a new co
 
 Check, in this order:
 1. **Status Log** in the Settings window. It usually says why in one line.
-2. **Announce My Stream is on** (Broadcaster → Online), and **Edit Or Post When I End** (Broadcaster → Offline) for the end of the stream. Both start switched off, so nothing goes out before you've set things up. Their actions, `Broadcaster Online` and `Broadcaster Offline`, stay enabled in Streamer.bot.
+2. **Send 'Online' Announcement is on** (Broadcaster → Online; **Announce My Stream** until v3.2.2), and **Send an 'Offline' Announcement** (Broadcaster → Offline; **Edit Or Post When I End** until v3.2.2) for the end of the stream. Both start switched off, so nothing goes out before you've set things up. Their actions, `Broadcaster Online` and `Broadcaster Offline`, stay enabled in Streamer.bot.
 3. **Filter by Category / Filter by Title** (Broadcaster → Online → Filters). If either is set, nothing gets posted unless the category matches one of your entries exactly or the title contains your keyword. Empty means no filtering.
 4. You were live a moment ago. Within the **Session Cooldown** (1 hour by default) after your stream ended, BsA turns the old announcement live again instead of posting a new one (next question).
 5. Nowhere to post: no bot channel (with that bot's token) and no webhook on the **Connect** tab of the Discord, GameVox or Stoat page, or the ones you set up are switched off there (**Post Through The Bot**, **Post Through The Webhook**). **Home → Right Now** says so in its first line.
@@ -246,7 +246,7 @@ For a Streamer Friend, the start is the platform's too (Picarto doesn't say, so 
 
 **Q: Can the live announcement show how long the stream has been running?**
 
-Yes, since v3.1.2: switch on **Show Uptime** on **Broadcaster → Online** or **Streamer Friends → Online**. It adds "Uptime 3h 12m" under the viewer count. BsA writes it whenever it updates the announcement, so it is as fresh as the viewer count beside it and needs **Update Announcements**; in a stream's first minute it is left out. The ended message says "Live for 3h 12m" instead (**Show Stream Length**).
+Yes, since v3.1.2: switch on **Show Uptime** on **Broadcaster → Online** or **Streamer Friends → Online**. It adds "Uptime 3h 12m" under the viewer count. BsA writes it whenever it updates the announcement, so it is as fresh as the viewer count beside it and needs **Update the Live Announcement** (for your friends: **Update Announcements**); in a stream's first minute it is left out. The ended message says "Live for 3h 12m" instead (**Show Stream Length**).
 
 **Q: Show Uptime is on, but my own Twitch, YouTube or Kick announcement shows none.**
 
@@ -301,7 +301,7 @@ Either way BsA gives up on the edit after a while (10 minutes after an outright 
 
 **Q: How do I stop a brand-new "ended" message from being posted every time?**
 
-For friends, there is no separate one: **Send 'Ended' Message** (Streamer Friends → Offline) edits the live announcement into its ended form, whether **Update Announcements** is on or not. For your own stream, keep **Edit Live Announcement Instead** on (Broadcaster → Offline, the default); switched off, BsA posts a new message.
+For friends, there is no separate one: **Send 'Ended' Message** (Streamer Friends → Offline) edits the live announcement into its ended form, whether **Update Announcements** is on or not. For your own stream, keep **Update the Live Announcement** on (Broadcaster → Offline, the default; **Edit Live Announcement Instead** until v3.2.2). Switched off, BsA posts a new message on Discord; GameVox and Stoat always change the live post. If you want nothing at all when you end, switch off **Send an 'Offline' Announcement**.
 
 **Q: Can members add themselves instead of me typing everyone into the lists?**
 

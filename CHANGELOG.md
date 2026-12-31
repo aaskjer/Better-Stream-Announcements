@@ -2,6 +2,27 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v3.2.3 — Clearer Switches for Your Own Stream
+
+### Upgrade notes
+- **Nothing to redo.** Import the new version over the old one: three of the sixteen scripts carry new code (the Settings window, Broadcaster Online and Offline). Only names and places changed; every switch stays as you set it.
+- **Rearranged these tabs yourself?** Your own order stays. To get the new one, reset the layout in the window's customise mode (the pencil at the bottom left).
+
+### Changed
+- **The two switches that belong together stand side by side** at the top of **Broadcaster → Online** and **Broadcaster → Offline**, with names that say what they do:
+
+| Tab | Before | Now |
+|---|---|---|
+| Online | Announce My Stream | **Send 'Online' Announcement** |
+| Online | Update Announcements (Embed Style) | **Update the Live Announcement** |
+| Offline | Edit Or Post When I End | **Send an 'Offline' Announcement** |
+| Offline | Edit Live Announcement Instead (Embed Style) | **Update the Live Announcement** |
+
+- **Their help texts say what on and off do.** On Offline, the first switch decides whether an ended message goes out at all, the second whether the live announcement turns into it or a new message is posted. GameVox and Stoat always change the live announcement.
+
+### Documentation
+- **Setup Guide and FAQ:** the new names, and new pictures of both tabs.
+
 ## v3.2.2 — Tests Stay Tests, and Clean Up After Themselves
 
 ### Upgrade notes
