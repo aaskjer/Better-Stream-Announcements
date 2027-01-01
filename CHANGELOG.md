@@ -2,6 +2,28 @@
 
 All notable changes to Better Stream Announcements are documented here.
 
+## v3.2.4 — Ended Messages the Same Everywhere, Clearer Help Texts
+
+### Upgrade notes
+- **Import the new version over the old one.** Twelve of the sixteen scripts carry new code. Your settings and your switches stay as they are.
+- **The Settings window needs UIFramework 4.0.0.** The first time you open it, BsA asks to download it: answer **Yes**, and the window opens with it. Streamer.bot only has to be restarted if another extension has an older version open already; BsA tells you. With **No** the window stays closed, and your announcements keep running.
+- **Switched off Update the Live Announcement on Broadcaster → Offline?** Then GameVox and Stoat now get the ended message as a second post as well. To keep one post per stream, switch it on.
+- **Rearranged the Platforms tabs yourself?** Your own order stays. To get the new one, reset the layout in the window's customise mode (the pencil at the bottom left).
+
+### Changed
+- **Update the Live Announcement** on **Broadcaster → Offline** counts for Discord, GameVox and Stoat alike. Until now GameVox and Stoat changed the live announcement however it was set. Switched off, the live announcement stays there too and the ended message is a new post, which pings nobody. On, nothing changes. **Send Test Ended Message** follows the switch as well.
+- **Names and commands stand out in the help texts.** Fields, switches, buttons, file names and commands such as `/streamerfriends link` have a look of their own in every tooltip, note and guide.
+- **The guides for the keys are new.** How to get a Google API key, a Kick app, a Twitch application and a SteamGridDB key is described step by step as those sites have it today, checked against their own documentation and forms, and each guide links the pages you need.
+- **The Platforms tabs are tidier.** Streamer Friends has Picarto, Owncast, Rumble and TikTok together under **Other Platforms**, as Broadcaster does, and on Broadcaster the platforms moved closer together.
+- **Take back a change, find a change.** The arrow at the bottom left takes back the last unsaved change on a page, one per click, and resets the page once none is left. A click on "3 unsaved changes" takes you from one to the next. Both come with UIFramework 4.0.0.
+
+### Fixed
+- **A Picarto application of your own did nothing.** Picarto moved the address that hands out its tokens, so Client ID and Client Secret had no effect, for your own stream, your friends' and for self-linking. BsA uses the new address, and the guide says where Picarto keeps its applications. You still don't need one: Picarto answers without.
+- **The help texts said Kick needs a SteamGridDB key for box art.** It doesn't: Kick brings its own.
+
+### Documentation
+- **Setup Guide and FAQ:** the ended message on GameVox and Stoat, SteamGridDB, UIFramework 4.0.0, and new pictures of seven pages.
+
 ## v3.2.3 — Clearer Switches for Your Own Stream
 
 ### Upgrade notes

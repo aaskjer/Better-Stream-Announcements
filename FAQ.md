@@ -32,7 +32,7 @@ If the Settings window happens to be open while you do this, that's fine: saving
 
 **Q: The Settings GUI won't open / crashes Streamer.bot entirely. What do I do?**
 
-- Since v3.0.0 the window is built by [UIFramework](https://github.com/aaskjer/UIFramework-Streamer.bot). The first time, `[BsA] - .Settings` asks to download `UIFramework.dll` into Streamer.bot's folder; answer **Yes**. If GitHub can't be reached, **No** shows the folder to put the file in by hand. Keep `[BsA] - .Settings Host` enabled: it builds the pages.
+- Since v3.0.0 the window is built by [UIFramework](https://github.com/aaskjer/UIFramework-Streamer.bot). The first time, `[BsA] - .Settings` asks to download `UIFramework.dll` into Streamer.bot's folder; answer **Yes**. It asks again when an update needs a newer one: v3.2.4 needs UIFramework 4.0.0, and with **No** the window stays closed. If it says an older version is running already, another extension opened it first: restart Streamer.bot, then open the settings again. If GitHub can't be reached, **No** shows the folder to put the file in by hand. Keep `[BsA] - .Settings Host` enabled: it builds the pages.
 - Look at the Streamer.bot log for the error and please report it on [GitHub Issues](https://github.com/aaskjer/Better-Stream-Announcements/issues).
 - A damaged or empty `settings.json` no longer stops BsA: since v3.2.0 the actions read the copy of the save before it (`settings.json.bak`), as the window does, and the log says so. Open the window, look your settings over and **Save** to write a good file again.
 - If closing and reopening the Settings window and then toggling **Show Debug / Testing Sections** ever took the whole process down: that was a real bug (stale cross-thread UI elements) and it's fixed in the latest version. Update if you're still on an older release.
@@ -55,7 +55,7 @@ To restore, pick a backup under **Restore**, choose the parts and click **Restor
 
 **Q: How do I reset settings to defaults?**
 
-With the two buttons at the bottom left of the Settings window: the curved arrow puts every setting back to its default, the arrow beside it only the page in view. Nothing is written until you save, so **Cancel** undoes either one. To keep a copy of your settings first, use **Backup & Restore**. **Show Debug / Testing Sections** is a separate switch under **About**; it only reveals the debug settings mentioned elsewhere in this FAQ and doesn't reset anything.
+With the two buttons at the bottom left of the Settings window: the round arrow puts every setting back to its default. The arrow beside it takes back the last unsaved change on the page in view, one per click; once none is left, it puts that page back to its defaults. Nothing is written until you save, so **Cancel** undoes either one. To keep a copy of your settings first, use **Backup & Restore**. **Show Debug / Testing Sections** is a separate switch under **About**; it only reveals the debug settings mentioned elsewhere in this FAQ and doesn't reset anything.
 
 ---
 
@@ -301,7 +301,7 @@ Either way BsA gives up on the edit after a while (10 minutes after an outright 
 
 **Q: How do I stop a brand-new "ended" message from being posted every time?**
 
-For friends, there is no separate one: **Send 'Ended' Message** (Streamer Friends → Offline) edits the live announcement into its ended form, whether **Update Announcements** is on or not. For your own stream, keep **Update the Live Announcement** on (Broadcaster → Offline, the default; **Edit Live Announcement Instead** until v3.2.2). Switched off, BsA posts a new message on Discord; GameVox and Stoat always change the live post. If you want nothing at all when you end, switch off **Send an 'Offline' Announcement**.
+For friends, there is no separate one: **Send 'Ended' Message** (Streamer Friends → Offline) edits the live announcement into its ended form, whether **Update Announcements** is on or not. For your own stream, keep **Update the Live Announcement** on (Broadcaster → Offline, the default; **Edit Live Announcement Instead** until v3.2.2). Switched off, BsA posts a new message and leaves the live post as it is, on Discord and, since v3.2.4, on GameVox and Stoat as well. If you want nothing at all when you end, switch off **Send an 'Offline' Announcement**.
 
 **Q: Can members add themselves instead of me typing everyone into the lists?**
 
