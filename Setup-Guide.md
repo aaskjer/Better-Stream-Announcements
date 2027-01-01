@@ -29,8 +29,10 @@ Leave everything inside the `NO TOUCHY!` sub-action groups as it is. The one exc
 `Broadcaster Online` while you test your own announcement ([Test It Before You Go Live](#test-it-before-you-go-live)).
 
 The Settings window is built with [UIFramework](https://github.com/aaskjer/UIFramework-Streamer.bot). The first time you open it,
-BsA asks to download `UIFramework.dll` from GitHub into Streamer.bot's folder; say **Yes** once and it is there for
-good, for every extension that uses it.
+BsA asks to download `UIFramework.dll` from GitHub into Streamer.bot's folder; say **Yes** and it is there for every
+extension that uses it. When an update of BsA needs a newer one (v3.2.4 needs 4.0.0), it asks again: **Yes** downloads it
+and opens the window, **No** leaves the window closed, while your announcements keep running. If another extension has
+already opened an older one, BsA says so; restart Streamer.bot once then.
 
 ## Switch On What You Use
 
@@ -74,16 +76,17 @@ channel but no token (**Discord bot: no token**).
 
 `Ctrl+F` or the magnifying glass finds any setting, note or page by a word in its name or help, and takes you there.
 `Ctrl+S` or **Save** saves and keeps the window open, **Save & Exit** closes it, **Cancel** drops what you changed. The
-footer counts your unsaved changes, and a dot marks every tab that holds some. The buttons at the bottom left switch
-between the light and the dark theme, reset every setting or only the page in view to its default (nothing changes
-until you save), and the pen turns on the customise mode, where you can rename, move and hide fields and export or
+footer counts your unsaved changes, a click on the number takes you from one to the next, and a dot marks every tab that
+holds some. The buttons at the bottom left switch between the light and the dark theme, reset every setting, and take
+back the last unsaved change on the page in view; once none is left, that button resets the page to its defaults. Nothing
+changes until you save. The pen turns on the customise mode, where you can rename, move and hide fields and export or
 import your settings.
 
 Hover over a field to read what it does. Longer explanations sit in folds under their field: click **How do I create a
 Discord webhook?**, **How do I make a GameVox bot?** or a question like it to open one. A setting that does nothing at the moment, because the switch it
-depends on is off, is greyed out. Bot tokens, API keys, client secrets and webhook URLs show as dots; 👁 beside one shows it. A link
-under a field opens the page where you get that key. Every setting is stored in `Announcements\Discord\settings.json`
-next to Streamer.bot.
+depends on is off, is greyed out. Bot tokens, API keys, client secrets and webhook URLs show as dots; 👁 beside one shows it.
+The folds that say how to get a key link the pages you need. Every setting is stored in
+`Announcements\Discord\settings.json` next to Streamer.bot.
 
 **Run The Bot** on the Discord, GameVox and Stoat pages runs that platform's bot only: switched off, it goes offline;
 switched on, it comes online within two minutes. **Answer /streamerfriends** is the same per platform.
@@ -176,12 +179,14 @@ Discord, GameVox and Stoat pages ([Where Announcements Go](#where-announcements-
   Twitch, YouTube and Kick start switched on; Picarto, Owncast, Rumble and TikTok start switched off. If you switch a
   platform off while you're live there, its announcement is still ended. **Send 'Online' Announcement** on
   [Online](#online) switches all of them at once.
-- **YouTube** needs a Google API key, **Kick** a Client ID and Client Secret of its own. Twitch needs nothing here: it
-  comes through Streamer.bot's own Twitch connection.
+- **YouTube** needs a Google API key, **Kick** a Client ID and Client Secret of its own. The folds under the fields,
+  **How do I get a Google API key?** and **How do I create a Kick app?**, go through it step by step. Twitch needs nothing
+  here: it comes through Streamer.bot's own Twitch connection.
 - **Other Platforms:** Streamer.bot only has stream events for Twitch, YouTube and Kick. For your own stream on
   Picarto, Owncast, Rumble or TikTok, switch the platform on and fill it in:
   - **Picarto:** your channel name. Picarto answers without a key; Client ID, Client Secret and Bearer Token are only
-    for the day it starts refusing again (the log says so).
+    for the day it starts refusing again (the log says so). You would get them at
+    [oauth.picarto.tv](https://oauth.picarto.tv/), as the fold below the fields describes.
   - **Owncast:** your server's address.
   - **Rumble:** your channel's Live Stream API URL from `rumble.com/account/livestream-api`, and your channel page for
     the **Watch** button. A channel or video link in the API field doesn't work: Rumble tells the live state only through
@@ -193,9 +198,9 @@ Discord, GameVox and Stoat pages ([Where Announcements Go](#where-announcements-
   finds to `Broadcaster Online` and `Broadcaster Offline`, so these streams are announced like the other three: the
   same places, texts, mentions and multistream card, with a color per platform on Online and Offline. It doesn't need
   Streamer Friends.
-- **SteamGridDB** (optional) adds the game's box art on Kick. Twitch brings its own. YouTube, Picarto, Owncast, Rumble
-  and TikTok report no game, so they only get box art with **Game From Title** on [Online](#online). Streamer Friends
-  has a key field of its own, so each works without the other; the same key can go into both.
+- **SteamGridDB** (optional) adds the game's box art on YouTube, Picarto, Owncast, Rumble and TikTok. They report no
+  game, so it also takes **Game From Title** on [Online](#online). Twitch and Kick bring their own box art. Streamer
+  Friends has a key field of its own, so each works without the other; the same key can go into both.
 
 ### Online
 <p align="center"><img src="Assets/setup-guide/broadcaster-online.png" alt="Broadcaster Online tab" width="680"></p>
@@ -254,8 +259,8 @@ What happens to that post when you stop. Two switches at the top decide about it
 - **Send an 'Offline' Announcement** decides whether anything happens. Off, nothing is changed or posted, and the live
   post stays as if you were still live.
 - **Update the Live Announcement** decides how. On (the default), the live post turns into the stream-ended one. Off, a
-  separate message is posted in the same Discord channel, through the bot and through a webhook alike, and the live post
-  stays. GameVox and Stoat always change the live post.
+  separate message is posted in the same channel and the live post stays, on Discord, GameVox and Stoat alike, through
+  bots and webhooks.
 
 The ended message pings no one: the mentions went out with the live post. Content, a VOD or channel button and the texts work as on Online, and **Show Stream Length** adds how long the stream ran ("Live for
 3h 12m"), from when the platform says the stream started rather than from the announcement; on a multistream card, the
@@ -282,10 +287,12 @@ in their **Streamer Friends** sections ([Where Announcements Go](#where-announce
 - **Twitch:** a Client ID and Client Secret of your own Twitch app. Streamer.bot's login only covers your own channel, not
   other people's.
 - **YouTube:** a Google API key. **Kick:** a Client ID and Client Secret.
-- **Picarto, Owncast, Rumble and TikTok** need nothing. Picarto's Client ID, Client Secret and Bearer Token are only
-  for the day it starts refusing lookups again.
+- **Picarto, Owncast, Rumble and TikTok**, under **Other Platforms**, need nothing. Picarto's Client ID, Client Secret
+  and Bearer Token are only for the day it starts refusing lookups again.
 - **SteamGridDB** (optional): box art for a friend's game on YouTube, Picarto, Owncast, Rumble and TikTok, with
   **Game From Title** on [Online](#online-1). Separate from Broadcaster's key; the same key works in both.
+
+The folds under the fields say step by step how to get each key.
 
 The Discord Server ID lives on [Discord → Connect](#connect); the roles, `/bsa setup` and the slash commands share it.
 
